@@ -43,6 +43,12 @@ Les anciennes adresses `/nos-vins/…` et celles du site WordPress (`/les-origin
 - Un clic sur une carte ouvre la fiche complète du vin (l'essentiel, millésime, dégustation, analyses, palmarès, FAQ).
 - Administration → **Produits** : ajouter une bouteille (nom, château, couleur, adresse), la modifier, la masquer, la supprimer, changer l'ordre. Depuis chaque produit : « Fiche » pour les textes, « Photos » pour les vues de la bouteille et la fiche PDF.
 
+## Frise chronologique (page Notre histoire)
+- Quand le visiteur arrive sur la frise, elle reste fixe à l'écran : le défilement fait avancer les années une à une (photo de fond, carte avec photo, titre et texte), puis la page reprend son défilement normal.
+- Menu des années à gauche (en haut sur mobile) : un clic amène directement à l'année.
+- Textes : Administration → Textes et fiches → Notre histoire → « Frise chronologique », une étape par ligne au format `date | titre | texte` (12 étapes au maximum).
+- Photos : Administration → Photos et fiches → Frise chronologique : pour chaque étape, une photo de carte et une grande photo de fond (archives, paysages ; affichée en noir et blanc). Sans photo de fond, l'année s'affiche en grand chiffre détouré.
+
 ## Où modifier quoi
 - **Sans toucher au code (administration)** : tous les textes FR/EN des pages, les six cuvées et leurs millésimes, les photos, les fiches techniques PDF, les réseaux sociaux.
 - Textes d'origine des pages : `app/data/pages.php` ; données d'origine des vins : `app/data/wines.php`

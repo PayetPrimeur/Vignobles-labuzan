@@ -16,16 +16,7 @@
   </div>
 </section>
 
-<?php if ($frise = c_pairs('histoire.frise')): ?>
-<section <?= c_wrap_attrs('histoire.frise', 'timeline') ?>>
-  <div class="shell">
-    <?php partial('sec_head', ['eyebrow' => t('Repères', 'Milestones'), 'title' => t('De 1847 <em>à aujourd’hui.</em>', 'From 1847 <em>to today.</em>'), 'center' => true]); ?>
-    <ol class="tl">
-      <?php foreach ($frise as [$date, $evt]): ?><li class="reveal"><b><?= e($date) ?></b><span><?= e($evt) ?></span></li><?php endforeach ?>
-    </ol>
-  </div>
-</section>
-<?php endif ?>
+<?php partial('timeline'); ?>
 
 <section class="text-block">
   <div class="shell narrow">

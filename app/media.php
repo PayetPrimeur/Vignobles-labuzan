@@ -17,6 +17,7 @@ function media_slots(): array
         'histoire-archive'  => ['Notre histoire', 'Archive familiale', 'image'],
         'histoire-raphael'  => ['Notre histoire', 'Raphaël au chai à barriques', 'image'],
         'histoire-mathis'   => ['Notre histoire', 'Mathis dans les vignes', 'image'],
+        'frise-fond'        => ['Frise chronologique', 'Photo de fond par défaut (vignoble, archive)', 'image'],
         'gravieres-hero'    => ['Château des Gravières', 'Photo de la propriété', 'image'],
         'gravieres-chai'    => ['Château des Gravières', 'Chai et barriques', 'image'],
         'martignac-hero'    => ['Château Martignac', 'Photo de la propriété', 'image'],
@@ -24,6 +25,10 @@ function media_slots(): array
         'visites-photo'     => ['Visites', 'Dégustation au domaine', 'image'],
         'logo-ambassadeur'  => ['Château Martignac', 'Macaron Ambassadeur de Graves (si droit d’usage confirmé)', 'image'],
     ];
+    for ($i = 1; $i <= 12; $i++) {
+        $s['frise-' . $i]      = ['Frise chronologique', 'Étape ' . $i . ' — photo de la carte', 'image'];
+        $s['frise-' . $i . '-fond'] = ['Frise chronologique', 'Étape ' . $i . ' — grande photo de fond (archive, paysage)', 'image'];
+    }
     foreach (wines(true) as $slug => $w) {
         foreach (bottle_views() as $suffix => [$angle, $label]) {
             $s['vin-' . $slug . $suffix] = ['Bouteilles (PNG détouré, fond transparent, même cadrage pour toutes les vues)', $w['name'] . ' — ' . $label, 'cutout'];

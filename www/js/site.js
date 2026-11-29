@@ -114,6 +114,38 @@ document.querySelectorAll("[data-cslider]").forEach(function(cs){
   tr.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",upd);upd();
 });
 
+var tl=document.querySelector("[data-timeline]");
+if(tl){
+  var tItems=[].slice.call(tl.querySelectorAll("[data-tl-item]")),tBgs=[].slice.call(tl.querySelectorAll(".tl-bg")),
+      tBtns=[].slice.call(tl.querySelectorAll("[data-tl-go]")),tTrack=tl.querySelector(".tl-track"),
+      tFill=tl.querySelector(".tl-axis-fill"),tMeter=tl.querySelector(".tl-meter span"),tn=tItems.length,tCur=-1,tTick=false;
+  tl.setAttribute("data-ready","");
+  var tRange=function(){var r=tl.getBoundingClientRect(),pin=tl.querySelector(".tl-pin");return{top:r.top+window.scrollY,len:tl.offsetHeight-pin.offsetHeight}};
+  var tSet=function(i){
+    if(i===tCur)return;tCur=i;
+    tItems.forEach(function(el,k){el.classList.toggle("on",k===i);el.classList.toggle("near",Math.abs(k-i)===1)});
+    tBgs.forEach(function(el,k){el.classList.toggle("on",k===i)});
+    tBtns.forEach(function(b,k){if(k===i)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});
+    var a=tBtns[i];if(a&&a.parentNode.parentNode.scrollWidth>a.parentNode.parentNode.clientWidth){a.parentNode.parentNode.parentNode.scrollTo({left:a.offsetLeft-40,behavior:"smooth"})}
+  };
+  var tUpdate=function(){
+    tTick=false;
+    var g=tRange(),p=g.len>0?Math.min(1,Math.max(0,(window.scrollY-g.top)/g.len)):0,f=p*(tn-1);
+    tTrack.style.transform="translateY("+(-f*62)+"vh)";
+    if(tFill)tFill.style.height=(p*100)+"%";
+    if(tMeter)tMeter.style.height=(p*100)+"%";
+    tSet(Math.round(f));
+    tl.classList.toggle("done",p>.98);
+  };
+  window.addEventListener("scroll",function(){if(!tTick){tTick=true;requestAnimationFrame(tUpdate)}},{passive:true});
+  window.addEventListener("resize",tUpdate);
+  tBtns.forEach(function(b){b.addEventListener("click",function(){
+    var i=+b.getAttribute("data-tl-go"),g=tRange();
+    window.scrollTo({top:g.top+(tn>1?i/(tn-1):0)*g.len+1,behavior:calm?"auto":"smooth"});
+  })});
+  tUpdate();
+}
+
 var items=[].slice.call(document.querySelectorAll(".reveal"));
 if(items.length){
   if(calm||!("IntersectionObserver" in window)){items.forEach(function(el){el.classList.add("in")})}
