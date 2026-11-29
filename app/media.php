@@ -25,11 +25,9 @@ function media_slots(): array
         'logo-ambassadeur'  => ['Château Martignac', 'Macaron Ambassadeur de Graves (si droit d’usage confirmé)', 'image'],
     ];
     foreach (wines() as $slug => $w) {
-        $s['vin-' . $slug]          = ['Bouteilles (PNG détouré, fond transparent)', $w['name'] . ' — de face', 'cutout'];
-        $s['vin-' . $slug . '-gauche'] = ['Bouteilles (PNG détouré, fond transparent)', $w['name'] . ' — côté gauche de l’étiquette (bouteille tournée d’un quart de tour vers la droite)', 'cutout'];
-        $s['vin-' . $slug . '-droite'] = ['Bouteilles (PNG détouré, fond transparent)', $w['name'] . ' — côté droit de l’étiquette (bouteille tournée d’un quart de tour vers la gauche)', 'cutout'];
-        $s['vin-' . $slug . '-dos'] = ['Bouteilles (PNG détouré, fond transparent)', $w['name'] . ' — de dos', 'cutout'];
-        $s['vin-' . $slug . '-profil'] = ['Bouteilles (PNG détouré, fond transparent)', $w['name'] . ' — de profil (même cadrage que l’exemple du Grand Vin Rouge)', 'cutout'];
+        foreach (bottle_views() as $suffix => [$angle, $label]) {
+            $s['vin-' . $slug . $suffix] = ['Bouteilles (PNG détouré, fond transparent, même cadrage pour toutes les vues)', $w['name'] . ' — ' . $label, 'cutout'];
+        }
         $s['etiquette-' . $slug]    = ['Étiquettes (bouteilles 3D de l’accueil)', $w['name'] . ' — étiquette à plat, scan ou export du fichier d’impression', 'image'];
         $s['pdf-' . $slug . '-fr']  = ['Fiches techniques', $w['name'] . ' — fiche PDF en français', 'pdf'];
         $s['pdf-' . $slug . '-en']  = ['Fiches techniques', $w['name'] . ' — fiche PDF en anglais', 'pdf'];
@@ -53,13 +51,24 @@ function media_map(bool $reload = false): array
     return $map;
 }
 
-function media_defaults(): array
+function bottle_views(): array
 {
     return [
-        'vin-gravieres-grand-vin-rouge'        => '/assets/bouteilles/gravieres-grand-vin-rouge-face.webp',
-        'vin-gravieres-grand-vin-rouge-dos'    => '/assets/bouteilles/gravieres-grand-vin-rouge-dos.webp',
-        'vin-gravieres-grand-vin-rouge-profil' => '/assets/bouteilles/gravieres-grand-vin-rouge-profil.webp',
+        ''            => [0,    'de face, étiquette bien centrée'],
+        '-droite'     => [42,   'tournée vers la droite (étiquette décalée vers la gauche)'],
+        '-dos-droite' => [110,  'de trois-quarts dos, contre-étiquette à droite'],
+        '-dos'        => [180,  'de dos, contre-étiquette centrée'],
+        '-dos-gauche' => [-113, 'de trois-quarts dos, contre-étiquette à gauche'],
+        '-gauche'     => [-56,  'tournée vers la gauche (étiquette décalée vers la droite)'],
     ];
+}
+
+function media_defaults(): array
+{
+    $out = [];
+    $names = ['' => 'face', '-droite' => 'droite', '-dos-droite' => 'dos-droite', '-dos' => 'dos', '-dos-gauche' => 'dos-gauche', '-gauche' => 'gauche'];
+    foreach ($names as $suffix => $file) $out['vin-gravieres-grand-vin-rouge' . $suffix] = '/assets/bouteilles/gravieres-grand-vin-rouge-' . $file . '.webp';
+    return $out;
 }
 
 function media_url(string $slot, bool $thumb = false): ?string

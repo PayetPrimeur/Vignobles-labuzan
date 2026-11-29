@@ -27,7 +27,6 @@ const LABEL_ARC = Math.PI * 1.15;
 const LABEL_H = 0.9;
 const LABEL_Y = 0.98;
 
-const VIEWS = { face: 0, gauche: -Math.PI / 2, droite: Math.PI / 2, dos: Math.PI, profil: (239 * Math.PI) / 180 };
 
 function loadImage(url) {
   return new Promise((ok, ko) => {
@@ -58,19 +57,30 @@ function readView(im) {
     if (top < 0) top = y;
     bottom = y;
   }
-  return { w, h, px, left, right, top, bottom };
+  const k = 6;
+  const sl = new Float32Array(h).fill(-1), sr = new Float32Array(h).fill(-1);
+  for (let y = top; y <= bottom; y++) {
+    let a = 0, b = 0, n = 0;
+    for (let d = -k; d <= k; d++) {
+      const yy = y + d;
+      if (yy < top || yy > bottom || left[yy] < 0) continue;
+      a += left[yy]; b += right[yy]; n++;
+    }
+    if (n) { sl[y] = a / n; sr[y] = b / n; }
+  }
+  return { w, h, px, left: sl, right: sr, top, bottom };
 }
 
 async function photoBottle(d, envMap) {
-  const names = Object.keys(d.photos).filter((k) => k in VIEWS);
-  if (!names.includes('face') || !names.includes('dos')) return null;
-  const imgs = await Promise.all(names.map((k) => loadImage(d.photos[k])));
-  const views = imgs.map((im, i) => ({ ...readView(im), angle: VIEWS[names[i]] }));
-  const base = views[names.indexOf('face')];
+  const list = (d.photos || []).filter((p) => p && p.url);
+  if (!list.some((p) => p.angle === 0) || list.length < 2) return null;
+  const imgs = await Promise.all(list.map((p) => loadImage(p.url)));
+  const views = imgs.map((im, i) => ({ ...readView(im), angle: (list[i].angle * Math.PI) / 180 }));
+  const base = views[list.findIndex((p) => p.angle === 0)];
   const H = base.bottom - base.top + 1;
   const scale = 3.05 / H;
 
-  const step = 2;
+  const step = 6;
   const pts = [new Vector2(0, 0)];
   for (let k = 0; k <= H - 1; k += step) {
     const y = base.bottom - k;
@@ -79,50 +89,43 @@ async function photoBottle(d, envMap) {
   }
   pts.push(new Vector2(0, (H - 1) * scale));
 
-  const TW = 2048, TH = pts.length;
+  const TW = 2048, TH = Math.min(2048, H);
   const tc = document.createElement('canvas');
   tc.width = TW; tc.height = TH;
   const tg = tc.getContext('2d');
   const out = tg.createImageData(TW, TH);
   const o = out.data;
-  for (let j = 0; j < TH; j++) {
-    const frac = Math.min(1, Math.max(0, (pts[j].y) / ((H - 1) * scale)));
-    const ty = TH - 1 - j;
-    for (let i = 0; i < TW; i++) {
-      const a = (i / TW) * Math.PI * 2;
-      let R = 0, G = 0, B = 0, W = 0, best = null, bestC = -2;
-      for (const v of views) {
-        const rel = a - v.angle;
-        const cs = Math.cos(rel);
-        const vy = Math.round(v.bottom - frac * (v.bottom - v.top));
-        if (vy < 0 || vy >= v.h || v.left[vy] < 0) continue;
-        const cx = (v.left[vy] + v.right[vy]) / 2, hw = (v.right[vy] - v.left[vy]) / 2;
-        const x = Math.round(cx + hw * 0.97 * Math.sin(rel));
-        const p = (vy * v.w + Math.min(v.w - 1, Math.max(0, x))) * 4;
-        if (cs > bestC) { bestC = cs; best = p; best = [v, p]; }
-        if (cs <= 0.25) continue;
-        const wt = Math.pow(cs, 4);
-        R += v.px[p] * wt; G += v.px[p + 1] * wt; B += v.px[p + 2] * wt; W += wt;
+  const sample = (v, a, frac) => {
+    const vy = Math.round(v.bottom - frac * (v.bottom - v.top));
+    if (vy < 0 || vy >= v.h || v.left[vy] < 0) return null;
+    const cx = (v.left[vy] + v.right[vy]) / 2, hw = (v.right[vy] - v.left[vy]) / 2;
+    const x = Math.round(cx + hw * 0.97 * Math.sin(a - v.angle));
+    const p = (vy * v.w + Math.min(v.w - 1, Math.max(0, x))) * 4;
+    return p;
+  };
+  for (let i = 0; i < TW; i++) {
+    const a = (i / TW) * Math.PI * 2;
+    const ranked = views.map((v) => ({ v, c: Math.cos(a - v.angle) + (v.angle === 0 ? 0.32 : 0) })).sort((x, y) => y.c - x.c);
+    const A = ranked[0], B = ranked[1];
+    const seam = B && B.c > 0.2 ? Math.max(0, 1 - (A.c - B.c) / 0.1) * 0.5 : 0;
+    for (let j = 0; j < TH; j++) {
+      const frac = j / (TH - 1);
+      const q = ((TH - 1 - j) * TW + i) * 4;
+      const pa = sample(A.v, a, frac);
+      if (pa === null) { o[q + 3] = 255; continue; }
+      let r = A.v.px[pa], g = A.v.px[pa + 1], b = A.v.px[pa + 2];
+      if (seam > 0) {
+        const pb = sample(B.v, a, frac);
+        if (pb !== null) {
+          r = r * (1 - seam) + B.v.px[pb] * seam;
+          g = g * (1 - seam) + B.v.px[pb + 1] * seam;
+          b = b * (1 - seam) + B.v.px[pb + 2] * seam;
+        }
       }
-      const q = (ty * TW + i) * 4;
-      if (W > 0) { o[q] = R / W; o[q + 1] = G / W; o[q + 2] = B / W; }
-      else if (best) { const [v, p] = best; o[q] = v.px[p]; o[q + 1] = v.px[p + 1]; o[q + 2] = v.px[p + 2]; }
-      o[q + 3] = 255;
+      o[q] = r; o[q + 1] = g; o[q + 2] = b; o[q + 3] = 255;
     }
   }
   tg.putImageData(out, 0, 0);
-  let lo = Infinity, hi = -Infinity;
-  for (let j = Math.round(TH * 0.22); j <= Math.round(TH * 0.42); j += 2) {
-    const ty = TH - 1 - j;
-    for (let i = 0; i < TW; i += 2) {
-      let a = (i / TW) * Math.PI * 2;
-      if (a > Math.PI) a -= Math.PI * 2;
-      if (Math.abs(a) > Math.PI * 0.62) continue;
-      const q = (ty * TW + i) * 4;
-      if (o[q] + o[q + 1] + o[q + 2] > 540) { if (a < lo) lo = a; if (a > hi) hi = a; }
-    }
-  }
-  const labelAngle = Number.isFinite(lo) ? (lo + hi) / 2 : 0;
   const tex = new CanvasTexture(tc);
   tex.colorSpace = SRGBColorSpace;
   tex.anisotropy = 8;
@@ -142,7 +145,6 @@ async function photoBottle(d, envMap) {
   });
   const mesh = new Mesh(new LatheGeometry(pts, 160), mat);
   mesh.position.y = -1.52;
-  mesh.rotation.y = -labelAngle;
   const holder = new Group();
   holder.add(mesh);
   holder.visible = false;
@@ -275,7 +277,7 @@ async function init() {
   const loader = new TextureLoader();
   const bottles = await Promise.all(data.map(async (d) => {
     let b = null;
-    if (d.photos) { try { b = await photoBottle(d, env); } catch (e) { b = null; } }
+    if (d.photos && d.photos.length) { try { b = await photoBottle(d, env); } catch (e) { b = null; } }
     if (!b) b = buildBottle(d, env, loader);
     scene.add(b);
     return b;
