@@ -19,7 +19,7 @@ if(age){
     });
     yes.addEventListener("click",function(){
       try{localStorage.setItem("labuzan-age",String(Date.now()))}catch(err){}
-      root.classList.remove("age-ask");age.hidden=true;
+      root.classList.remove("age-ask");age.hidden=true;document.dispatchEvent(new Event("age:ok"));
     });
     no.addEventListener("click",function(){msg.hidden=false;no.disabled=true});
   }
@@ -54,24 +54,47 @@ if(dd&&ddBtn){
   dd.addEventListener("mouseleave",function(){if(desktop.matches&&!pinned)setDD(false)});
 }
 
-document.querySelectorAll("[data-cal]").forEach(function(box){
-  var btn=box.querySelector("[data-cal-load]");
-  if(!btn)return;
-  btn.addEventListener("click",function(){
-    var f=document.createElement("iframe");
-    f.src=box.getAttribute("data-cal");f.title=btn.textContent.trim();f.loading="lazy";
-    box.innerHTML="";box.appendChild(f);f.focus();
+var CK="labuzan-consent",CK_MAX=15552e6;
+var ckGet=function(){try{var o=JSON.parse(localStorage.getItem(CK)||"null");if(o&&Date.now()-o.t<CK_MAX)return o}catch(e){}return null};
+var ckSet=function(o){o.t=Date.now();try{localStorage.setItem(CK,JSON.stringify(o))}catch(e){}return o};
+var embeds={
+  cal:{sel:"[data-cal]",attr:"data-cal",btn:"[data-cal-load]",title:function(b){return b.querySelector("[data-cal-load]").textContent.trim()}},
+  map:{sel:"[data-map]",attr:"data-map",btn:"[data-map-load]",title:function(){return "Google Maps"}}
+};
+var embedOn=function(k){
+  document.querySelectorAll(embeds[k].sel).forEach(function(box){
+    if(box.classList.contains("on"))return;
+    var f=document.createElement("iframe");f.src=box.getAttribute(embeds[k].attr);f.title=embeds[k].title(box);f.loading="lazy";
+    if(k==="map"){f.referrerPolicy="no-referrer-when-downgrade";f.allowFullscreen=true}
+    box.innerHTML="";box.appendChild(f);box.classList.add("on");
+  });
+};
+var ckApply=function(o){Object.keys(embeds).forEach(function(k){if(o&&o[k])embedOn(k)})};
+Object.keys(embeds).forEach(function(k){
+  document.querySelectorAll(embeds[k].sel+" "+embeds[k].btn).forEach(function(b){
+    b.addEventListener("click",function(){var o=ckGet()||{cal:false,map:false};o[k]=true;ckSet(o);embedOn(k);ckHide()});
   });
 });
-
-var maps=[].slice.call(document.querySelectorAll("[data-map]"));
-var mapOn=function(box){var f=document.createElement("iframe");f.src=box.getAttribute("data-map");f.title="Google Maps";f.loading="lazy";f.referrerPolicy="no-referrer-when-downgrade";f.allowFullscreen=true;box.innerHTML="";box.appendChild(f);box.classList.add("on")};
-var mapOk=false;try{mapOk=localStorage.getItem("labuzan-maps")==="1"}catch(e){}
-maps.forEach(function(box){
-  if(mapOk){mapOn(box);return}
-  var b=box.querySelector("[data-map-load]");
-  if(b)b.addEventListener("click",function(){try{localStorage.setItem("labuzan-maps","1")}catch(e){}maps.forEach(mapOn)});
-});
+var ck=document.querySelector("[data-ck]"),ckHide=function(){if(ck)ck.hidden=true};
+if(ck){
+  var opts=ck.querySelector("[data-ck-opts]"),more=ck.querySelector("[data-ck-more]"),save=ck.querySelector("[data-ck-save]"),
+      boxes=[].slice.call(ck.querySelectorAll("[data-ck-key]"));
+  var ckShow=function(custom){
+    var o=ckGet();boxes.forEach(function(x){x.checked=!!(o&&o[x.getAttribute("data-ck-key")])});
+    opts.hidden=!custom;save.hidden=!custom;more.hidden=!!custom;ck.hidden=false;
+  };
+  var ckDone=function(o){var old=ckGet();ckSet(o);ckHide();if(old&&Object.keys(embeds).some(function(k){return old[k]&&!o[k]}))location.reload();else ckApply(o)};
+  ck.querySelector("[data-ck-all]").addEventListener("click",function(){ckDone({cal:true,map:true})});
+  ck.querySelectorAll("[data-ck-deny]").forEach(function(b){b.addEventListener("click",function(){ckDone({cal:false,map:false})})});
+  more.addEventListener("click",function(){ckShow(true);boxes[0].focus()});
+  save.addEventListener("click",function(){var o={};boxes.forEach(function(x){o[x.getAttribute("data-ck-key")]=x.checked});ckDone(o)});
+  document.querySelectorAll("[data-ck-open]").forEach(function(b){b.addEventListener("click",function(){ckShow(true)})});
+  if(!ckGet()){
+    if(root.classList.contains("age-ask"))document.addEventListener("age:ok",function(){ckShow(false)},{once:true});
+    else ckShow(false);
+  }
+}
+ckApply(ckGet());
 
 var hs=document.querySelector("[data-slider]");
 if(hs){

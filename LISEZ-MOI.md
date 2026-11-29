@@ -113,5 +113,9 @@ Dans Textes et vins, ouvrir la cuvée, mettre à jour l'année et les informatio
 Voir `DEPLOIEMENT.md` (OVH, étape par étape).
 
 ## Carte Google Maps
-- Pages Visites (« Nous trouver ») et Contact. La carte ne se charge qu'après un clic sur « Afficher la carte » (cookies Google, RGPD), puis s'affiche directement aux visites suivantes.
+- Pages Visites (« Nous trouver ») et Contact. La carte se charge seulement si le visiteur a accepté Google Maps dans le bandeau cookies, ou s'il clique sur « Afficher la carte ».
 - Sans réglage, elle utilise le lien d'intégration public de Google Maps. Pour passer par l'API officielle (Maps Embed API, gratuite), créer une clé sur console.cloud.google.com, la limiter au domaine du site, et la renseigner dans `app/config.php` : `'google_maps_key' => '...'`.
+
+## Bandeau cookies
+- Apparaît après la vérification de l'âge : Tout accepter, Tout refuser, Personnaliser (Calendly, Google Maps), et « Continuer sans accepter ».
+- Accepter affiche directement le calendrier et la carte. Le choix est gardé 6 mois et modifiable via « Gestion des cookies » dans le pied de page.
