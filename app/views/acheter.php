@@ -42,7 +42,7 @@
           <legend><?= e(t('Cuvées et nombre de bouteilles *', 'Wines and number of bottles *')) ?></legend>
           <?php foreach (order_wines() as $slug => $w): $val = $f['qty'][$slug] ?? ($pre === $slug && !$er ? '6' : ''); ?>
           <label class="qty-row">
-            <span class="qty-name"><span class="dot dot-<?= e($w['color']) ?>" aria-hidden="true"></span><?= e($w['name']) ?> <small><?= e($w['vintage']) ?></small></span>
+            <span class="qty-name"><?= e($w['name']) ?> <small><?= e($w['vintage']) ?></small></span>
             <input type="number" name="qty[<?= e($slug) ?>]" min="0" max="999" step="1" inputmode="numeric" value="<?= e((string)$val) ?>" aria-label="<?= e(t('Nombre de bouteilles', 'Number of bottles') . ' – ' . $w['name']) ?>">
           </label>
           <?php endforeach ?>

@@ -80,7 +80,7 @@
           <h3><a class="es-link" href="<?= e(url($ch['route'])) ?>"><?= e($ch['name']) ?></a></h3>
           <?= cx('p', 'home.' . $key . '_text', ['class' => 'es-t']) ?>
           <ul class="es-wines">
-            <?php foreach (wines_of($key) as $w): ?><li><a href="<?= e(url('vin', ['slug' => $w['slug']])) ?>"><span class="dot dot-<?= e($w['color']) ?>" aria-hidden="true"></span><?= e($w['short']) ?></a></li><?php endforeach ?>
+            <?php foreach (wines_of($key) as $w): ?><li><a href="<?= e(url('vin', ['slug' => $w['slug']])) ?>"><?= e($w['short']) ?></a></li><?php endforeach ?>
           </ul>
           <span class="es-go"><?= e(t('Découvrir la propriété', 'Discover the estate')) ?><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M1 8h25M20 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
         </div>

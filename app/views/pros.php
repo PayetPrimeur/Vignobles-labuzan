@@ -20,7 +20,7 @@
       <ul class="sheets">
         <?php foreach (array_keys(wines()) as $slug): $w = wine($slug); $pfr = media_url('pdf-' . $slug . '-fr'); $pen = media_url('pdf-' . $slug . '-en'); ?>
         <li>
-          <a href="<?= e(url('vin', ['slug' => $slug])) ?>"><span class="dot dot-<?= e($w['color']) ?>" aria-hidden="true"></span><?= e($w['name']) ?> <small><?= e($w['vintage']) ?></small></a>
+          <a href="<?= e(url('vin', ['slug' => $slug])) ?>"><?= e($w['name']) ?> <small><?= e($w['vintage']) ?></small></a>
           <span class="sheet-dl">
             <?php if ($pfr): ?><a class="lnk" href="<?= e($pfr) ?>" target="_blank" rel="noopener">PDF FR</a><?php endif ?>
             <?php if ($pen): ?><a class="lnk" href="<?= e($pen) ?>" target="_blank" rel="noopener">PDF EN</a><?php endif ?>

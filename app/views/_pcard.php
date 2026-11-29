@@ -6,7 +6,7 @@
   <div class="pcard-body">
     <span class="pcard-maker"><?= e(chateaux()[$w['chateau']]['name']) ?></span>
     <h3><a href="<?= e($u) ?>"><?= e($w['short'] === $w['name'] ? $w['name'] : $w['short']) ?></a></h3>
-    <span class="pcard-meta"><span class="dot dot-<?= e($w['color']) ?>" aria-hidden="true"></span><?= e(trim(($w['appellation'] !== '' ? $w['appellation'] . ' · ' : '') . wine_color_label($w['color']) . ($w['vintage'] !== '' ? ' · ' . $w['vintage'] : ''))) ?></span>
+    <span class="pcard-meta"><?= e(trim(($w['appellation'] !== '' ? $w['appellation'] . ' · ' : '') . wine_color_label($w['color']) . ($w['vintage'] !== '' ? ' · ' . $w['vintage'] : ''))) ?></span>
     <?php if ($w['signature'] !== ''): ?><p class="pcard-sum"><?= e($w['signature']) ?></p><?php endif ?>
     <div class="pcard-foot"><a class="btn" href="<?= e($u) ?>"><?= e(t('Voir la fiche', 'View the wine')) ?></a></div>
   </div>

@@ -6,7 +6,7 @@
       <h2><?= e($c['name']) ?></h2>
       <p class="other-sig"><?= e($c['signature']) ?></p>
     </div>
-    <ul class="other-wines"><?php foreach (wines_of($key) as $w): ?><li><a href="<?= e(url('vin', ['slug' => $w['slug']])) ?>"><span class="dot dot-<?= e($w['color']) ?>" aria-hidden="true"></span><?= e($w['short']) ?></a></li><?php endforeach ?></ul>
+    <ul class="other-wines"><?php foreach (wines_of($key) as $w): ?><li><a href="<?= e(url('vin', ['slug' => $w['slug']])) ?>"><?= e($w['short']) ?></a></li><?php endforeach ?></ul>
     <a class="btn" href="<?= e(url($c['route'])) ?>"><?= e(t('Découvrir', 'Discover')) ?> <?= e($c['name']) ?></a>
   </div>
 </section>

@@ -21,7 +21,7 @@ $bg = media_url($chateau . '-hero');
       ?>
       <article class="ws-item<?= $i === 0 ? ' on' : '' ?>" data-ws-item data-panel="<?= e(wine_panel($w)) ?>" style="--hue:<?= e(wine_hue($w)) ?>">
         <div class="ws-copy">
-          <p class="ws-k"><span class="dot dot-<?= e($w['color']) ?>" aria-hidden="true"></span><?= e(trim(($w['appellation'] !== '' ? $w['appellation'] . ' · ' : '') . wine_color_label($w['color']) . ($w['vintage'] !== '' ? ' · ' . $w['vintage'] : ''))) ?></p>
+          <p class="ws-k"><?= e(trim(($w['appellation'] !== '' ? $w['appellation'] . ' · ' : '') . wine_color_label($w['color']) . ($w['vintage'] !== '' ? ' · ' . $w['vintage'] : ''))) ?></p>
           <h3 class="ws-t"><span><a href="<?= e($u) ?>"><?= e($w['short']) ?></a></span></h3>
           <?php if ($w['signature'] !== ''): ?><p class="ws-sig"><?= e($w['signature']) ?></p><?php endif ?>
           <?= cx('p', $sl('accroche'), ['class' => 'ws-txt']) ?>
