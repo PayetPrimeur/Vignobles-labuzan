@@ -2,6 +2,13 @@
 cd /d "%~dp0"
 title Site Vignobles Labuzan (local)
 
+where git >nul 2>nul
+if not errorlevel 1 if exist ".git" (
+  echo Mise a jour depuis GitHub...
+  git pull --ff-only
+  echo.
+)
+
 set "PHP="
 for /d %%D in ("C:\wamp64\bin\php\php*" "C:\wamp\bin\php\php*") do if exist "%%D\php.exe" set "PHP=%%D\php.exe"
 

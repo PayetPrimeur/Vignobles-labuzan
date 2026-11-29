@@ -13,6 +13,9 @@
 3. Double-cliquez sur **demarrer.bat** et laissez la fenêtre noire ouverte.
 4. Ouvrez http://localhost:8001 dans votre navigateur.
 
+### Mise à jour automatique (sans retélécharger)
+Si le dossier a été récupéré avec Git (`git clone https://github.com/PayetPrimeur/Vignobles-labuzan.git C:\vignobles-labuzan`, ou « Clone repository » dans GitHub Desktop), **demarrer.bat** récupère tout seul la dernière version depuis GitHub à chaque lancement. Il faut Git pour Windows (https://git-scm.com/download/win) ; la première fois, Windows demande de se connecter à GitHub. `app/config.php` et la base locale `storage/dev.sqlite` ne sont jamais écrasés.
+
 Au premier lancement, `app/config.php` est créé avec une clé d'installation (ligne `install_key`). Diagnostic : http://localhost:8001/check.php?key=VOTRE_CLE
 
 ### En ligne de commande
