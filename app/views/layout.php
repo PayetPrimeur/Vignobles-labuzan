@@ -11,7 +11,7 @@ $hours   = cellar_hours();
 <html lang="<?= e(lang()) ?>">
 <head>
 <meta charset="utf-8">
-<script nonce="<?= CSP_NONCE ?>">(function(d){d.classList.add("js");try{var v=+localStorage.getItem("labuzan-age");if(!(v&&Date.now()-v<2592e6))d.classList.add("age-ask")}catch(e){d.classList.add("age-ask")}})(document.documentElement)</script>
+<script nonce="<?= CSP_NONCE ?>">(function(d){d.classList.add("js");try{var v=+localStorage.getItem("labuzan-age");if(!(v&&Date.now()-v<2592e6))d.classList.add("age-ask")}catch(e){d.classList.add("age-ask")}<?php if ($current === 'home'): ?>try{if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&window.WebGLRenderingContext){d.classList.add("hs-wait");setTimeout(function(){d.classList.remove("hs-wait")},9000)}}catch(e){}<?php endif ?>})(document.documentElement)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title><?= e($title) ?></title>
 <?php if (!empty($page['description'])): ?><meta name="description" content="<?= e($page['description']) ?>">

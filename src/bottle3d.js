@@ -28,9 +28,14 @@ const LABEL_H = 1.08;
 const LABEL_Y = 1.0;
 
 
+function done(ok) {
+  if (root) root.classList.toggle('hs-3d', ok);
+  document.documentElement.classList.remove('hs-wait');
+}
+
 const pause = () => new Promise((r) => setTimeout(r, 0));
 const idle = () => new Promise((r) => {
-  const go = () => ('requestIdleCallback' in window ? requestIdleCallback(() => r(), { timeout: 1200 }) : setTimeout(r, 200));
+  const go = () => ('requestIdleCallback' in window ? requestIdleCallback(() => r(), { timeout: 300 }) : setTimeout(r, 50));
   if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
 });
 
@@ -326,7 +331,7 @@ function buildBottle(d, envMap, loader, logo) {
 }
 
 async function init() {
-  if (!stage || calm || !webglOk()) return;
+  if (!stage || calm || !webglOk()) { done(false); return; }
   await idle();
   await fontsReady();
 
@@ -455,7 +460,7 @@ async function init() {
       if (frames === 45 && slow > 22) { dpr = 1; renderer.setPixelRatio(dpr); resize(); slow = 0; }
       if (frames === 90 && slow > 22) skip = true;
     }
-    if (!shown) { shown = true; requestAnimationFrame(() => root.classList.add('hs-3d')); }
+    if (!shown) { shown = true; requestAnimationFrame(() => done(true)); }
     if (visible && !document.hidden) raf = requestAnimationFrame(frame);
   };
   const play = () => { if (!raf && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } };
@@ -464,4 +469,4 @@ async function init() {
   play();
 }
 
-init().catch(() => { root && root.classList.remove('hs-3d'); });
+init().catch(() => { done(false); });

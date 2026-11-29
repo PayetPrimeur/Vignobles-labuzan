@@ -966,3 +966,8 @@ h1 strong{font-size:.64em;font-weight:500;letter-spacing:-.035em}
 .hs-turn{transition:opacity .45s var(--ease)}
 .hs-3d .hs-turn{opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility 0s .45s}
 .hs-3d .hs-float{animation:none}
+.hs-wait .hs-turn,.hs-wait .hs-shadow{opacity:0;transition:none}
+.hs-canvas{opacity:0;transition:opacity .7s var(--ease)}
+.hs-3d .hs-canvas{opacity:1}
+.hs-wait .hs-stage::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid rgba(161,139,96,.25);border-top-color:var(--or);border-radius:50%;animation:hs-spin 1s linear infinite}
+@keyframes hs-spin{to{transform:rotate(360deg)}}
