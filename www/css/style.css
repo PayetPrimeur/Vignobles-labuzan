@@ -64,10 +64,7 @@ address{font-style:normal}
 .nav{position:sticky;top:0;z-index:50;background:rgba(247,244,237,.94);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--ligne)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:var(--nav-h)}
 .brand{display:inline-flex;align-items:center;gap:14px;line-height:1;color:var(--vert)}
-.brand-logo{height:64px;width:auto;display:block}
-.brand-txt{display:grid;justify-items:start}
-.brand-k{font:500 .62rem/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--or-fonce);margin-bottom:4px;padding-left:2px}
-.brand-n{font:400 1.55rem/.95 var(--serif);letter-spacing:.01em}
+.brand-logo{height:70px;width:auto;display:block}
 .nav-links{display:flex;align-items:center;gap:clamp(14px,1.6vw,26px);white-space:nowrap}
 .brand,.nav-cta,.lang{white-space:nowrap;flex-shrink:0}
 .nav-links>a:not(.btn),.dd-btn{position:relative;font:500 .88rem/1.2 var(--sans);letter-spacing:.02em;color:var(--encre);padding:8px 0;background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
@@ -548,7 +545,6 @@ html[lang=en] .quote::before{content:"“"}html[lang=en] .quote::after{content:"
 @media (max-width:900px){
   :root{--nav-h:72px}
   .brand-logo{height:52px}
-  .brand-n{font-size:1.3rem}
   .hero-in,.wine-hero-in,.contact-grid{grid-template-columns:1fr}
   .hero-media{max-width:520px}
   .hero-media::before{inset:-12px 12px 12px -12px}
@@ -699,4 +695,4 @@ html[lang=en] .quote::before{content:"“"}html[lang=en] .quote::after{content:"
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
   .js .reveal{opacity:1;transform:none}
 }
-@media (min-width:1201px) and (max-width:1400px){.brand-txt{display:none}.nav-links{gap:18px}.nav-cta{padding:10px 14px}}
+@media (min-width:1201px) and (max-width:1400px){.nav-links{gap:18px}.nav-cta{padding:10px 14px}}

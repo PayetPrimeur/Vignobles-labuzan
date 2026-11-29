@@ -49,7 +49,6 @@ $hours   = cellar_hours();
   <div class="shell nav-in">
     <a class="brand" href="<?= e(url('home')) ?>" aria-label="<?= e(site('name') . ' – ' . t('accueil', 'home')) ?>">
       <img class="brand-logo" src="<?= e(asset('assets/img/logo-labuzan-240.png')) ?>" alt="" width="120" height="134">
-      <span class="brand-txt"><span class="brand-k"><?= e(t('Famille Labuzan', 'Famille Labuzan')) ?></span><span class="brand-n">Vignobles Labuzan</span></span>
     </a>
 
     <nav class="nav-links" id="menu" aria-label="<?= e(t('Navigation principale', 'Main navigation')) ?>">
