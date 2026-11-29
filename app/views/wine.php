@@ -175,7 +175,7 @@ $has_vintage = c($slot('citation')) !== '' || $figures || c($slot('climat')) !==
 <?php partial('cta_band', [
     'title' => t('Déguster ce vin <em>à la propriété.</em>', 'Taste this wine <em>at the estate.</em>'),
     'text'  => t('Visite et dégustation gratuites à Portets, sur réservation. Nos vins sont disponibles au caveau et sur demande de commande.', 'Free visit and tasting in Portets, by reservation. Our wines are available at the cellar door and by order request.'),
-    'ctas'  => [[t('Réserver une visite gratuite', 'Book a free visit'), url('visites') . '#reserver'], [t('Acheter nos vins', 'Buy our wines'), url('acheter')]],
+    'ctas'  => [[t('Réserver une visite gratuite', 'Book a free visit'), url('visites') . '#reserver'], [t('Commander en ligne', 'Order online'), url('acheter')]],
 ]); ?>
 
 <?php $others = array_filter(wines_of($wine['chateau']), fn($o) => $o['slug'] !== $s); if ($others): ?>

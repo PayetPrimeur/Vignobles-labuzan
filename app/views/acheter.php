@@ -1,7 +1,7 @@
 <?php $hours = cellar_hours(); $f = $order['form']; $er = $order['errors']; $pre = (string)($_GET['vin'] ?? ''); ?>
 <?php partial('page_head', [
-    'eyebrow'  => t('Acheter nos vins', 'Buy our wines'),
-    'h1'       => t('<strong>Acheter nos vins</strong> <em>directement à la propriété.</em>', '<strong>Buy our wines</strong> <em>directly at the estate.</em>'),
+    'eyebrow'  => t('Commander en ligne', 'Order online'),
+    'h1'       => t('<strong>Commander en ligne</strong> <em>les vins de la propriété.</em>', '<strong>Order online</strong> <em>our estate wines.</em>'),
     'sub_slot' => 'acheter.intro',
     'bg'       => 'acheter-hero',
     'short'    => true,

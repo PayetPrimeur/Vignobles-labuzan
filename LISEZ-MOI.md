@@ -29,12 +29,12 @@ En local, la base est un simple fichier SQLite (`storage/dev.sqlite`), créé au
 | Château Martignac | `/chateau-martignac/` |
 | Fiche d'une cuvée (produit) | sous son château : `/chateau-des-gravieres/grand-vin-rouge/`, `/chateau-des-gravieres/grand-vin-blanc/`, `/chateau-des-gravieres/la-grave-singalier/`, `/chateau-des-gravieres/gravea/`, `/chateau-martignac/rouge/`, `/chateau-martignac/blanc/` |
 | Visites & dégustations | `/visites-degustations/` |
-| Acheter nos vins | `/acheter-nos-vins/` |
+| Commander en ligne | `/commander-en-ligne/` |
 | Professionnels | `/professionnels/` |
 | Contact | `/contact/` |
 | Mentions légales / Confidentialité | `/mentions-legales/`, `/confidentialite/` |
 
-Une adresse sans « / » final est redirigée vers la bonne. La version anglaise est sous `/en/` (`/en/our-history/`, `/en/our-wines/gravea/`, `/en/visits-tastings/`, `/en/buy-our-wines/`, `/en/trade/`, `/en/contact/`…). Elle se coupe avec `'english' => false` dans `app/config.php`.
+Une adresse sans « / » final est redirigée vers la bonne. La version anglaise est sous `/en/` (`/en/our-history/`, `/en/our-wines/gravea/`, `/en/visits-tastings/`, `/en/order-online/`, `/en/trade/`, `/en/contact/`…). Elle se coupe avec `'english' => false` dans `app/config.php`.
 
 Les anciennes adresses `/nos-vins/…` et celles du site WordPress (`/les-origines/`, `/contact-visites/`, `/chateau-du-barrailh/`…) sont redirigées vers les nouvelles pages : liste dans `app/redirects.php`.
 
@@ -72,7 +72,7 @@ Certains textes et données du cahier des charges doivent être confirmés par l
 
 ## Formulaires
 - **Contact** (`/contact/`) et **Professionnels** (`/professionnels/`, avec société, pays, activité) : enregistrés dans Messages et envoyés par e-mail.
-- **Demande de commande** (`/acheter-nos-vins/`) : cuvées disponibles, quantités, retrait ou livraison. Enregistrée dans Demandes et envoyée par e-mail. Pas de paiement en ligne.
+- **Demande de commande** (`/commander-en-ligne/`) : cuvées disponibles, quantités, retrait ou livraison. Enregistrée dans Demandes et envoyée par e-mail. Pas de paiement en ligne.
 - Protection : question anti-spam, champ piège, délai minimum, limite d'envois, case de consentement RGPD.
 
 ## Réservation des visites

@@ -68,7 +68,7 @@ $hours   = cellar_hours();
         </div>
       </div>
       <a href="<?= e(url('visites')) ?>"<?= nav_current($current, 'visites') ?>><?= e(t('Visites & dégustations', 'Visits & tastings')) ?></a>
-      <a href="<?= e(url('acheter')) ?>"<?= nav_current($current, 'acheter') ?>><?= e(t('Acheter nos vins', 'Buy our wines')) ?></a>
+      <a href="<?= e(url('acheter')) ?>"<?= nav_current($current, 'acheter') ?>><?= e(t('Commander en ligne', 'Order online')) ?></a>
       <a href="<?= e(url('pros')) ?>"<?= nav_current($current, 'pros') ?>><?= e(t('Professionnels', 'Trade')) ?></a>
       <a href="<?= e(url('contact')) ?>"<?= nav_current($current, 'contact') ?>><?= e(t('Contact', 'Contact')) ?></a>
       <?php if (english_enabled() && isset($page['route'])): ?>
@@ -116,7 +116,7 @@ $hours   = cellar_hours();
         <li><a href="<?= e(url('gravieres')) ?>">Château des Gravières</a></li>
         <li><a href="<?= e(url('martignac')) ?>">Château Martignac</a></li>
         <li><a href="<?= e(url('visites')) ?>"><?= e(t('Visites & dégustations', 'Visits & tastings')) ?></a></li>
-        <li><a href="<?= e(url('acheter')) ?>"><?= e(t('Acheter nos vins', 'Buy our wines')) ?></a></li>
+        <li><a href="<?= e(url('acheter')) ?>"><?= e(t('Commander en ligne', 'Order online')) ?></a></li>
         <li><a href="<?= e(url('pros')) ?>"><?= e(t('Professionnels', 'Trade')) ?></a></li>
         <li><a href="<?= e(url('contact')) ?>"><?= e(t('Contact', 'Contact')) ?></a></li>
       </ul>

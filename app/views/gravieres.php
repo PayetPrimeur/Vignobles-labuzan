@@ -22,7 +22,7 @@
 <?php partial('cta_band', [
     'title' => t('Découvrez nos vins <em>là où ils prennent vie.</em>', 'Discover our wines <em>where they come to life.</em>'),
     'text'  => t('Visite et dégustation gratuites, privatives, en français ou en anglais.', 'Free private visit and tasting, in French or English.'),
-    'ctas'  => [[t('Réserver une visite gratuite', 'Book a free visit'), url('visites') . '#reserver'], [t('Acheter nos vins', 'Buy our wines'), url('acheter')]],
+    'ctas'  => [[t('Réserver une visite gratuite', 'Book a free visit'), url('visites') . '#reserver'], [t('Commander en ligne', 'Order online'), url('acheter')]],
 ]); ?>
 
 <?php partial('faq', ['slot' => 'gravieres.faq']); ?>

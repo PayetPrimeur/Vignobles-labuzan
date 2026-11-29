@@ -13,6 +13,8 @@ function legacy_redirects(): array
         '/chateau-du-barrailh/'          => '/notre-histoire/',
         '/chateau-pontet-la-graviere/'   => '/chateau-des-gravieres/',
         '/nos-vins/'                     => '/chateau-des-gravieres/',
+        '/acheter-nos-vins/'             => '/commander-en-ligne/',
+        '/en/buy-our-wines/'             => '/en/order-online/',
         '/en/our-wines/'                 => '/en/chateau-des-gravieres/',
         '/contact-visites/'              => '/visites-degustations/',
         '/credits-et-mentions-legales/'  => '/mentions-legales/',

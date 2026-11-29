@@ -56,7 +56,7 @@
 <?php partial('cta_band', [
     'title' => t('Déguster nos vins <em>à Portets.</em>', 'Taste our wines <em>in Portets.</em>'),
     'text'  => t('Visite et dégustation gratuites, privatives, en français ou en anglais.', 'Free private visit and tasting, in French or English.'),
-    'ctas'  => [[t('Réserver une visite gratuite', 'Book a free visit'), url('visites') . '#reserver'], [t('Acheter nos vins', 'Buy our wines'), url('acheter')]],
+    'ctas'  => [[t('Réserver une visite gratuite', 'Book a free visit'), url('visites') . '#reserver'], [t('Commander en ligne', 'Order online'), url('acheter')]],
 ]); ?>
 
 <?php partial('faq', ['slot' => 'martignac.faq']); ?>

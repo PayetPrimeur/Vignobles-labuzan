@@ -9,7 +9,7 @@ function routes(): array
         'gravieres'       => ['fr' => '/chateau-des-gravieres/', 'en' => '/en/chateau-des-gravieres/'],
         'martignac'       => ['fr' => '/chateau-martignac/',     'en' => '/en/chateau-martignac/'],
         'visites'         => ['fr' => '/visites-degustations/',  'en' => '/en/visits-tastings/'],
-        'acheter'         => ['fr' => '/acheter-nos-vins/',      'en' => '/en/buy-our-wines/'],
+        'acheter'         => ['fr' => '/commander-en-ligne/',    'en' => '/en/order-online/'],
         'pros'            => ['fr' => '/professionnels/',        'en' => '/en/trade/'],
         'contact'         => ['fr' => '/contact/',               'en' => '/en/contact/'],
         'mentions'        => ['fr' => '/mentions-legales/',      'en' => '/en/legal-notice/'],

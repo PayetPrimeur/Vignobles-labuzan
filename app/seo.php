@@ -30,9 +30,9 @@ function seo_pages(): array
               'Free private visit and tasting of our family estate in Portets, in the Graves. From 1 to 20 people, in French or English, by reservation.'),
         ],
         'acheter' => [
-            t('Acheter nos vins à la propriété – Vignobles Labuzan', 'Buy our wines at the estate – Vignobles Labuzan'),
-            t('Achetez les vins des Vignobles Labuzan directement à la propriété, à Portets. Caveau ouvert du lundi au vendredi ; tarifs et livraison sur demande.',
-              'Buy Vignobles Labuzan wines directly at the estate in Portets. Cellar door open Monday to Friday; prices and delivery on request.'),
+            t('Commander en ligne nos vins de Graves – Vignobles Labuzan', 'Order our Graves wines online – Vignobles Labuzan'),
+            t('Commandez en ligne les vins des Vignobles Labuzan : choisissez vos cuvées et quantités, nous vous répondons avec nos tarifs et la livraison. Retrait possible au caveau à Portets.',
+              'Order Vignobles Labuzan wines online: choose your wines and quantities, we reply with our prices and delivery terms. Collection possible at the cellar door in Portets.'),
         ],
         'pros' => [
             t('Professionnels – Vignobles Labuzan, vins de Graves', 'Trade – Vignobles Labuzan, Graves wines'),

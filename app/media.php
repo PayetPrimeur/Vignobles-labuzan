@@ -21,7 +21,7 @@ function media_slots(): array
         'martignac-hero'    => ['Château Martignac', 'Photo de la propriété (en-tête de page et carte de l’accueil)', 'image'],
         'martignac-sol'     => ['Château Martignac', 'Fosse pédologique / argile bleue', 'image'],
         'visites-hero'      => ['Visites', 'Grande photo d’en-tête de page', 'image'],
-        'acheter-hero'      => ['Acheter nos vins', 'Grande photo d’en-tête de page', 'image'],
+        'acheter-hero'      => ['Commander en ligne', 'Grande photo d’en-tête de page', 'image'],
         'pros-hero'         => ['Professionnels', 'Grande photo d’en-tête de page', 'image'],
         'contact-hero'      => ['Contact', 'Grande photo d’en-tête de page', 'image'],
         'visites-photo'     => ['Visites', 'Dégustation au domaine', 'image'],
