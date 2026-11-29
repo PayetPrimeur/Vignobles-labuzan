@@ -93,3 +93,10 @@ body.adm{margin:0;background:var(--ivoire);color:var(--encre);font:400 1rem/1.55
 .media-prev{aspect-ratio:4/3;background:var(--sable);display:grid;place-items:center;overflow:hidden}
 .media-prev img{width:100%;height:100%;object-fit:cover}
 @media (max-width:900px){.adm-split{grid-template-columns:1fr}.adm-side{position:static;max-height:none;border:0;padding:0}.langs.two{grid-template-columns:1fr}}
+
+.btn-xs{min-height:32px;padding:4px 10px;font-size:.78rem}
+.inline-form{display:inline-flex!important;gap:4px;margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.adm-form{max-width:720px;margin:0}
+.adm-form .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:700px){.adm-form .two{grid-template-columns:1fr}}

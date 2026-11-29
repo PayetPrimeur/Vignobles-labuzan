@@ -24,11 +24,6 @@ function seo_pages(): array
             t("Découvrez le Château Martignac, propriété de la famille Labuzan dans les Graves, son terroir d'argile bleue et ses vins rouges et blancs distingués Ambassadeurs de Graves.",
               'Discover Château Martignac, owned by the Labuzan family in the Graves, its blue clay terroir and its red and white wines selected as Ambassadeurs de Graves.'),
         ],
-        'vins' => [
-            t('Nos vins – Graves et Bordeaux Supérieur | Vignobles Labuzan', 'Our wines – Graves and Bordeaux Supérieur | Vignobles Labuzan'),
-            t('Les six cuvées des Vignobles Labuzan : Château des Gravières, Château Martignac, La Grave Singalier et Gravéa, vins de Graves rouges et blancs secs.',
-              'The six cuvées of Vignobles Labuzan: Château des Gravières, Château Martignac, La Grave Singalier and Gravéa, red and dry white Graves wines.'),
-        ],
         'visites' => [
             t('Visite et dégustation gratuites à Portets – Vignobles Labuzan', 'Free visit and tasting in Portets – Vignobles Labuzan'),
             t('Visite privative et dégustation gratuites de notre propriété familiale à Portets, dans les Graves. De 1 à 20 personnes, en français ou en anglais, sur réservation.',
@@ -124,7 +119,7 @@ function wine_jsonld(array $w): string
         '@type'    => 'BreadcrumbList',
         'itemListElement' => [
             ['@type' => 'ListItem', 'position' => 1, 'name' => t('Accueil', 'Home'), 'item' => $base . url('home')],
-            ['@type' => 'ListItem', 'position' => 2, 'name' => t('Nos vins', 'Our wines'), 'item' => $base . url('vins')],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => chateaux()[$w['chateau']]['name'], 'item' => $base . url(chateaux()[$w['chateau']]['route'])],
             ['@type' => 'ListItem', 'position' => 3, 'name' => $w['name'], 'item' => $p['url']],
         ],
     ];

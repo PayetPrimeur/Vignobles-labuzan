@@ -21,7 +21,7 @@
       <?= cx('p', 'home.hero_text', ['class' => 'hero-lead']) ?>
       <div class="ctas">
         <a class="btn btn-solid" href="<?= e(url('visites')) ?>#reserver"><?= e(t('Réserver une visite gratuite', 'Book a free visit')) ?></a>
-        <a class="btn" href="<?= e(url('vins')) ?>"><?= e(t('Découvrir nos vins', 'Discover our wines')) ?></a>
+        <a class="btn" href="#nos-chateaux"><?= e(t('Découvrir nos vins', 'Discover our wines')) ?></a>
       </div>
     </div>
     <div class="hs-stage">
@@ -64,7 +64,7 @@
   </div>
 </section>
 
-<section class="estates">
+<section class="estates" id="nos-chateaux">
   <div class="shell">
     <?php partial('sec_head', ['eyebrow' => t('Nos propriétés', 'Our estates'), 'slot' => 'home.chateaux_title', 'center' => true]); ?>
     <div class="estate-cards">

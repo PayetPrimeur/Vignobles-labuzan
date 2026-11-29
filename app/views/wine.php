@@ -25,7 +25,7 @@ $has_vintage = c($slot('citation')) !== '' || $figures || c($slot('climat')) !==
 ?>
 <nav class="crumbs shell" aria-label="<?= e(t('Fil d’Ariane', 'Breadcrumb')) ?>">
   <a href="<?= e(url('home')) ?>"><?= e(t('Accueil', 'Home')) ?></a><span aria-hidden="true">/</span>
-  <a href="<?= e(url('vins')) ?>"><?= e(t('Nos vins', 'Our wines')) ?></a><span aria-hidden="true">/</span>
+  <a href="<?= e(url($ch['route'])) ?>"><?= e($ch['name']) ?></a><span aria-hidden="true">/</span>
   <span aria-current="page"><?= e($wine['name']) ?></span>
 </nav>
 

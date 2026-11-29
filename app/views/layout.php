@@ -54,23 +54,16 @@ $hours   = cellar_hours();
     <nav class="nav-links" id="menu" aria-label="<?= e(t('Navigation principale', 'Main navigation')) ?>">
       <a href="<?= e(url('histoire')) ?>"<?= nav_current($current, 'histoire') ?>><?= e(t('Notre histoire', 'Our history')) ?></a>
       <div class="dd">
-        <button type="button" class="dd-btn<?= in_array($current, ['vins', 'gravieres', 'martignac'], true) ? ' is-current' : '' ?>" aria-expanded="false" aria-controls="dd-vins">
+        <button type="button" class="dd-btn<?= in_array($current, ['gravieres', 'martignac'], true) ? ' is-current' : '' ?>" aria-expanded="false" aria-controls="dd-vins">
           <?= e(t('Nos vins', 'Our wines')) ?><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
         </button>
-        <div class="dd-menu" id="dd-vins">
+        <div class="dd-menu dd-menu-2" id="dd-vins">
           <?php foreach ($chx as $key => $c): ?>
-          <div class="dd-col" style="--hue:<?= e($c['hue']) ?>">
-            <a class="dd-chateau" href="<?= e(url($c['route'])) ?>"<?= nav_current($current, $key) ?>>
-              <small><?= e($c['kicker']) ?></small><?= e($c['name']) ?>
-            </a>
-            <ul>
-              <?php foreach (wines_of($key) as $w): ?>
-              <li><a href="<?= e(url('vin', ['slug' => $w['slug']])) ?>"><span class="dot dot-<?= e($w['color']) ?>" aria-hidden="true"></span><?= e($w['short']) ?></a></li>
-              <?php endforeach ?>
-            </ul>
-          </div>
+          <a class="dd-chateau dd-col" href="<?= e(url($c['route'])) ?>" style="--hue:<?= e($c['hue']) ?>"<?= nav_current($current, $key) ?>>
+            <small><?= e($c['kicker']) ?></small><?= e($c['name']) ?>
+            <span class="dd-count"><?= count(wines_of($key)) ?> <?= e(t('cuvées', 'wines')) ?> →</span>
+          </a>
           <?php endforeach ?>
-          <a class="dd-all" href="<?= e(url('vins')) ?>"<?= nav_current($current, 'vins') ?>><?= e(t('Toutes nos cuvées', 'All our wines')) ?> <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <a href="<?= e(url('visites')) ?>"<?= nav_current($current, 'visites') ?>><?= e(t('Visites & dégustations', 'Visits & tastings')) ?></a>
@@ -120,7 +113,6 @@ $hours   = cellar_hours();
         <li><a href="<?= e(url('histoire')) ?>"><?= e(t('Notre histoire', 'Our history')) ?></a></li>
         <li><a href="<?= e(url('gravieres')) ?>">Château des Gravières</a></li>
         <li><a href="<?= e(url('martignac')) ?>">Château Martignac</a></li>
-        <li><a href="<?= e(url('vins')) ?>"><?= e(t('Nos vins', 'Our wines')) ?></a></li>
         <li><a href="<?= e(url('visites')) ?>"><?= e(t('Visites & dégustations', 'Visits & tastings')) ?></a></li>
         <li><a href="<?= e(url('acheter')) ?>"><?= e(t('Acheter nos vins', 'Buy our wines')) ?></a></li>
         <li><a href="<?= e(url('pros')) ?>"><?= e(t('Professionnels', 'Trade')) ?></a></li>

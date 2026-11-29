@@ -11,7 +11,9 @@ function legacy_redirects(): array
         '/le-terroir/'                   => '/chateau-des-gravieres/',
         '/le-savoir-faire/'              => '/chateau-des-gravieres/',
         '/chateau-du-barrailh/'          => '/notre-histoire/',
-        '/chateau-pontet-la-graviere/'   => '/nos-vins/',
+        '/chateau-pontet-la-graviere/'   => '/chateau-des-gravieres/',
+        '/nos-vins/'                     => '/chateau-des-gravieres/',
+        '/en/our-wines/'                 => '/en/chateau-des-gravieres/',
         '/contact-visites/'              => '/visites-degustations/',
         '/credits-et-mentions-legales/'  => '/mentions-legales/',
         '/politique-de-confidentialite/' => '/confidentialite/',
@@ -22,6 +24,9 @@ function legacy_redirect(string $path): void
 {
     $key = rtrim($path, '/') . '/';
     $to = legacy_redirects()[$key] ?? null;
+    if ($to === null && preg_match('#^/(en/our-wines|nos-vins)/([a-z0-9-]+)/$#', $key, $m) && isset(products_all()[$m[2]])) {
+        $to = url('vin', ['slug' => $m[2]], $m[1] === 'nos-vins' ? 'fr' : 'en');
+    }
     if ($to === null) return;
     header('Location: ' . $to, true, 301);
     exit;

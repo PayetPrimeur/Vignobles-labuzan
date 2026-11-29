@@ -7,8 +7,8 @@
 </div>
 <div class="cards">
   <a class="card" href="/admin/contenu.php?s=home"><span>Textes des pages</span><span class="soon">Modifier →</span></a>
-  <a class="card" href="/admin/contenu.php?s=vin-gravieres-grand-vin-rouge"><span>Vins et millésimes</span><span class="soon">Modifier →</span></a>
+  <a class="card" href="/admin/produits.php"><span>Produits (bouteilles par château)</span><span class="soon">Gérer →</span></a>
   <a class="card" href="/admin/photos.php"><span>Photos et fiches techniques</span><span class="soon">Gérer →</span></a>
   <a class="card" href="/admin/securite.php"><span>Mot de passe et e-mail</span><span class="soon">Gérer →</span></a>
 </div>
-<p class="hint">Pour changer de millésime : ouvrez la cuvée dans « Textes et vins », mettez à jour l’année et les informations du nouveau millésime, puis la photo de la bouteille et la fiche PDF dans « Photos et fiches ».</p>
+<p class="hint">Pour changer de millésime : ouvrez la fiche de la cuvée (Produits → Fiche), mettez à jour l’année et les informations du nouveau millésime, puis la photo de la bouteille et la fiche PDF dans « Photos et fiches ».</p>

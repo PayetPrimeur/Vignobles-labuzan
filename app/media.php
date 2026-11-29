@@ -24,7 +24,7 @@ function media_slots(): array
         'visites-photo'     => ['Visites', 'Dégustation au domaine', 'image'],
         'logo-ambassadeur'  => ['Château Martignac', 'Macaron Ambassadeur de Graves (si droit d’usage confirmé)', 'image'],
     ];
-    foreach (wines() as $slug => $w) {
+    foreach (wines(true) as $slug => $w) {
         foreach (bottle_views() as $suffix => [$angle, $label]) {
             $s['vin-' . $slug . $suffix] = ['Bouteilles (PNG détouré, fond transparent, même cadrage pour toutes les vues)', $w['name'] . ' — ' . $label, 'cutout'];
         }

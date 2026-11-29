@@ -1,16 +1,43 @@
 <?php
 declare(strict_types=1);
 
-function wines(): array
+function products_all(bool $reload = false): array
 {
-    return [
-        'gravieres-grand-vin-rouge' => ['name' => 'Château des Gravières Grand Vin Rouge', 'short' => t('Grand Vin Rouge', 'Grand Vin Red'),   'chateau' => 'gravieres', 'color' => 'rouge'],
-        'gravieres-grand-vin-blanc' => ['name' => 'Château des Gravières Grand Vin Blanc', 'short' => t('Grand Vin Blanc', 'Grand Vin White'), 'chateau' => 'gravieres', 'color' => 'blanc'],
-        'la-grave-singalier'        => ['name' => 'La Grave Singalier',                    'short' => 'La Grave Singalier',                   'chateau' => 'gravieres', 'color' => 'rouge'],
-        'gravea'                    => ['name' => 'Gravéa',                                'short' => 'Gravéa',                               'chateau' => 'gravieres', 'color' => 'rouge', 'direct_only' => true],
-        'martignac-rouge'           => ['name' => 'Château Martignac Rouge',               'short' => t('Martignac Rouge', 'Martignac Red'),  'chateau' => 'martignac', 'color' => 'rouge'],
-        'martignac-blanc'           => ['name' => 'Château Martignac Blanc',               'short' => t('Martignac Blanc', 'Martignac White'),'chateau' => 'martignac', 'color' => 'blanc'],
-    ];
+    static $rows = null;
+    if ($rows === null || $reload) {
+        $rows = [];
+        try {
+            foreach (db()->query('SELECT * FROM products ORDER BY chateau, position, id') as $r) $rows[$r['slug']] = $r;
+        } catch (Throwable) {
+            $rows = [];
+        }
+    }
+    return $rows;
+}
+
+function wines(bool $all = false): array
+{
+    $out = [];
+    foreach (products_all() as $slug => $r) {
+        if (!$all && $r['status'] !== 'published') continue;
+        $out[$slug] = [
+            'id'          => (int)$r['id'],
+            'name'        => (string)$r['name'],
+            'short'       => t((string)($r['short'] !== '' ? $r['short'] : $r['name']), (string)($r['short_en'] !== '' ? $r['short_en'] : ($r['short'] !== '' ? $r['short'] : $r['name']))),
+            'chateau'     => (string)$r['chateau'],
+            'path'        => (string)$r['path'],
+            'color'       => (string)$r['color'],
+            'direct_only' => (int)$r['direct_only'] === 1,
+            'status'      => (string)$r['status'],
+        ];
+    }
+    return $out;
+}
+
+function product_by_path(string $chateau, string $path): ?string
+{
+    foreach (wines() as $slug => $w) if ($w['chateau'] === $chateau && $w['path'] === $path) return $slug;
+    return null;
 }
 
 function wine_fields(): array
@@ -54,7 +81,7 @@ function wine_content_sections(): array
 {
     $data = require APP_DIR . '/data/wines.php';
     $out = [];
-    foreach (wines() as $slug => $w) {
+    foreach (wines(true) as $slug => $w) {
         $fields = [];
         foreach (wine_fields() as $f => [$label, $type]) {
             $d = $data[$slug][$f] ?? [];
@@ -66,7 +93,7 @@ function wine_content_sections(): array
                 'lang' => in_array($f, ['disponible', 'millesime'], true) ? 'fr' : 'both',
             ];
         }
-        $out['vin-' . $slug] = ['label' => $w['name'], 'group' => 'Vins', 'fields' => $fields];
+        $out['vin-' . $slug] = ['label' => $w['name'] . ($w['status'] !== 'published' ? ' (masqué)' : ''), 'group' => 'Vins', 'fields' => $fields];
     }
     return $out;
 }
@@ -76,9 +103,9 @@ function wv(string $slug, string $field): string
     return c('vin.' . $slug . '.' . $field);
 }
 
-function wine(string $slug): ?array
+function wine(string $slug, bool $all = false): ?array
 {
-    $w = wines()[$slug] ?? null;
+    $w = wines($all)[$slug] ?? null;
     if (!$w) return null;
     return $w + [
         'slug'        => $slug,
@@ -86,16 +113,14 @@ function wine(string $slug): ?array
         'appellation' => wv($slug, 'appellation'),
         'signature'   => wv($slug, 'signature'),
         'available'   => wv($slug, 'disponible') === '1',
-        'direct_only' => !empty($w['direct_only']),
     ];
 }
 
 function wines_of(string $chateau): array
 {
     $out = [];
-    foreach (array_keys(wines()) as $slug) {
-        $w = wine($slug);
-        if ($w['chateau'] === $chateau) $out[$slug] = $w;
+    foreach (wines() as $slug => $w) {
+        if ($w['chateau'] === $chateau) $out[$slug] = wine($slug);
     }
     return $out;
 }
@@ -144,4 +169,16 @@ function bottle_photos(string $slug): array
         if ($u !== null) $out[] = ['url' => $u, 'angle' => $angle];
     }
     return $out;
+}
+
+function product_delete(array $p): void
+{
+    $pdo = db();
+    $slug = (string)$p['slug'];
+    foreach (array_keys(media_slots()) as $slot) {
+        if ($slot === 'vin-' . $slug || str_starts_with($slot, 'vin-' . $slug . '-') || $slot === 'etiquette-' . $slug || str_starts_with($slot, 'pdf-' . $slug . '-')) media_reset($slot);
+    }
+    $pdo->prepare('DELETE FROM site_texts WHERE slot LIKE ?')->execute(['vin.' . $slug . '.%']);
+    $pdo->prepare('DELETE FROM products WHERE id = ?')->execute([(int)$p['id']]);
+    products_all(true);
 }

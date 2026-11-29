@@ -84,5 +84,5 @@
 <?php partial('cta_band', [
     'title' => t('Et si nous faisions <em>connaissance ?</em>', 'Shall we <em>meet?</em>'),
     'text'  => t('Venez découvrir la propriété et déguster nos vins, gratuitement et sur réservation.', 'Come and discover the estate and taste our wines, free of charge and by reservation.'),
-    'ctas'  => [[t('Réserver une visite gratuite', 'Book a free visit'), url('visites') . '#reserver'], [t('Nos vins', 'Our wines'), url('vins')]],
+    'ctas'  => [[t('Réserver une visite gratuite', 'Book a free visit'), url('visites') . '#reserver'], [t('Nos vins', 'Our wines'), url('gravieres') . '#cuvees']],
 ]); ?>

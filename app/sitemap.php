@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 $base = rtrim((string)config('site_url', ''), '/');
 $pages = [];
-foreach (['home', 'histoire', 'gravieres', 'martignac', 'vins'] as $r) $pages[] = [$r, []];
+foreach (['home', 'histoire', 'gravieres', 'martignac'] as $r) $pages[] = [$r, []];
 foreach (array_keys(wines()) as $slug) $pages[] = ['vin', ['slug' => $slug]];
 foreach (['visites', 'acheter', 'pros', 'contact', 'mentions', 'confidentialite'] as $r) $pages[] = [$r, []];
 $langs = english_enabled() ? ['fr', 'en'] : ['fr'];

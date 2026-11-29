@@ -8,7 +8,6 @@ function routes(): array
         'histoire'        => ['fr' => '/notre-histoire/',        'en' => '/en/our-history/'],
         'gravieres'       => ['fr' => '/chateau-des-gravieres/', 'en' => '/en/chateau-des-gravieres/'],
         'martignac'       => ['fr' => '/chateau-martignac/',     'en' => '/en/chateau-martignac/'],
-        'vins'            => ['fr' => '/nos-vins/',              'en' => '/en/our-wines/'],
         'visites'         => ['fr' => '/visites-degustations/',  'en' => '/en/visits-tastings/'],
         'acheter'         => ['fr' => '/acheter-nos-vins/',      'en' => '/en/buy-our-wines/'],
         'pros'            => ['fr' => '/professionnels/',        'en' => '/en/trade/'],
@@ -21,7 +20,11 @@ function routes(): array
 function url(string $route, array $params = [], ?string $lang = null): string
 {
     $lang ??= lang();
-    if ($route === 'vin') return routes()['vins'][$lang] . rawurlencode((string)$params['slug']) . '/';
+    if ($route === 'vin') {
+        $p = products_all()[(string)$params['slug']] ?? null;
+        if ($p === null) return routes()['home'][$lang];
+        return routes()[chateaux()[$p['chateau']]['route']][$lang] . rawurlencode((string)$p['path']) . '/';
+    }
     return routes()[$route][$lang] ?? '/';
 }
 
@@ -32,9 +35,11 @@ function route_match(string $path): ?array
         foreach (routes() as $name => $paths) {
             if ($paths[$lang] === $path) return [$name, [], $lang];
         }
-        $base = preg_quote(routes()['vins'][$lang], '#');
-        if (preg_match('#^' . $base . '([a-z0-9-]+)/$#', $path, $m) && isset(wines()[$m[1]])) {
-            return ['vin', ['slug' => $m[1]], $lang];
+        foreach (chateaux() as $key => $c) {
+            $base = preg_quote(routes()[$c['route']][$lang], '#');
+            if (preg_match('#^' . $base . '([a-z0-9-]+)/$#', $path, $m) && ($slug = product_by_path($key, $m[1])) !== null) {
+                return ['vin', ['slug' => $slug], $lang];
+            }
         }
     }
     return null;

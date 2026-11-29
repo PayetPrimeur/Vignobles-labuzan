@@ -105,6 +105,15 @@ if(hs){
   start();
 }
 
+document.querySelectorAll("[data-cslider]").forEach(function(cs){
+  var tr=cs.querySelector(".pgrid"),pv=cs.querySelector(".cs-prev"),nx=cs.querySelector(".cs-next");
+  if(!tr||!pv||!nx)return;
+  var upd=function(){var max=tr.scrollWidth-tr.clientWidth,over=max>2;pv.hidden=nx.hidden=!over;if(over){pv.disabled=tr.scrollLeft<=2;nx.disabled=tr.scrollLeft>=max-2}};
+  var go=function(d){tr.scrollBy({left:d*tr.clientWidth,behavior:calm?"auto":"smooth"})};
+  pv.addEventListener("click",function(){go(-1)});nx.addEventListener("click",function(){go(1)});
+  tr.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",upd);upd();
+});
+
 var items=[].slice.call(document.querySelectorAll(".reveal"));
 if(items.length){
   if(calm||!("IntersectionObserver" in window)){items.forEach(function(el){el.classList.add("in")})}

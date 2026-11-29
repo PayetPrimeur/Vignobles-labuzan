@@ -27,8 +27,7 @@ En local, la base est un simple fichier SQLite (`storage/dev.sqlite`), créé au
 | Notre histoire | `/notre-histoire/` |
 | Château des Gravières | `/chateau-des-gravieres/` |
 | Château Martignac | `/chateau-martignac/` |
-| Nos vins | `/nos-vins/` |
-| Fiche d'une cuvée | `/nos-vins/gravieres-grand-vin-rouge/`, `/nos-vins/gravieres-grand-vin-blanc/`, `/nos-vins/la-grave-singalier/`, `/nos-vins/gravea/`, `/nos-vins/martignac-rouge/`, `/nos-vins/martignac-blanc/` |
+| Fiche d'une cuvée (produit) | sous son château : `/chateau-des-gravieres/grand-vin-rouge/`, `/chateau-des-gravieres/grand-vin-blanc/`, `/chateau-des-gravieres/la-grave-singalier/`, `/chateau-des-gravieres/gravea/`, `/chateau-martignac/rouge/`, `/chateau-martignac/blanc/` |
 | Visites & dégustations | `/visites-degustations/` |
 | Acheter nos vins | `/acheter-nos-vins/` |
 | Professionnels | `/professionnels/` |
@@ -37,7 +36,12 @@ En local, la base est un simple fichier SQLite (`storage/dev.sqlite`), créé au
 
 Une adresse sans « / » final est redirigée vers la bonne. La version anglaise est sous `/en/` (`/en/our-history/`, `/en/our-wines/gravea/`, `/en/visits-tastings/`, `/en/buy-our-wines/`, `/en/trade/`, `/en/contact/`…). Elle se coupe avec `'english' => false` dans `app/config.php`.
 
-Les anciennes adresses du site WordPress (`/les-origines/`, `/contact-visites/`, `/chateau-du-barrailh/`…) sont redirigées vers les nouvelles pages : liste dans `app/redirects.php`.
+Les anciennes adresses `/nos-vins/…` et celles du site WordPress (`/les-origines/`, `/contact-visites/`, `/chateau-du-barrailh/`…) sont redirigées vers les nouvelles pages : liste dans `app/redirects.php`.
+
+## Pages château et produits
+- Le menu « Nos vins » mène aux deux châteaux. Chaque page château présente ses bouteilles en cartes produits (comme les pôles de Seveo) : une ligne par couleur (rouges, blancs), filtre en haut, défilement avec flèches au-delà de 4 cartes.
+- Un clic sur une carte ouvre la fiche complète du vin (l'essentiel, millésime, dégustation, analyses, palmarès, FAQ).
+- Administration → **Produits** : ajouter une bouteille (nom, château, couleur, adresse), la modifier, la masquer, la supprimer, changer l'ordre. Depuis chaque produit : « Fiche » pour les textes, « Photos » pour les vues de la bouteille et la fiche PDF.
 
 ## Où modifier quoi
 - **Sans toucher au code (administration)** : tous les textes FR/EN des pages, les six cuvées et leurs millésimes, les photos, les fiches techniques PDF, les réseaux sociaux.

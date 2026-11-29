@@ -28,7 +28,7 @@ $thanks = isset($_GET['merci']) && !$post;
 switch ($page) {
     case 'vin':
         $wine = wine($params['slug']);
-        render('wine', ['wine' => $wine], seo_for_wine($wine) + $meta + ['current' => 'vins', 'jsonld' => wine_jsonld($wine)]);
+        render('wine', ['wine' => $wine], seo_for_wine($wine) + $meta + ['current' => $wine['chateau'], 'jsonld' => wine_jsonld($wine)]);
         break;
 
     case 'contact':

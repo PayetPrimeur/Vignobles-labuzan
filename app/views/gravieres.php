@@ -3,8 +3,10 @@
     'h1'        => 'Château des Gravières',
     'lead_slot' => 'gravieres.signature',
     'sub_slot'  => 'gravieres.intro',
-    'ctas'      => [[t('Découvrir nos cuvées', 'Discover our wines'), '#cuvees'], [t('Visiter la propriété', 'Visit the estate'), url('visites') . '#reserver']],
+    'ctas'      => [[t('Voir nos cuvées', 'See our wines'), '#cuvees'], [t('Visiter la propriété', 'Visit the estate'), url('visites') . '#reserver']],
 ]); ?>
+
+<?php partial('shop', ['chateau' => 'gravieres']); ?>
 
 <section class="split">
   <div class="shell split-in">
@@ -37,15 +39,6 @@
   </div>
 </section>
 
-<section class="estates" id="cuvees">
-  <div class="shell">
-    <?php partial('sec_head', ['eyebrow' => t('Les cuvées', 'The wines'), 'title' => t('Quatre expressions <em>d’une même propriété.</em>', 'Four expressions <em>of one estate.</em>'), 'center' => true]); ?>
-    <?php $tags = c_lines('gravieres.cards'); $i = 0; ?>
-    <div class="wgrid wgrid-4">
-      <?php foreach (wines_of('gravieres') as $w): partial('wine_card', ['w' => $w, 'tagline' => $tags[$i++] ?? null]); endforeach ?>
-    </div>
-  </div>
-</section>
 
 <?php partial('cta_band', [
     'title' => t('Découvrez nos vins <em>là où ils prennent vie.</em>', 'Discover our wines <em>where they come to life.</em>'),
@@ -54,3 +47,5 @@
 ]); ?>
 
 <?php partial('faq', ['slot' => 'gravieres.faq']); ?>
+
+<?php partial('other_chateau', ['chateau' => 'gravieres']); ?>

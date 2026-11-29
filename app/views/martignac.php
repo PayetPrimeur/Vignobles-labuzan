@@ -6,6 +6,8 @@
     'ctas'      => [[t('Découvrir les cuvées', 'Discover the wines'), '#cuvees'], [t('Découvrir le terroir', 'Discover the terroir'), '#terroir']],
 ]); ?>
 
+<?php partial('shop', ['chateau' => 'martignac']); ?>
+
 <section class="split">
   <div class="shell split-in">
     <div class="split-media reveal">
@@ -62,15 +64,6 @@
 </section>
 <?php endif ?>
 
-<section class="estates" id="cuvees">
-  <div class="shell">
-    <?php partial('sec_head', ['eyebrow' => t('Les cuvées', 'The wines'), 'title' => t('Un rouge, <em>un blanc.</em>', 'One red, <em>one white.</em>'), 'center' => true]); ?>
-    <?php $tags = c_lines('martignac.cards'); $i = 0; ?>
-    <div class="wgrid wgrid-2">
-      <?php foreach (wines_of('martignac') as $w): partial('wine_card', ['w' => $w, 'tagline' => $tags[$i++] ?? null]); endforeach ?>
-    </div>
-  </div>
-</section>
 
 <?php partial('cta_band', [
     'title' => c_inline(c('martignac.famille_title')),
@@ -79,3 +72,5 @@
 ]); ?>
 
 <?php partial('faq', ['slot' => 'martignac.faq']); ?>
+
+<?php partial('other_chateau', ['chateau' => 'martignac']); ?>
