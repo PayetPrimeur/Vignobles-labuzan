@@ -26,7 +26,7 @@
     </div>
     <div class="hs-stage">
       <?php foreach ($slides as $i => $w): ?>
-      <a class="hs-slide<?= $i === 0 ? ' on' : '' ?>" href="<?= e(url('vin', ['slug' => $w['slug']])) ?>" style="--hue:<?= e(wine_hue($w)) ?>"<?= $i === 0 ? '' : ' aria-hidden="true" tabindex="-1"' ?>>
+      <a class="hs-slide<?= $i === 0 ? ' on' : '' ?>" data-bottle="<?= e(bottle_json($w)) ?>" href="<?= e(url('vin', ['slug' => $w['slug']])) ?>" style="--hue:<?= e(wine_hue($w)) ?>"<?= $i === 0 ? '' : ' aria-hidden="true" tabindex="-1"' ?>>
         <span class="hs-badge"><?= e(chateaux()[$w['chateau']]['name']) ?></span>
         <span class="hs-float"><span class="hs-turn"><?php partial('bottle', ['w' => $w, 'eager' => $i === 0]); ?></span></span>
         <span class="hs-shadow" aria-hidden="true"></span>

@@ -85,6 +85,7 @@ if(hs){
     dots[cur].removeAttribute("aria-current");dots[to].setAttribute("aria-current","true");
     var done=function(){from.classList.remove("leaving","leave-next","leave-prev");next.classList.remove("enter-next","enter-prev");busy=false};
     setTimeout(done,calm?0:1150);
+    try{hs.dispatchEvent(new CustomEvent("hs:change",{detail:{from:cur,to:to,dir:dir}}))}catch(err){}
     cur=to;
   };
   var step=function(d){go((cur+d+n)%n,d>0?"next":"prev")};

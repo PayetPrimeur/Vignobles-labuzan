@@ -116,3 +116,21 @@ function wine_tint(array $w): string
     if ($w['chateau'] === 'martignac') return $w['color'] === 'rouge' ? '#E8ECEE' : '#ECEEEA';
     return $w['color'] === 'rouge' ? '#F4E6E3' : '#F1EDDC';
 }
+
+function bottle_json(array $w): string
+{
+    $ch = chateaux()[$w['chateau']]['name'];
+    $cuvee = str_starts_with($w['name'], $ch . ' ') ? substr($w['name'], strlen($ch) + 1) : $w['name'];
+    $red = $w['color'] === 'rouge';
+    return json_encode([
+        'color'       => $w['color'],
+        'glass'       => $red ? '#0E1712' : '#C9B65A',
+        'capsule'     => $w['chateau'] === 'martignac' ? '#354C5B' : ($red ? '#7E1B2D' : '#A18B60'),
+        'accent'      => $red ? '#9D2338' : '#293D32',
+        'chateau'     => $cuvee !== $w['name'] ? $ch : '',
+        'cuvee'       => $cuvee,
+        'appellation' => $w['appellation'] !== '' ? $w['appellation'] : wine_color_label($w['color']),
+        'vintage'     => $w['vintage'],
+        'label'       => media_url('etiquette-' . $w['slug']) ?? '',
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+}

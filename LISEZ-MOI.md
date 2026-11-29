@@ -47,6 +47,12 @@ Les anciennes adresses du site WordPress (`/les-origines/`, `/contact-visites/`,
 - Couleurs et typographies : début de `www/css/style.css` (bloc `:root`)
 - Polices (Instrument Serif, Instrument Sans, Crimson Pro) : hébergées dans `www/assets/fonts`, aucun appel à Google.
 
+## Slider et bouteilles 3D de l'accueil
+- Une diapositive par cuvée. Les bouteilles sont de vrais objets 3D (WebGL, bibliothèque Three.js) : verre réfléchissant, capsule, étiquette enroulée. Elles flottent, tournent lentement, suivent légèrement la souris et, à chaque changement, glissent en tournant sur elles-mêmes.
+- L'étiquette est dessinée automatiquement à partir du nom, de l'appellation et du millésime. Pour utiliser la vraie étiquette : Administration → Photos et fiches → « Étiquettes » (image à plat, format paysage).
+- Si le navigateur ne gère pas la 3D, ou si le visiteur a demandé moins d'animations, des bouteilles 2D s'affichent à la place (ou les photos détourées si elles ont été envoyées).
+- Code source : `src/bottle3d.js`. Le fichier utilisé par le site, `www/js/bottle3d.js`, est généré avec esbuild : `npx esbuild src/bottle3d.js --bundle --format=esm --minify --legal-comments=eof --outfile=www/js/bottle3d.js` (après `npm install three esbuild`).
+
 ## Contenus « à valider »
 Certains textes et données du cahier des charges doivent être confirmés par le client (signatures proposées, analyses, palmarès, certification, portraits longs…).
 - Sur la version de test, ils sont affichés, entourés de pointillés rouges (la raison apparaît au survol).

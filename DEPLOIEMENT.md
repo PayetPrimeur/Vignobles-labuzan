@@ -16,7 +16,7 @@
 ## 3. Envoyer les fichiers (FTP, par exemple avec FileZilla)
 - Le contenu du dossier `www/` du projet va dans le dossier `www/` de l'hébergement.
 - Les dossiers `app/`, `storage/` et `bin/` vont **à côté** de `www/` (au même niveau), jamais dedans.
-- Ne pas envoyer : `demarrer.bat`, `dev-router.php`, `storage/dev.sqlite`, les fichiers `.md`.
+- Ne pas envoyer : `demarrer.bat`, `dev-router.php`, `storage/dev.sqlite`, le dossier `src/`, les fichiers `.md`.
 
 ## 4. Configurer `app/config.php` (créé sur votre ordinateur avec `php bin/init.php`, puis envoyé)
 - `'env' => 'production'`

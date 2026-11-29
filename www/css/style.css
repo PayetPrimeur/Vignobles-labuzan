@@ -503,6 +503,11 @@ html[lang=en] .quote::before{content:"“"}html[lang=en] .quote::after{content:"
 @keyframes hs-out-next{0%{opacity:1;transform:none}100%{opacity:0;transform:translateX(75%) rotate(24deg) rotateY(200deg)}}
 @keyframes hs-in-prev{0%{opacity:0;transform:translateX(70%) rotate(22deg) rotateY(200deg)}60%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes hs-out-prev{0%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-75%) rotate(-24deg) rotateY(-200deg)}}
+.hs-canvas{position:absolute;inset:0;width:100%!important;height:100%!important;z-index:0;pointer-events:none}
+.hs-slide{z-index:1}
+.hs-3d .hs-turn{visibility:hidden}
+.hs-3d .hs-slide.leaving .hs-turn,.hs-3d .hs-slide .hs-turn{animation:none}
+.hs-3d .hs-shadow{bottom:4%;width:28%}
 .hs-nav{display:flex;align-items:center;justify-content:center;gap:clamp(20px,6vw,96px);padding-block:18px clamp(28px,5vh,48px);position:relative;z-index:2}
 .hs-arrow{display:inline-flex;align-items:center;gap:14px;background:none;border:0;cursor:pointer;color:var(--encre);font:500 .82rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:12px 4px}
 .hs-arrow svg{width:28px;height:16px;transition:transform .3s var(--ease)}

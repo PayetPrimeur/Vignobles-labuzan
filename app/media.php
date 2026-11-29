@@ -26,6 +26,7 @@ function media_slots(): array
     ];
     foreach (wines() as $slug => $w) {
         $s['vin-' . $slug]          = ['Bouteilles (PNG détouré, fond transparent conseillé)', $w['name'] . ' — bouteille du millésime exact', 'cutout'];
+        $s['etiquette-' . $slug]    = ['Étiquettes (bouteilles 3D de l’accueil)', $w['name'] . ' — étiquette à plat, scan ou export du fichier d’impression', 'image'];
         $s['pdf-' . $slug . '-fr']  = ['Fiches techniques', $w['name'] . ' — fiche PDF en français', 'pdf'];
         $s['pdf-' . $slug . '-en']  = ['Fiches techniques', $w['name'] . ' — fiche PDF en anglais', 'pdf'];
     }

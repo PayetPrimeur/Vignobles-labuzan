@@ -155,5 +155,7 @@ $hours   = cellar_hours();
 <?php if (!is_production()): ?><p class="preprod" aria-hidden="true"><?= e(t('Préproduction · non indexée', 'Pre-production · not indexed')) ?></p>
 <?php endif ?>
 <script nonce="<?= CSP_NONCE ?>" src="<?= e(asset('js/site.js')) ?>"></script>
+<?php if ($current === 'home'): ?><script type="module" nonce="<?= CSP_NONCE ?>" src="<?= e(asset('js/bottle3d.js')) ?>"></script>
+<?php endif ?>
 </body>
 </html>
