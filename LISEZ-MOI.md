@@ -111,3 +111,7 @@ Dans Textes et vins, ouvrir la cuvée, mettre à jour l'année et les informatio
 
 ## Mise en ligne
 Voir `DEPLOIEMENT.md` (OVH, étape par étape).
+
+## Carte Google Maps
+- Pages Visites (« Nous trouver ») et Contact. La carte ne se charge qu'après un clic sur « Afficher la carte » (cookies Google, RGPD), puis s'affiche directement aux visites suivantes.
+- Sans réglage, elle utilise le lien d'intégration public de Google Maps. Pour passer par l'API officielle (Maps Embed API, gratuite), créer une clé sur console.cloud.google.com, la limiter au domaine du site, et la renseigner dans `app/config.php` : `'google_maps_key' => '...'`.

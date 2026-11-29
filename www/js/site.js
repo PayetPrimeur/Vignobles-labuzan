@@ -64,6 +64,15 @@ document.querySelectorAll("[data-cal]").forEach(function(box){
   });
 });
 
+var maps=[].slice.call(document.querySelectorAll("[data-map]"));
+var mapOn=function(box){var f=document.createElement("iframe");f.src=box.getAttribute("data-map");f.title="Google Maps";f.loading="lazy";f.referrerPolicy="no-referrer-when-downgrade";f.allowFullscreen=true;box.innerHTML="";box.appendChild(f);box.classList.add("on")};
+var mapOk=false;try{mapOk=localStorage.getItem("labuzan-maps")==="1"}catch(e){}
+maps.forEach(function(box){
+  if(mapOk){mapOn(box);return}
+  var b=box.querySelector("[data-map-load]");
+  if(b)b.addEventListener("click",function(){try{localStorage.setItem("labuzan-maps","1")}catch(e){}maps.forEach(mapOn)});
+});
+
 var hs=document.querySelector("[data-slider]");
 if(hs){
   var slides=[].slice.call(hs.querySelectorAll(".hs-slide")),names=[].slice.call(hs.querySelectorAll(".hs-name")),

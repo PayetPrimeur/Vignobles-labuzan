@@ -47,12 +47,15 @@
 </section>
 <?php endif ?>
 
-<section class="text-block find">
-  <div class="shell narrow">
-    <?php partial('sec_head', ['eyebrow' => t('Venir', 'Getting here'), 'title' => t('Nous <em>trouver.</em>', 'Find <em>us.</em>')]); ?>
-    <address class="reveal"><strong><?= e(site('name')) ?></strong><br><?= e(site('street')) ?><br><?= e(site('zip') . ' ' . site('city')) ?></address>
-    <?= cp('visites.pratique', ['class' => 'prose reveal']) ?>
-    <p class="reveal"><a class="btn" href="<?= e(maps_url()) ?>" target="_blank" rel="noopener"><?= e(t('Itinéraire', 'Directions')) ?></a></p>
+<section class="find" id="acces">
+  <div class="shell find-in">
+    <div class="find-copy">
+      <?php partial('sec_head', ['eyebrow' => t('Venir', 'Getting here'), 'title' => t('<strong>Nous</strong> <em>trouver.</em>', '<strong>Find</strong> <em>us.</em>')]); ?>
+      <address class="reveal"><strong><?= e(site('name')) ?></strong><br><?= e(site('street')) ?><br><?= e(site('zip') . ' ' . site('city')) ?></address>
+      <?= cp('visites.pratique', ['class' => 'prose reveal']) ?>
+      <p class="reveal"><a class="btn" href="<?= e(maps_url()) ?>" target="_blank" rel="noopener"><?= e(t('Itinéraire', 'Directions')) ?></a></p>
+    </div>
+    <div class="reveal"><?php partial('map'); ?></div>
   </div>
 </section>
 

@@ -27,3 +27,9 @@
     <?php require __DIR__ . '/_contact_form.php'; ?>
   </div>
 </section>
+
+<section class="find find-contact" id="acces">
+  <div class="shell">
+    <?php partial('map', ['class' => 'map-wide']); ?>
+  </div>
+</section>

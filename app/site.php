@@ -58,3 +58,11 @@ function maps_url(): string
 {
     return 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode(site('name') . ', ' . site_address());
 }
+
+function maps_embed_url(): string
+{
+    $q = rawurlencode(site('name') . ', ' . site_address());
+    $key = trim((string)config('google_maps_key', ''));
+    if ($key !== '') return 'https://www.google.com/maps/embed/v1/place?key=' . rawurlencode($key) . '&q=' . $q . '&zoom=14&language=' . lang();
+    return 'https://maps.google.com/maps?q=' . $q . '&z=14&hl=' . lang() . '&output=embed';
+}
