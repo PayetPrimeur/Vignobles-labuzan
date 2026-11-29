@@ -25,7 +25,7 @@ function media_slots(): array
         'logo-ambassadeur'  => ['Château Martignac', 'Macaron Ambassadeur de Graves (si droit d’usage confirmé)', 'image'],
     ];
     foreach (wines() as $slug => $w) {
-        $s['vin-' . $slug]          = ['Vins', $w['name'] . ' — bouteille (millésime exact)', 'image'];
+        $s['vin-' . $slug]          = ['Bouteilles (PNG détouré, fond transparent conseillé)', $w['name'] . ' — bouteille du millésime exact', 'cutout'];
         $s['pdf-' . $slug . '-fr']  = ['Fiches techniques', $w['name'] . ' — fiche PDF en français', 'pdf'];
         $s['pdf-' . $slug . '-en']  = ['Fiches techniques', $w['name'] . ' — fiche PDF en anglais', 'pdf'];
     }

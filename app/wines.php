@@ -110,3 +110,9 @@ function wine_hue(array $w): string
     if ($w['chateau'] === 'martignac') return 'var(--ardoise)';
     return $w['color'] === 'rouge' ? 'var(--bordeaux)' : 'var(--vert)';
 }
+
+function wine_tint(array $w): string
+{
+    if ($w['chateau'] === 'martignac') return $w['color'] === 'rouge' ? '#E8ECEE' : '#ECEEEA';
+    return $w['color'] === 'rouge' ? '#F4E6E3' : '#F1EDDC';
+}

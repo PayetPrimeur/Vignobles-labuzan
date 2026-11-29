@@ -13,12 +13,12 @@ function uploads_dir(): string
 
 function image_name_ok(string $f): bool
 {
-    return (bool)preg_match('/^[a-f0-9]{24}\.jpg$/', $f);
+    return (bool)preg_match('/^[a-f0-9]{24}\.(jpg|png)$/', $f);
 }
 
 function image_thumb_name(string $f): string
 {
-    return substr($f, 0, -4) . '-t.jpg';
+    return substr($f, 0, -4) . '-t' . substr($f, -4);
 }
 
 function image_url(string $f, bool $thumb = false): string
@@ -36,7 +36,7 @@ function upload_error_message(int $code): string
     };
 }
 
-function image_process(string $tmp, int $err, string $origName): array
+function image_process(string $tmp, int $err, string $origName, bool $keepAlpha = false): array
 {
     $label = '« ' . mb_substr(preg_replace('/[^\p{L}\p{N} ._()-]/u', '', $origName) ?: 'photo', 0, 40) . ' » : ';
     if ($err !== UPLOAD_ERR_OK) return [null, $label . upload_error_message($err)];
@@ -70,25 +70,33 @@ function image_process(string $tmp, int $err, string $origName): array
     $dir = uploads_dir();
     if (!is_dir($dir) || !is_writable($dir)) return [null, 'Le dossier des photos n’est pas accessible en écriture.'];
 
-    $ok = image_save_scaled($src, $w, $h, IMG_BIG, $dir . '/' . $base . '.jpg')
-       && image_save_scaled($src, $w, $h, IMG_THUMB, $dir . '/' . $base . '-t.jpg');
+    $alpha = $keepAlpha && $info[2] !== IMAGETYPE_JPEG;
+    $ext = $alpha ? '.png' : '.jpg';
+    $ok = image_save_scaled($src, $w, $h, IMG_BIG, $dir . '/' . $base . $ext, $alpha)
+       && image_save_scaled($src, $w, $h, IMG_THUMB, $dir . '/' . $base . '-t' . $ext, $alpha);
     unset($src);
     if (!$ok) {
-        @unlink($dir . '/' . $base . '.jpg'); @unlink($dir . '/' . $base . '-t.jpg');
+        @unlink($dir . '/' . $base . $ext); @unlink($dir . '/' . $base . '-t' . $ext);
         return [null, $label . 'enregistrement impossible.'];
     }
-    return [$base . '.jpg', null];
+    return [$base . $ext, null];
 }
 
-function image_save_scaled($src, int $w, int $h, int $max, string $dest): bool
+function image_save_scaled($src, int $w, int $h, int $max, string $dest, bool $alpha = false): bool
 {
     $k = min(1, $max / max($w, $h));
     $nw = max(1, (int)round($w * $k));
     $nh = max(1, (int)round($h * $k));
     $dst = imagecreatetruecolor($nw, $nh);
-    imagefill($dst, 0, 0, imagecolorallocate($dst, 255, 255, 255));
+    if ($alpha) {
+        imagealphablending($dst, false);
+        imagesavealpha($dst, true);
+        imagefill($dst, 0, 0, imagecolorallocatealpha($dst, 0, 0, 0, 127));
+    } else {
+        imagefill($dst, 0, 0, imagecolorallocate($dst, 255, 255, 255));
+    }
     imagecopyresampled($dst, $src, 0, 0, 0, 0, $nw, $nh, $w, $h);
-    $ok = imagejpeg($dst, $dest, 84);
+    $ok = $alpha ? imagepng($dst, $dest, 7) : imagejpeg($dst, $dest, 84);
     unset($dst);
     if ($ok) @chmod($dest, 0644);
     return $ok;

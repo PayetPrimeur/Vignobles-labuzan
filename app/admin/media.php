@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$f || !is_array($f) || is_array($f['tmp_name'])) {
             flash('Aucun fichier reçu.');
         } else {
-            [$name, $e] = $kind === 'pdf' ? pdf_process((string)$f['tmp_name'], (int)$f['error']) : image_process((string)$f['tmp_name'], (int)$f['error'], (string)$f['name']);
+            [$name, $e] = $kind === 'pdf' ? pdf_process((string)$f['tmp_name'], (int)$f['error']) : image_process((string)$f['tmp_name'], (int)$f['error'], (string)$f['name'], $kind === 'cutout');
             if ($name === null) flash('Erreur : ' . $e);
             else { media_set($slot, $name); flash('Fichier enregistré.'); }
         }

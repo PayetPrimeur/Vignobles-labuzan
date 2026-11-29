@@ -1,17 +1,45 @@
-<section class="hero">
-  <div class="shell hero-in">
-    <div class="hero-copy">
-      <?= cx('p', 'home.hero_eyebrow', ['class' => 'eyebrow eyebrow-txt reveal']) ?>
-      <?= cx('h1', 'home.hero_title', ['class' => 'reveal']) ?>
-      <?= cx('p', 'home.hero_text', ['class' => 'hero-lead reveal']) ?>
-      <div class="ctas reveal">
+<?php $slides = array_map('wine', array_keys(wines())); ?>
+<section class="hs" data-slider aria-roledescription="carrousel" aria-label="<?= e(t('Nos cuvées', 'Our wines')) ?>">
+  <div class="hs-bg" aria-hidden="true">
+    <?php foreach ($slides as $i => $w): ?><span class="hs-tint<?= $i === 0 ? ' on' : '' ?>" style="--tint:<?= e(wine_tint($w)) ?>"></span><?php endforeach ?>
+    <span class="hs-mark">Labuzan</span>
+  </div>
+  <div class="shell hs-in">
+    <div class="hs-copy">
+      <div class="hs-names" aria-live="polite">
+        <?php foreach ($slides as $i => $w): $ch = chateaux()[$w['chateau']]; ?>
+        <div class="hs-name<?= $i === 0 ? ' on' : '' ?>" style="--hue:<?= e(wine_hue($w)) ?>"<?= $i === 0 ? '' : ' aria-hidden="true"' ?>>
+          <p class="hs-wine"><?= e($w['short'] === $w['name'] ? $w['name'] : $w['short']) ?></p>
+          <p class="hs-meta">
+            <span><?= e(trim(($w['appellation'] !== '' ? $w['appellation'] . ' · ' : '') . wine_color_label($w['color']) . ($w['vintage'] !== '' ? ' · ' . $w['vintage'] : ''))) ?></span>
+            <a class="pill" href="<?= e(url('vin', ['slug' => $w['slug']])) ?>"<?= $i === 0 ? '' : ' tabindex="-1"' ?>><?= e(t('Découvrir ce vin', 'Discover this wine')) ?></a>
+          </p>
+        </div>
+        <?php endforeach ?>
+      </div>
+      <?= cx('h1', 'home.hero_title', ['class' => 'hs-title']) ?>
+      <?= cx('p', 'home.hero_text', ['class' => 'hero-lead']) ?>
+      <div class="ctas">
         <a class="btn btn-solid" href="<?= e(url('visites')) ?>#reserver"><?= e(t('Réserver une visite gratuite', 'Book a free visit')) ?></a>
         <a class="btn" href="<?= e(url('vins')) ?>"><?= e(t('Découvrir nos vins', 'Discover our wines')) ?></a>
       </div>
     </div>
-    <div class="hero-media reveal">
-      <?php partial('photo', ['slot' => 'home-hero', 'alt' => t('Le vignoble de la famille Labuzan à Portets', 'The Labuzan family vineyard in Portets'), 'label' => t('Panorama authentique du domaine', 'Authentic panorama of the estate'), 'ratio' => '4/5', 'eager' => true]); ?>
+    <div class="hs-stage">
+      <?php foreach ($slides as $i => $w): ?>
+      <a class="hs-slide<?= $i === 0 ? ' on' : '' ?>" href="<?= e(url('vin', ['slug' => $w['slug']])) ?>" style="--hue:<?= e(wine_hue($w)) ?>"<?= $i === 0 ? '' : ' aria-hidden="true" tabindex="-1"' ?>>
+        <span class="hs-badge"><?= e(chateaux()[$w['chateau']]['name']) ?></span>
+        <span class="hs-float"><span class="hs-turn"><?php partial('bottle', ['w' => $w, 'eager' => $i === 0]); ?></span></span>
+        <span class="hs-shadow" aria-hidden="true"></span>
+      </a>
+      <?php endforeach ?>
     </div>
+  </div>
+  <div class="shell hs-nav">
+    <button type="button" class="hs-arrow" data-prev><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M27 8H2M8 1 1 8l7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span><?= e(t('Précédent', 'Previous')) ?></span></button>
+    <div class="hs-dots" role="group" aria-label="<?= e(t('Choisir une cuvée', 'Choose a wine')) ?>">
+      <?php foreach ($slides as $i => $w): ?><button type="button" class="hs-dot" data-go="<?= $i ?>" aria-label="<?= e($w['name']) ?>"<?= $i === 0 ? ' aria-current="true"' : '' ?>></button><?php endforeach ?>
+    </div>
+    <button type="button" class="hs-arrow" data-next><span><?= e(t('Suivant', 'Next')) ?></span><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M1 8h25M20 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
   </div>
 </section>
 
