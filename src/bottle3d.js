@@ -23,9 +23,9 @@ const BODY = [
   [0.19, 2.36], [0.152, 2.47], [0.142, 2.56], [0.142, 2.95], [0.158, 2.97], [0.158, 3.02], [0.13, 3.05], [0, 3.05],
 ];
 const CAPSULE = [[0, 2.5], [0.149, 2.5], [0.162, 2.52], [0.162, 3.035], [0.15, 3.065], [0.12, 3.075], [0, 3.075]];
-const LABEL_ARC = Math.PI * 1.15;
-const LABEL_H = 0.9;
-const LABEL_Y = 0.98;
+const LABEL_ARC = Math.PI;
+const LABEL_H = 1.08;
+const LABEL_Y = 1.0;
 
 
 function loadImage(url) {
@@ -105,7 +105,7 @@ async function photoBottle(d, envMap) {
   };
   for (let i = 0; i < TW; i++) {
     const a = (i / TW) * Math.PI * 2;
-    const ranked = views.map((v) => ({ v, c: Math.cos(a - v.angle) + (v.angle === 0 ? 0.32 : 0) })).sort((x, y) => y.c - x.c);
+    const ranked = views.map((v) => ({ v, c: Math.cos(a - v.angle) + (v.angle === 0 ? 0.6 : 0) })).sort((x, y) => y.c - x.c);
     const A = ranked[0], B = ranked[1];
     const seam = B && B.c > 0.2 ? Math.max(0, 1 - (A.c - B.c) / 0.1) * 0.5 : 0;
     for (let j = 0; j < TH; j++) {
@@ -156,48 +156,90 @@ const ease = {
   in: (t) => t * t * t,
 };
 
-function drawLabel(d) {
-  const W = 1536, H = 840;
+async function fontsReady() {
+  if (!document.fonts || !document.fonts.load) return;
+  const want = ['400 80px "Instrument Serif"', 'italic 400 80px "Instrument Serif"', '600 40px "Instrument Sans"', '500 40px "Instrument Sans"'];
+  try { await Promise.all(want.map((f) => document.fonts.load(f, 'Château Gravières 2025'))); } catch (e) {}
+}
+
+function spaced(g, text, x, y, track) {
+  const chars = [...text];
+  const widths = chars.map((ch) => g.measureText(ch).width);
+  const total = widths.reduce((a, b) => a + b, 0) + track * (chars.length - 1);
+  let cx = x - total / 2;
+  g.textAlign = 'left';
+  chars.forEach((ch, k) => { g.fillText(ch, cx, y); cx += widths[k] + track; });
+  g.textAlign = 'center';
+  return total;
+}
+
+function fit(g, text, font, size, max) {
+  let px = size;
+  g.font = font.replace('#', px);
+  while (px > 20 && g.measureText(text).width > max) { px -= 2; g.font = font.replace('#', px); }
+  return px;
+}
+
+function drawLabel(d, logo) {
+  const W = 2048, H = Math.round(W / ((LABEL_ARC * 0.4285) / LABEL_H));
   const c = document.createElement('canvas');
   c.width = W; c.height = H;
   const g = c.getContext('2d');
-  g.fillStyle = '#FBF8F1';
+  const paper = g.createLinearGradient(0, 0, 0, H);
+  paper.addColorStop(0, '#FCFAF4');
+  paper.addColorStop(1, '#F2ECDF');
+  g.fillStyle = paper;
   g.fillRect(0, 0, W, H);
-  g.strokeStyle = '#A18B60';
-  g.lineWidth = 4;
-  g.strokeRect(W * 0.2, 40, W * 0.6, H - 80);
-  g.lineWidth = 1.5;
-  g.strokeRect(W * 0.2 + 14, 54, W * 0.6 - 28, H - 108);
-  g.textAlign = 'center';
-  g.fillStyle = '#7A6744';
-  g.font = '600 32px "Instrument Sans", sans-serif';
-  g.letterSpacing = '10px';
-  g.fillText('VIGNOBLES LABUZAN', W / 2, 150);
-  g.letterSpacing = '0px';
-  if (d.chateau) {
-    g.fillStyle = '#1F2622';
-    g.font = '400 78px "Instrument Serif", serif';
-    g.fillText(d.chateau, W / 2, 285);
-  }
-  g.fillStyle = d.accent;
-  g.font = `italic 400 ${d.cuvee.length > 14 ? 86 : 104}px "Instrument Serif", serif`;
-  g.fillText(d.cuvee, W / 2, d.chateau ? 405 : 360);
-  g.fillStyle = '#1F2622';
-  g.font = '600 32px "Instrument Sans", sans-serif';
-  g.letterSpacing = '14px';
-  g.fillText(d.appellation.toUpperCase(), W / 2, 530);
-  g.letterSpacing = '0px';
-  g.font = '400 84px "Instrument Serif", serif';
-  g.fillText(d.vintage, W / 2, 660);
+
+  const cx = W / 2, half = W * 0.28, max = half * 2 - 120;
   g.fillStyle = '#A18B60';
-  g.fillRect(W / 2 - 60, 560, 120, 2);
+  g.fillRect(0, 34, W, 7);
+  g.fillRect(0, 56, W, 3);
+  g.fillRect(0, H - 41, W, 7);
+  g.fillRect(0, H - 59, W, 3);
+  g.fillRect(cx - half, 110, 3, H - 220);
+  g.fillRect(cx + half - 3, 110, 3, H - 220);
+
+  const rows = [];
+  if (logo) {
+    const lh = 360;
+    rows.push({ h: lh, gap: 54, draw: (y) => { const lw = lh * (logo.naturalWidth / logo.naturalHeight); g.drawImage(logo, cx - lw / 2, y, lw, lh); } });
+  } else {
+    rows.push({ h: 50, gap: 60, draw: (y) => { g.fillStyle = '#7A6744'; g.font = '600 48px "Instrument Sans", sans-serif'; spaced(g, 'VIGNOBLES LABUZAN', cx, y + 46, 16); } });
+  }
+  if (d.chateau) {
+    const px = fit(g, d.chateau, '400 #px "Instrument Serif", serif', 150, max);
+    rows.push({ h: px * 0.78, gap: 34, draw: (y) => { g.fillStyle = '#1F2622'; g.font = `400 ${px}px "Instrument Serif", serif`; g.fillText(d.chateau, cx, y + px * 0.78); } });
+  }
+  const cp = fit(g, d.cuvee, 'italic 400 #px "Instrument Serif", serif', d.chateau ? 196 : 230, max);
+  rows.push({ h: cp * 0.8, gap: 64, draw: (y) => { g.fillStyle = d.accent; g.font = `italic 400 ${cp}px "Instrument Serif", serif`; g.fillText(d.cuvee, cx, y + cp * 0.8); } });
+  rows.push({ h: 4, gap: 70, draw: (y) => { g.fillStyle = '#A18B60'; g.fillRect(cx - 100, y, 200, 4); } });
+  let ap = 60;
+  const app = d.appellation.toUpperCase();
+  g.font = `600 ${ap}px "Instrument Sans", sans-serif`;
+  while (ap > 24 && spacedWidth(g, app, ap * 0.32) > max) { ap -= 2; g.font = `600 ${ap}px "Instrument Sans", sans-serif`; }
+  rows.push({ h: ap * 0.74, gap: 60, draw: (y) => { g.fillStyle = '#1F2622'; g.font = `600 ${ap}px "Instrument Sans", sans-serif`; spaced(g, app, cx, y + ap * 0.74, ap * 0.32); } });
+  if (d.vintage) rows.push({ h: 170 * 0.72, gap: 0, draw: (y) => { g.fillStyle = '#1F2622'; g.font = '400 170px "Instrument Serif", serif'; g.fillText(d.vintage, cx, y + 170 * 0.72); } });
+  rows[rows.length - 1].gap = 0;
+
+  const total = rows.reduce((a, r) => a + r.h + r.gap, 0);
+  let y = Math.max(110, (H - total) / 2);
+  g.textAlign = 'center';
+  g.textBaseline = 'alphabetic';
+  rows.forEach((r) => { r.draw(y); y += r.h + r.gap; });
+
   const tex = new CanvasTexture(c);
   tex.colorSpace = SRGBColorSpace;
-  tex.anisotropy = 8;
+  tex.anisotropy = 16;
   return tex;
 }
 
-function buildBottle(d, envMap, loader) {
+function spacedWidth(g, text, track) {
+  const chars = [...text];
+  return chars.reduce((a, ch) => a + g.measureText(ch).width, 0) + track * (chars.length - 1);
+}
+
+function buildBottle(d, envMap, loader, logo) {
   const group = new Group();
   const white = d.color === 'blanc';
   const glass = new MeshPhysicalMaterial({
@@ -223,11 +265,12 @@ function buildBottle(d, envMap, loader) {
   );
   group.add(cap);
 
-  const labelMat = new MeshStandardMaterial({ roughness: 0.62, metalness: 0, envMap, envMapIntensity: 0.25, toneMapped: false });
+  const labelMat = new MeshStandardMaterial({ roughness: 0.7, metalness: 0, envMap, envMapIntensity: 0.2, emissive: 0xffffff, emissiveIntensity: 0.22, toneMapped: false });
   if (d.label) {
-    loader.load(d.label, (t) => { t.colorSpace = SRGBColorSpace; t.anisotropy = 8; labelMat.map = t; labelMat.needsUpdate = true; });
+    loader.load(d.label, (t) => { t.colorSpace = SRGBColorSpace; t.anisotropy = 16; labelMat.map = t; labelMat.emissiveMap = t; labelMat.needsUpdate = true; });
   } else {
-    labelMat.map = drawLabel(d);
+    labelMat.map = drawLabel(d, logo);
+    labelMat.emissiveMap = labelMat.map;
   }
   const label = new Mesh(new CylinderGeometry(0.4285, 0.4285, LABEL_H, 96, 1, true, -LABEL_ARC / 2, LABEL_ARC), labelMat);
   label.position.y = LABEL_Y;
@@ -242,7 +285,7 @@ function buildBottle(d, envMap, loader) {
 
 async function init() {
   if (!stage || calm || !webglOk()) return;
-  if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (e) {} }
+  await fontsReady();
 
   const slides = [...root.querySelectorAll('.hs-slide')];
   const data = slides.map((s) => JSON.parse(s.getAttribute('data-bottle') || '{}'));
@@ -275,21 +318,23 @@ async function init() {
   camera.lookAt(0, 0, 0);
 
   const loader = new TextureLoader();
+  let logo = null;
+  const logoUrl = data.find((d) => d.logo);
+  if (logoUrl) { try { logo = await loadImage(logoUrl.logo); } catch (e) { logo = null; } }
   const bottles = await Promise.all(data.map(async (d) => {
     let b = null;
     if (d.photos && d.photos.length) { try { b = await photoBottle(d, env); } catch (e) { b = null; } }
-    if (!b) b = buildBottle(d, env, loader);
+    if (!b) b = buildBottle(d, env, loader, logo);
     scene.add(b);
     return b;
   }));
 
-  let cur = 0;
-  bottles[0].visible = true;
+  let cur = Math.max(0, slides.findIndex((s) => s.classList.contains('on')));
+  bottles[cur].visible = true;
   const anims = new Map();
   const since = bottles.map(() => performance.now() / 1000);
   let pointer = 0, pointerT = 0;
 
-  root.classList.add('hs-3d');
 
   root.addEventListener('hs:change', (e) => {
     const { from, to, dir } = e.detail;
@@ -318,7 +363,7 @@ async function init() {
   resize();
   new ResizeObserver(resize).observe(stage);
 
-  let visible = true, raf = 0, last = performance.now();
+  let visible = true, raf = 0, last = performance.now(), shown = false;
   const frame = (now) => {
     raf = 0;
     const dt = Math.min((now - last) / 1000, 0.05);
@@ -355,6 +400,7 @@ async function init() {
       b.scale.setScalar(sc);
     });
     renderer.render(scene, camera);
+    if (!shown) { shown = true; requestAnimationFrame(() => root.classList.add('hs-3d')); }
     if (visible && !document.hidden) raf = requestAnimationFrame(frame);
   };
   const play = () => { if (!raf && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } };

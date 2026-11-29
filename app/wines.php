@@ -156,6 +156,7 @@ function bottle_json(array $w): string
         'appellation' => $w['appellation'] !== '' ? $w['appellation'] : wine_color_label($w['color']),
         'vintage'     => $w['vintage'],
         'label'       => media_url('etiquette-' . $w['slug']) ?? '',
+        'logo'        => asset('assets/img/logo-labuzan-480.png'),
         'photos'      => bottle_photos($w['slug']),
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 }

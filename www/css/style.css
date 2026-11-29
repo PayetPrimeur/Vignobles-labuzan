@@ -967,3 +967,8 @@ h1 strong{font-size:.64em;font-weight:500;letter-spacing:-.035em}
 @media (max-width:600px){.ck{left:12px;right:12px;bottom:12px;width:auto}}
 .ck [hidden],.ck[hidden]{display:none!important}
 .phead h1 strong{display:block;line-height:1.02;margin-bottom:.04em}
+.hs-slide{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+.hs-float{height:80%;max-height:100%}
+.hs-turn>img,.hs-turn>svg{max-height:100%;max-width:100%;object-fit:contain;margin-inline:auto}
+.hs-turn{transition:opacity .45s var(--ease)}
+.hs-3d .hs-turn{opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility 0s .45s}
