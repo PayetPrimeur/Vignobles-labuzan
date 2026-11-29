@@ -2,6 +2,7 @@
 <?php partial('page_head', [
     'eyebrow' => t('Vos données', 'Your data'),
     'h1'      => t('Politique de <em>confidentialité.</em>', '<em>Privacy</em> policy.'),
+    'ctas'    => [[t('Nous contacter', 'Contact us'), url('contact')], [t('Retour à l’accueil', 'Back to home'), url('home')]],
 ]); ?>
 <section class="shell legal">
   <p><?= e(t('Cette page explique simplement quelles données personnelles nous collectons, pourquoi, combien de temps nous les gardons et comment exercer vos droits, conformément au Règlement général sur la protection des données (RGPD).', 'This page explains in plain words which personal data we collect, why, how long we keep it and how to exercise your rights, in line with the General Data Protection Regulation (GDPR).')) ?></p>

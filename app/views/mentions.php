@@ -2,6 +2,7 @@
 <?php partial('page_head', [
     'eyebrow' => t('Informations légales', 'Legal information'),
     'h1'      => t('Mentions <em>légales.</em>', 'Legal <em>notice.</em>'),
+    'ctas'    => [[t('Nous contacter', 'Contact us'), url('contact')], [t('Retour à l’accueil', 'Back to home'), url('home')]],
 ]); ?>
 <section class="shell legal">
   <h2><?= e(t('Éditeur du site', 'Site publisher')) ?></h2>

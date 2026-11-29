@@ -1,11 +1,12 @@
 <?php $hours = cellar_hours(); ?>
 <?php partial('page_head', [
     'eyebrow'   => t('Contact', 'Contact'),
-    'h1'        => t('<strong>Nous</strong> <em>contacter.</em>', '<strong>Get in</strong> <em>touch.</em>'),
+    'h1'        => t('<strong>Nous contacter</strong> <em>à Portets.</em>', '<strong>Contact us</strong> <em>in Portets.</em>'),
     'lead_slot' => 'contact.intro',
     'bg'        => 'contact-hero',
     'short'    => true,
     'ghost'     => 'Portets',
+    'ctas'      => [[t('Nous écrire', 'Write to us'), '#formulaire'], [t('Réserver une visite gratuite', 'Book a free visit'), url('visites') . '#reserver']],
 ]); ?>
 <section class="shell contact-grid">
   <div class="contact-info reveal">

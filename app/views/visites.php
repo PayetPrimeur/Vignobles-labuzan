@@ -4,7 +4,7 @@
     'sub_slot'  => 'visites.intro',
     'bg'        => 'visites-hero',
     'ghost'     => 'Portets',
-    'ctas'      => [[t('Choisir un créneau', 'Choose a slot'), '#reserver']],
+    'ctas'      => [[t('Choisir un créneau', 'Choose a slot'), '#reserver'], [t('Nous appeler', 'Call us'), phone_href(site('phone'))]],
 ]); ?>
 
 <section class="shell facts reveal">

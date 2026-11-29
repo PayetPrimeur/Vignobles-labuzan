@@ -4,6 +4,7 @@
     'lead_slot' => 'histoire.accroche',
     'bg'        => 'histoire-hero',
     'ghost'     => '1847',
+    'ctas'      => [[t('Réserver une visite gratuite', 'Book a free visit'), url('visites') . '#reserver'], [t('Découvrir nos vins', 'Discover our wines'), url('gravieres') . '#cuvees']],
 ]); ?>
 
 <section class="split">
