@@ -20,7 +20,7 @@ $fallbackBg = media_url('frise-fond');
     </div>
 
     <nav class="tl-nav" aria-label="<?= e(t('Années', 'Years')) ?>">
-      <img class="tl-logo" src="<?= e(asset('assets/img/logo-labuzan-clair-480.png')) ?>" alt="<?= e(site('name')) ?>" width="120" height="134" loading="lazy">
+      <img class="tl-logo" src="<?= e(asset('assets/img/logo-labuzan-clair-480.webp')) ?>" alt="<?= e(site('name')) ?>" width="120" height="134" loading="lazy">
       <ol>
         <?php foreach ($steps as $i => $s): ?><li><button type="button" data-tl-go="<?= $i ?>"<?= $i === 0 ? ' aria-current="step"' : '' ?>><?= e($s['date']) ?></button></li><?php endforeach ?>
       </ol>

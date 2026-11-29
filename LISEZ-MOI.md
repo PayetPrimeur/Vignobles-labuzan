@@ -87,7 +87,7 @@ Calendrier Calendly du client, chargé seulement quand le visiteur clique sur «
 - Dans l'administration, entourer un mot de `**doubles étoiles**` le met en gras (utile pour le référencement) ; `*une étoile*` le met en italique. Dans un titre, le gras s'affiche dans la police sans empattement.
 
 ## Logo
-- Fichiers dans `www/assets/img/` : `logo-labuzan-480.png` (fond clair), `logo-labuzan-clair-480.png` (version ivoire pour fonds sombres, frise), `logo-labuzan-240.png` (favicon).
+- Fichiers dans `www/assets/img/` : `logo-labuzan-480.webp` (fond clair), `logo-labuzan-clair-480.webp` (version ivoire pour fonds sombres), `logo-labuzan-240.webp` (en-tête), `favicon.png` (onglet du navigateur).
 
 ## Vérification de l'âge
 - Fenêtre affichée à la première visite ; la réponse est retenue 30 jours dans le navigateur.

@@ -33,7 +33,7 @@ $hours   = cellar_hours();
 <?php endif ?>
 <meta property="og:url" content="<?= e($canon) ?>">
 <meta name="theme-color" content="#F7F4ED">
-<link rel="icon" type="image/png" href="<?= e(asset('assets/img/logo-labuzan-240.png')) ?>">
+<link rel="icon" type="image/png" href="<?= e(asset('assets/img/favicon.png')) ?>">
 <link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>">
@@ -48,7 +48,7 @@ $hours   = cellar_hours();
 <header class="nav">
   <div class="shell nav-in">
     <a class="brand" href="<?= e(url('home')) ?>" aria-label="<?= e(site('name') . ' – ' . t('accueil', 'home')) ?>">
-      <img class="brand-logo" src="<?= e(asset('assets/img/logo-labuzan-240.png')) ?>" alt="" width="120" height="134">
+      <img class="brand-logo" src="<?= e(asset('assets/img/logo-labuzan-240.webp')) ?>" alt="" width="120" height="134">
     </a>
 
     <nav class="nav-links" id="menu" aria-label="<?= e(t('Navigation principale', 'Main navigation')) ?>">
@@ -92,7 +92,7 @@ $hours   = cellar_hours();
   <span class="ghost" aria-hidden="true">Labuzan</span>
   <div class="shell foot-grid">
     <div class="foot-id">
-      <img class="foot-logo" src="<?= e(asset('assets/img/logo-labuzan-clair-480.png')) ?>" alt="<?= e(site('name')) ?>" width="160" height="178" loading="lazy">
+      <img class="foot-logo" src="<?= e(asset('assets/img/logo-labuzan-clair-480.webp')) ?>" alt="<?= e(site('name')) ?>" width="160" height="178" loading="lazy">
       <p class="foot-tag"><?= e(site('tagline')) ?> · Portets · Graves</p>
       <?= social_render('social-foot') ?>
     </div>

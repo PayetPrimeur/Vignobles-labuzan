@@ -28,6 +28,12 @@ const LABEL_H = 1.08;
 const LABEL_Y = 1.0;
 
 
+const pause = () => new Promise((r) => setTimeout(r, 0));
+const idle = () => new Promise((r) => {
+  const go = () => ('requestIdleCallback' in window ? requestIdleCallback(() => r(), { timeout: 1200 }) : setTimeout(r, 200));
+  if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
+});
+
 function loadImage(url) {
   return new Promise((ok, ko) => {
     const im = new Image();
@@ -39,11 +45,12 @@ function loadImage(url) {
 }
 
 function readView(im) {
-  const w = im.naturalWidth, h = im.naturalHeight;
+  const k0 = Math.min(1, 1100 / im.naturalHeight);
+  const w = Math.round(im.naturalWidth * k0), h = Math.round(im.naturalHeight * k0);
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
   const g = c.getContext('2d', { willReadFrequently: true });
-  g.drawImage(im, 0, 0);
+  g.drawImage(im, 0, 0, w, h);
   const px = g.getImageData(0, 0, w, h).data;
   const left = new Int32Array(h).fill(-1), right = new Int32Array(h).fill(-1);
   let top = -1, bottom = -1;
@@ -75,7 +82,11 @@ async function photoBottle(d, envMap) {
   const list = (d.photos || []).filter((p) => p && p.url);
   if (!list.some((p) => p.angle === 0) || list.length < 2) return null;
   const imgs = await Promise.all(list.map((p) => loadImage(p.url)));
-  const views = imgs.map((im, i) => ({ ...readView(im), angle: (list[i].angle * Math.PI) / 180 }));
+  const views = [];
+  for (let i = 0; i < imgs.length; i++) {
+    views.push({ ...readView(imgs[i]), angle: (list[i].angle * Math.PI) / 180 });
+    await pause();
+  }
   const base = views[list.findIndex((p) => p.angle === 0)];
   const H = base.bottom - base.top + 1;
   const scale = 3.05 / H;
@@ -89,7 +100,7 @@ async function photoBottle(d, envMap) {
   }
   pts.push(new Vector2(0, (H - 1) * scale));
 
-  const TW = 2048, TH = Math.min(2048, H);
+  const TW = 1536, TH = Math.min(1100, H);
   const tc = document.createElement('canvas');
   tc.width = TW; tc.height = TH;
   const tg = tc.getContext('2d');
@@ -104,6 +115,7 @@ async function photoBottle(d, envMap) {
     return p;
   };
   for (let i = 0; i < TW; i++) {
+    if (i % 256 === 255) await pause();
     const a = (i / TW) * Math.PI * 2;
     const ranked = views.map((v) => ({ v, c: Math.cos(a - v.angle) + (v.angle === 0 ? 0.6 : 0) })).sort((x, y) => y.c - x.c);
     const A = ranked[0], B = ranked[1];
@@ -143,7 +155,7 @@ async function photoBottle(d, envMap) {
     envMap,
     envMapIntensity: 0.55,
   });
-  const mesh = new Mesh(new LatheGeometry(pts, 160), mat);
+  const mesh = new Mesh(new LatheGeometry(pts, 128), mat);
   mesh.position.y = -1.52;
   const holder = new Group();
   holder.add(mesh);
@@ -285,7 +297,7 @@ function buildBottle(d, envMap, loader, logo) {
     }));
     group.add(wine);
   }
-  const body = new Mesh(new LatheGeometry(BODY.map(([x, y]) => new Vector2(x, y)), 160), glass);
+  const body = new Mesh(new LatheGeometry(BODY.map(([x, y]) => new Vector2(x, y)), 128), glass);
   body.renderOrder = 2;
   group.add(body);
 
@@ -315,13 +327,16 @@ function buildBottle(d, envMap, loader, logo) {
 
 async function init() {
   if (!stage || calm || !webglOk()) return;
+  await idle();
   await fontsReady();
 
   const slides = [...root.querySelectorAll('.hs-slide')];
   const data = slides.map((s) => JSON.parse(s.getAttribute('data-bottle') || '{}'));
 
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  renderer.setPixelRatio(dpr);
+  if ('transmissionResolutionScale' in renderer) renderer.transmissionResolutionScale = 0.5;
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -357,6 +372,9 @@ async function init() {
     return b;
   }));
 
+  bottles.forEach((b) => { b.visible = true; });
+  if (renderer.compileAsync) { try { await renderer.compileAsync(scene, camera); } catch (e) {} }
+  bottles.forEach((b) => { b.visible = false; });
   let cur = Math.max(0, slides.findIndex((s) => s.classList.contains('on')));
   bottles[cur].visible = true;
   const anims = new Map();
@@ -392,8 +410,10 @@ async function init() {
   new ResizeObserver(resize).observe(stage);
 
   let visible = true, raf = 0, last = performance.now(), shown = false;
+  let slow = 0, frames = 0, skip = false, tick = 0;
   const frame = (now) => {
     raf = 0;
+    if (skip && !anims.size && (tick++ & 1)) { if (visible && !document.hidden) raf = requestAnimationFrame(frame); return; }
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
     const t = now / 1000;
@@ -427,7 +447,14 @@ async function init() {
       b.rotation.set(0, ry, rz);
       b.scale.setScalar(sc);
     });
+    const r0 = performance.now();
     renderer.render(scene, camera);
+    if (frames < 90) {
+      frames++;
+      if (dt > 0.024 || performance.now() - r0 > 14) slow++;
+      if (frames === 45 && slow > 22) { dpr = 1; renderer.setPixelRatio(dpr); resize(); slow = 0; }
+      if (frames === 90 && slow > 22) skip = true;
+    }
     if (!shown) { shown = true; requestAnimationFrame(() => root.classList.add('hs-3d')); }
     if (visible && !document.hidden) raf = requestAnimationFrame(frame);
   };
