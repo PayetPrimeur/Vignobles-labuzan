@@ -52,6 +52,7 @@ $hours   = cellar_hours();
     </a>
 
     <nav class="nav-links" id="menu" aria-label="<?= e(t('Navigation principale', 'Main navigation')) ?>">
+      <a href="<?= e(url('home')) ?>"<?= nav_current($current, 'home') ?>><?= e(t('Accueil', 'Home')) ?></a>
       <a href="<?= e(url('histoire')) ?>"<?= nav_current($current, 'histoire') ?>><?= e(t('Notre histoire', 'Our history')) ?></a>
       <div class="dd">
         <button type="button" class="dd-btn<?= in_array($current, ['gravieres', 'martignac'], true) ? ' is-current' : '' ?>" aria-expanded="false" aria-controls="dd-vins">
