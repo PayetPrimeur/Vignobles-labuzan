@@ -1,0 +1,154 @@
+<?php
+$title   = $page['title'] ?? site('name');
+$current = $page['current'] ?? '';
+$base    = rtrim((string)config('site_url', ''), '/');
+$path    = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+$canon   = $base . $path;
+$chx     = chateaux();
+$hours   = cellar_hours();
+?>
+<!doctype html>
+<html lang="<?= e(lang()) ?>">
+<head>
+<meta charset="utf-8">
+<script nonce="<?= CSP_NONCE ?>">(function(d){d.classList.add("js");try{var v=+localStorage.getItem("labuzan-age");if(!(v&&Date.now()-v<2592e6))d.classList.add("age-ask")}catch(e){d.classList.add("age-ask")}})(document.documentElement)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title><?= e($title) ?></title>
+<?php if (!empty($page['description'])): ?><meta name="description" content="<?= e($page['description']) ?>">
+<?php endif ?>
+<?php if (!empty($page['noindex']) || !is_production()): ?><meta name="robots" content="noindex,nofollow">
+<?php endif ?>
+<?php if (empty($page['noindex'])): ?><link rel="canonical" href="<?= e($canon) ?>">
+<?php endif ?>
+<?php if (english_enabled() && isset($page['route'])): ?>
+<link rel="alternate" hreflang="fr" href="<?= e($base . url($page['route'], $page['params'] ?? [], 'fr')) ?>">
+<link rel="alternate" hreflang="en" href="<?= e($base . url($page['route'], $page['params'] ?? [], 'en')) ?>">
+<link rel="alternate" hreflang="x-default" href="<?= e($base . url($page['route'], $page['params'] ?? [], 'fr')) ?>">
+<?php endif ?>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="<?= e(site('name')) ?>">
+<meta property="og:locale" content="<?= lang() === 'en' ? 'en_GB' : 'fr_FR' ?>">
+<meta property="og:title" content="<?= e($title) ?>">
+<?php if (!empty($page['description'])): ?><meta property="og:description" content="<?= e($page['description']) ?>">
+<?php endif ?>
+<meta property="og:url" content="<?= e($canon) ?>">
+<meta name="theme-color" content="#F7F4ED">
+<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>">
+<?php if ($current === 'home'): ?><?= winery_jsonld() ?>
+<?php endif ?>
+</head>
+<body>
+<a class="skip" href="#contenu"><?= e(t('Aller au contenu', 'Skip to content')) ?></a>
+
+<header class="nav">
+  <div class="shell nav-in">
+    <a class="brand" href="<?= e(url('home')) ?>" aria-label="<?= e(site('name') . ' – ' . t('accueil', 'home')) ?>">
+      <span class="brand-k"><?= e(t('Vignobles', 'Vignobles')) ?></span>
+      <span class="brand-n">Labuzan</span>
+    </a>
+
+    <nav class="nav-links" id="menu" aria-label="<?= e(t('Navigation principale', 'Main navigation')) ?>">
+      <a href="<?= e(url('histoire')) ?>"<?= nav_current($current, 'histoire') ?>><?= e(t('Notre histoire', 'Our history')) ?></a>
+      <div class="dd">
+        <button type="button" class="dd-btn<?= in_array($current, ['vins', 'gravieres', 'martignac'], true) ? ' is-current' : '' ?>" aria-expanded="false" aria-controls="dd-vins">
+          <?= e(t('Nos vins', 'Our wines')) ?><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+        </button>
+        <div class="dd-menu" id="dd-vins">
+          <?php foreach ($chx as $key => $c): ?>
+          <div class="dd-col" style="--hue:<?= e($c['hue']) ?>">
+            <a class="dd-chateau" href="<?= e(url($c['route'])) ?>"<?= nav_current($current, $key) ?>>
+              <small><?= e($c['kicker']) ?></small><?= e($c['name']) ?>
+            </a>
+            <ul>
+              <?php foreach (wines_of($key) as $w): ?>
+              <li><a href="<?= e(url('vin', ['slug' => $w['slug']])) ?>"><span class="dot dot-<?= e($w['color']) ?>" aria-hidden="true"></span><?= e($w['short']) ?></a></li>
+              <?php endforeach ?>
+            </ul>
+          </div>
+          <?php endforeach ?>
+          <a class="dd-all" href="<?= e(url('vins')) ?>"<?= nav_current($current, 'vins') ?>><?= e(t('Toutes nos cuvées', 'All our wines')) ?> <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <a href="<?= e(url('visites')) ?>"<?= nav_current($current, 'visites') ?>><?= e(t('Visites & dégustations', 'Visits & tastings')) ?></a>
+      <a href="<?= e(url('acheter')) ?>"<?= nav_current($current, 'acheter') ?>><?= e(t('Acheter nos vins', 'Buy our wines')) ?></a>
+      <a href="<?= e(url('pros')) ?>"<?= nav_current($current, 'pros') ?>><?= e(t('Professionnels', 'Trade')) ?></a>
+      <a href="<?= e(url('contact')) ?>"<?= nav_current($current, 'contact') ?>><?= e(t('Contact', 'Contact')) ?></a>
+      <?php if (english_enabled() && isset($page['route'])): ?>
+      <span class="lang">
+        <a href="<?= e(url($page['route'], $page['params'] ?? [], 'fr')) ?>" hreflang="fr" lang="fr"<?= lang() === 'fr' ? ' aria-current="true"' : '' ?>>FR</a>
+        <a href="<?= e(url($page['route'], $page['params'] ?? [], 'en')) ?>" hreflang="en" lang="en"<?= lang() === 'en' ? ' aria-current="true"' : '' ?>>EN</a>
+      </span>
+      <?php endif ?>
+      <a class="btn btn-solid nav-cta" href="<?= e(url('visites')) ?>#reserver"><?= e(t('Réserver une visite gratuite', 'Book a free visit')) ?></a>
+    </nav>
+
+    <button type="button" class="burger" aria-label="<?= e(t('Ouvrir le menu', 'Open menu')) ?>" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="contenu">
+<?= $content ?>
+</main>
+
+<footer class="foot">
+  <div class="shell foot-grid">
+    <div class="foot-id">
+      <p class="brand brand-foot"><span class="brand-k">Vignobles</span><span class="brand-n">Labuzan</span></p>
+      <p class="foot-tag"><?= e(site('tagline')) ?> · Portets · Graves</p>
+      <?= social_render('social-foot') ?>
+    </div>
+    <div>
+      <h2 class="foot-h"><?= e(t('Nous trouver', 'Find us')) ?></h2>
+      <address>
+        <?= e(site('street')) ?><br><?= e(site('zip') . ' ' . site('city')) ?><br>
+        <a href="<?= e(phone_href(site('phone'))) ?>"><?= e(site('phone')) ?></a><br>
+        <a href="mailto:<?= e(site('email')) ?>"><?= e(site('email')) ?></a>
+      </address>
+    </div>
+    <div>
+      <h2 class="foot-h"><?= e(t('Caveau', 'Cellar door')) ?></h2>
+      <p><?= e($hours['days']) ?><br><?= e($hours['slots']) ?><br><span class="muted"><?= e($hours['note']) ?></span></p>
+      <p><a class="lnk" href="<?= e(url('visites')) ?>#reserver"><?= e(t('Réserver une visite gratuite', 'Book a free visit')) ?></a></p>
+    </div>
+    <nav aria-label="<?= e(t('Pied de page', 'Footer')) ?>">
+      <h2 class="foot-h"><?= e(t('Le domaine', 'The estate')) ?></h2>
+      <ul class="foot-links">
+        <li><a href="<?= e(url('histoire')) ?>"><?= e(t('Notre histoire', 'Our history')) ?></a></li>
+        <li><a href="<?= e(url('gravieres')) ?>">Château des Gravières</a></li>
+        <li><a href="<?= e(url('martignac')) ?>">Château Martignac</a></li>
+        <li><a href="<?= e(url('vins')) ?>"><?= e(t('Nos vins', 'Our wines')) ?></a></li>
+        <li><a href="<?= e(url('acheter')) ?>"><?= e(t('Acheter nos vins', 'Buy our wines')) ?></a></li>
+        <li><a href="<?= e(url('pros')) ?>"><?= e(t('Professionnels', 'Trade')) ?></a></li>
+        <li><a href="<?= e(url('contact')) ?>"><?= e(t('Contact', 'Contact')) ?></a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="shell foot-base">
+    <p>© <?= date('Y') ?> <?= e(site('name')) ?></p>
+    <p class="foot-legal">
+      <a href="<?= e(url('mentions')) ?>"><?= e(t('Mentions légales', 'Legal notice')) ?></a>
+      <a href="<?= e(url('confidentialite')) ?>"><?= e(t('Confidentialité', 'Privacy')) ?></a>
+    </p>
+  </div>
+  <p class="health"><?= e(site('health')) ?></p>
+</footer>
+
+<div class="age" role="dialog" aria-modal="true" aria-labelledby="age-t" aria-describedby="age-d" hidden>
+  <div class="age-box">
+    <p class="eyebrow"><span><?= e(site('name')) ?></span></p>
+    <h2 id="age-t"><?= e(t('Bienvenue au domaine', 'Welcome to the estate')) ?></h2>
+    <p id="age-d"><?= e(t("Ce site présente des boissons alcoolisées. Pour le consulter, vous devez avoir l'âge légal de consommation d'alcool dans votre pays (18 ans en France).", 'This website presents alcoholic beverages. To visit it, you must be of legal drinking age in your country (18 in France).')) ?></p>
+    <div class="age-act">
+      <button type="button" class="btn btn-solid" data-age="yes"><?= e(t("J'ai 18 ans ou plus", 'I am 18 or older')) ?></button>
+      <button type="button" class="btn" data-age="no"><?= e(t("Je n'ai pas 18 ans", 'I am under 18')) ?></button>
+    </div>
+    <p class="age-no" role="alert" hidden><?= e(t("Nous sommes désolés : l'accès à ce site est réservé aux personnes ayant l'âge légal de consommer de l'alcool.", 'We are sorry: access to this website is restricted to people of legal drinking age.')) ?></p>
+    <p class="age-health"><?= e(site('health')) ?></p>
+  </div>
+</div>
+
+<script nonce="<?= CSP_NONCE ?>" src="<?= e(asset('js/site.js')) ?>"></script>
+</body>
+</html>
