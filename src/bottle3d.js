@@ -84,15 +84,18 @@ function readView(im) {
 }
 
 async function photoBottle(d, envMap) {
-  const list = (d.photos || []).filter((p) => p && p.url);
-  if (!list.some((p) => p.angle === 0) || list.length < 2) return null;
+  const all = (d.photos || []).filter((p) => p && p.url);
+  const front = all.find((p) => p.angle === 0);
+  if (!front) return null;
+  const rear = all.filter((p) => Math.abs(Math.abs(p.angle) - 180) <= 60).sort((x, y) => Math.abs(Math.abs(x.angle) - 180) - Math.abs(Math.abs(y.angle) - 180))[0];
+  const list = rear ? [front, rear] : [front];
   const imgs = await Promise.all(list.map((p) => loadImage(p.url)));
   const views = [];
   for (let i = 0; i < imgs.length; i++) {
     views.push({ ...readView(imgs[i]), angle: (list[i].angle * Math.PI) / 180 });
     await pause();
   }
-  const base = views[list.findIndex((p) => p.angle === 0)];
+  const base = views[0], back = views[1] || null;
   const H = base.bottom - base.top + 1;
   const scale = 3.05 / H;
 
@@ -122,9 +125,9 @@ async function photoBottle(d, envMap) {
   for (let i = 0; i < TW; i++) {
     if (i % 256 === 255) await pause();
     const a = (i / TW) * Math.PI * 2;
-    const ranked = views.map((v) => ({ v, c: Math.cos(a - v.angle) + (v.angle === 0 ? 0.6 : 0) })).sort((x, y) => y.c - x.c);
-    const A = ranked[0], B = ranked[1];
-    const seam = B && B.c > 0.2 ? Math.max(0, 1 - (A.c - B.c) / 0.1) * 0.5 : 0;
+    const ca = Math.cos(a);
+    const A = { v: back && ca < 0 ? back : base }, B = back ? { v: A.v === base ? back : base } : null;
+    const seam = B && Math.abs(ca) < 0.14 ? (1 - Math.abs(ca) / 0.14) * 0.5 : 0;
     for (let j = 0; j < TH; j++) {
       const frac = j / (TH - 1);
       const q = ((TH - 1 - j) * TW + i) * 4;
