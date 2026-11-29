@@ -33,6 +33,7 @@ $hours   = cellar_hours();
 <?php endif ?>
 <meta property="og:url" content="<?= e($canon) ?>">
 <meta name="theme-color" content="#F7F4ED">
+<link rel="icon" type="image/png" href="<?= e(asset('assets/img/logo-labuzan-240.png')) ?>">
 <link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>">
@@ -47,8 +48,8 @@ $hours   = cellar_hours();
 <header class="nav">
   <div class="shell nav-in">
     <a class="brand" href="<?= e(url('home')) ?>" aria-label="<?= e(site('name') . ' – ' . t('accueil', 'home')) ?>">
-      <span class="brand-k"><?= e(t('Vignobles', 'Vignobles')) ?></span>
-      <span class="brand-n">Labuzan</span>
+      <img class="brand-logo" src="<?= e(asset('assets/img/logo-labuzan-240.png')) ?>" alt="" width="120" height="134">
+      <span class="brand-txt"><span class="brand-k"><?= e(t('Famille Labuzan', 'Famille Labuzan')) ?></span><span class="brand-n">Vignobles Labuzan</span></span>
     </a>
 
     <nav class="nav-links" id="menu" aria-label="<?= e(t('Navigation principale', 'Main navigation')) ?>">
@@ -90,7 +91,7 @@ $hours   = cellar_hours();
 <footer class="foot">
   <div class="shell foot-grid">
     <div class="foot-id">
-      <p class="brand brand-foot"><span class="brand-k">Vignobles</span><span class="brand-n">Labuzan</span></p>
+      <img class="foot-logo" src="<?= e(asset('assets/img/logo-labuzan-480.webp')) ?>" alt="<?= e(site('name')) ?>" width="160" height="178" loading="lazy">
       <p class="foot-tag"><?= e(site('tagline')) ?> · Portets · Graves</p>
       <?= social_render('social-foot') ?>
     </div>
@@ -132,7 +133,7 @@ $hours   = cellar_hours();
 
 <div class="age" role="dialog" aria-modal="true" aria-labelledby="age-t" aria-describedby="age-d" hidden>
   <div class="age-box">
-    <p class="eyebrow"><span><?= e(site('name')) ?></span></p>
+    <img class="age-logo" src="<?= e(asset('assets/img/logo-labuzan-480.webp')) ?>" alt="<?= e(site('name')) ?>" width="150" height="167">
     <h2 id="age-t"><?= e(t('Bienvenue au domaine', 'Welcome to the estate')) ?></h2>
     <p id="age-d"><?= e(t("Ce site présente des boissons alcoolisées. Pour le consulter, vous devez avoir l'âge légal de consommation d'alcool dans votre pays (18 ans en France).", 'This website presents alcoholic beverages. To visit it, you must be of legal drinking age in your country (18 in France).')) ?></p>
     <div class="age-act">

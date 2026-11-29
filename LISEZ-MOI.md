@@ -81,6 +81,10 @@ Calendrier Calendly du client, chargé seulement quand le visiteur clique sur «
 ## Préproduction
 - Tant que `env` n'est pas `'production'` dans `app/config.php`, le site demande aux moteurs de recherche de ne pas l'indexer et `robots.txt` bloque tout.
 - Le bandeau « Préproduction » et les emplacements « Photo à fournir » ne s'affichent jamais en production ; un emplacement sans photo disparaît simplement.
+- En préproduction, chaque emplacement photo encore vide affiche la photo de vignes `www/assets/img/vignes.webp` pour juger des visuels et des transitions. Elle n'apparaît jamais en production.
+
+## Logo
+- Fichiers dans `www/assets/img/` : `logo-labuzan-480.png` (fond clair), `logo-labuzan-clair-480.png` (version ivoire pour fonds sombres, frise), `logo-labuzan-240.png` (favicon).
 
 ## Vérification de l'âge
 - Fenêtre affichée à la première visite ; la réponse est retenue 30 jours dans le navigateur.

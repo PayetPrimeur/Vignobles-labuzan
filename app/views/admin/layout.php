@@ -6,11 +6,12 @@
 <meta name="robots" content="noindex,nofollow">
 <title><?= e($title) ?> · Administration · Vignobles Labuzan</title>
 <link rel="stylesheet" href="<?= e(asset('css/admin.css')) ?>">
+<link rel="icon" type="image/png" href="/assets/img/logo-labuzan-240.png">
 </head>
 <body class="adm">
 <header class="adm-top">
   <div class="shell">
-    <strong>Vignobles Labuzan · Administration</strong>
+    <strong class="adm-brand"><img src="/assets/img/logo-labuzan-240.png" alt="" width="40" height="45">Vignobles Labuzan · Administration</strong>
     <?php if ($logged): ?>
     <nav aria-label="Administration">
       <a href="/admin/">Tableau de bord</a>

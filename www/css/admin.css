@@ -100,3 +100,6 @@ body.adm{margin:0;background:var(--ivoire);color:var(--encre);font:400 1rem/1.55
 .adm-form{max-width:720px;margin:0}
 .adm-form .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:700px){.adm-form .two{grid-template-columns:1fr}}
+
+.adm-brand{display:inline-flex;align-items:center;gap:12px}
+.adm-brand img{height:40px;width:auto}

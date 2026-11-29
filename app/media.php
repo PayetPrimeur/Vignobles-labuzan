@@ -76,10 +76,17 @@ function media_defaults(): array
     return $out;
 }
 
+function media_placeholder(string $slot): ?string
+{
+    if (is_production() || in_array($slot, ['logo-ambassadeur'], true)) return null;
+    $kind = media_slots()[$slot][2] ?? null;
+    return $kind === 'image' && !str_starts_with($slot, 'etiquette-') ? '/assets/img/vignes.webp' : null;
+}
+
 function media_url(string $slot, bool $thumb = false): ?string
 {
     $f = media_map()[$slot] ?? null;
-    if ($f === null) return media_defaults()[$slot] ?? null;
+    if ($f === null) return media_defaults()[$slot] ?? media_placeholder($slot);
     return image_name_ok($f) ? image_url($f, $thumb) : '/uploads/' . $f;
 }
 
