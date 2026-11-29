@@ -8,7 +8,7 @@
     'ghost'     => 'Argile',
 ]); ?>
 
-<?php partial('shop', ['chateau' => 'martignac']); ?>
+<?php partial('showcase', ['chateau' => 'martignac']); ?>
 
 <?php ob_start(); ?>
 <?php if (isset(media_map()['martignac-sol'])): ?>

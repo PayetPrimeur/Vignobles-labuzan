@@ -181,3 +181,14 @@ function product_delete(array $p): void
     $pdo->prepare('DELETE FROM products WHERE id = ?')->execute([(int)$p['id']]);
     products_all(true);
 }
+
+function wine_panel(array $w): string
+{
+    $own = [
+        'gravieres' => ['grand-vin-rouge' => '#5E1A26', 'grand-vin-blanc' => '#8A7743', 'la-grave-singalier' => '#7A2A2E', 'gravea' => '#3E1820'],
+        'martignac' => ['rouge' => '#2E4552', 'blanc' => '#6F8274'],
+    ];
+    if (isset($own[$w['chateau']][$w['path'] ?? ''])) return $own[$w['chateau']][$w['path']];
+    if ($w['chateau'] === 'martignac') return $w['color'] === 'rouge' ? '#2E4552' : '#6F8274';
+    return $w['color'] === 'rouge' ? '#5E1A26' : '#8A7743';
+}

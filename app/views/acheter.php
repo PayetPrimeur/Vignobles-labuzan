@@ -18,12 +18,7 @@
   </dl>
 </section>
 
-<section class="estates">
-  <div class="shell">
-    <?php partial('sec_head', ['eyebrow' => t('Nos cuvées', 'Our wines'), 'title' => t('<strong>Les vins</strong> <em>de la famille.</em>', 'The family’s <strong>wines.</strong>'), 'center' => true]); ?>
-    <div class="wgrid wgrid-6"><?php foreach (array_keys(wines()) as $slug) partial('wine_card', ['w' => wine($slug)]); ?></div>
-  </div>
-</section>
+<?php partial('shop', ['chateau' => null]); ?>
 
 <section class="order" id="commande">
   <div class="shell order-in">

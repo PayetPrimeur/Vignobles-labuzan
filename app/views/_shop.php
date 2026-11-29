@@ -1,5 +1,6 @@
-<?php /** @var string $chateau */
-$all = wines_of($chateau);
+<?php /** @var ?string $chateau */
+$chateau = $chateau ?? null;
+$all = $chateau !== null ? wines_of($chateau) : array_map(fn($s) => wine($s), array_keys(wines()));
 $cats = ['rouge' => t('Vins rouges', 'Red wines'), 'blanc' => t('Vins blancs', 'White wines')];
 $groups = [];
 foreach ($cats as $ck => $cl) {
@@ -7,19 +8,19 @@ foreach ($cats as $ck => $cl) {
     if ($items) $groups[$ck] = ['label' => $cl, 'items' => $items];
 }
 $active = isset($groups[(string)($_GET['cat'] ?? '')]) ? (string)$_GET['cat'] : null;
-$base = url(chateaux()[$chateau]['route']);
-$hue = chateaux()[$chateau]['hue'];
+$base = url($chateau !== null ? chateaux()[$chateau]['route'] : 'acheter');
+$hue = $chateau !== null ? chateaux()[$chateau]['hue'] : 'var(--vert)';
 ?>
 <section class="shop" id="cuvees" style="--hue:<?= e($hue) ?>">
   <div class="shell">
     <div class="shop-head">
       <div>
         <p class="eyebrow reveal"><span><?= e(t('Nos cuvées', 'Our wines')) ?></span></p>
-        <h2 class="reveal"><?= t('<strong>Les vins</strong> <em>de la propriété.</em>', 'The estate’s <strong>wines.</strong>') ?></h2>
+        <h2 class="reveal"><?= $chateau !== null ? t('<strong>Les vins</strong> <em>de la propriété.</em>', 'The estate’s <strong>wines.</strong>') : t('<strong>Les vins</strong> <em>de la famille.</em>', 'The family’s <strong>wines.</strong>') ?></h2>
       </div>
       <div class="shop-cta reveal">
         <p><?= e(t('Tarifs, disponibilités et livraison : demandez-nous, nous vous répondons rapidement.', 'Prices, availability and delivery: ask us and we will reply quickly.')) ?></p>
-        <a class="lnk" href="<?= e(url('acheter')) ?>#commande"><?= e(t('Faire une demande de commande', 'Send an order request')) ?> →</a>
+        <a class="lnk" href="<?= $chateau !== null ? e(url('acheter')) : '' ?>#commande"><?= e(t('Faire une demande de commande', 'Send an order request')) ?> →</a>
       </div>
     </div>
     <?php if (count($groups) > 1): ?>

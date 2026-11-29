@@ -8,7 +8,7 @@
     'ghost'     => 'Graves',
 ]); ?>
 
-<?php partial('shop', ['chateau' => 'gravieres']); ?>
+<?php partial('showcase', ['chateau' => 'gravieres']); ?>
 
 <?php partial('story', [
     'eyebrow' => t('La propriété', 'The estate'),
