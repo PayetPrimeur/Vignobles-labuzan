@@ -117,5 +117,5 @@ Voir `DEPLOIEMENT.md` (OVH, étape par étape).
 - Sans réglage, elle utilise le lien d'intégration public de Google Maps. Pour passer par l'API officielle (Maps Embed API, gratuite), créer une clé sur console.cloud.google.com, la limiter au domaine du site, et la renseigner dans `app/config.php` : `'google_maps_key' => '...'`.
 
 ## Bandeau cookies
-- Apparaît après la vérification de l'âge : Tout accepter, Tout refuser, Personnaliser (Calendly, Google Maps), et « Continuer sans accepter ».
+- Petit encart en bas à gauche, après la vérification de l’âge : Accepter, Refuser, Personnaliser (Calendly, Google Maps).
 - Accepter affiche directement le calendrier et la carte. Le choix est gardé 6 mois et modifiable via « Gestion des cookies » dans le pied de page.

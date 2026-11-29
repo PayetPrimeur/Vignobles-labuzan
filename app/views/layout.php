@@ -146,21 +146,17 @@ $hours   = cellar_hours();
   </div>
 </div>
 
-<section class="ck" role="dialog" aria-labelledby="ck-t" aria-describedby="ck-d" data-ck hidden>
-  <div class="ck-box">
-    <button type="button" class="ck-skip" data-ck-deny><?= e(t('Continuer sans accepter', 'Continue without accepting')) ?></button>
-    <h2 id="ck-t"><?= e(t('Cookies et services externes', 'Cookies and external services')) ?></h2>
-    <p id="ck-d"><?= e(t('Le calendrier de réservation (Calendly) et la carte d’accès (Google Maps) déposent leurs propres cookies. Acceptez-les pour les afficher directement, ou refusez : vous pourrez toujours les ouvrir d’un clic. Aucun cookie publicitaire ni de mesure d’audience.', 'The booking calendar (Calendly) and the location map (Google Maps) set their own cookies. Accept them to display them directly, or decline: you can still open them with one click. No advertising or audience-measurement cookies.')) ?> <a class="lnk" href="<?= e(url('confidentialite')) ?>"><?= e(t('En savoir plus', 'Learn more')) ?></a></p>
-    <div class="ck-opts" data-ck-opts hidden>
-      <label class="ck-opt"><input type="checkbox" data-ck-key="cal"><span><b>Calendly</b><?= e(t('Réservation des visites en ligne', 'Online visit booking')) ?></span></label>
-      <label class="ck-opt"><input type="checkbox" data-ck-key="map"><span><b>Google Maps</b><?= e(t('Carte d’accès au domaine', 'Map to the estate')) ?></span></label>
-    </div>
-    <div class="ck-act">
-      <button type="button" class="btn btn-solid" data-ck-all><?= e(t('Tout accepter', 'Accept all')) ?></button>
-      <button type="button" class="btn btn-solid" data-ck-deny><?= e(t('Tout refuser', 'Decline all')) ?></button>
-      <button type="button" class="btn" data-ck-more><?= e(t('Personnaliser', 'Customise')) ?></button>
-      <button type="button" class="btn" data-ck-save hidden><?= e(t('Enregistrer mes choix', 'Save my choices')) ?></button>
-    </div>
+<section class="ck" role="dialog" aria-labelledby="ck-t" data-ck hidden>
+  <p class="ck-t" id="ck-t"><?= t('<b>Cookies</b> — Calendly (réservation) et Google Maps (carte) en déposent. Aucun cookie publicitaire.', '<b>Cookies</b> — Calendly (booking) and Google Maps (map) set some. No advertising cookies.') ?> <a class="lnk" href="<?= e(url('confidentialite')) ?>"><?= e(t('En savoir plus', 'Learn more')) ?></a></p>
+  <div class="ck-opts" data-ck-opts hidden>
+    <label class="ck-opt"><input type="checkbox" data-ck-key="cal"><span>Calendly <small><?= e(t('réservation', 'booking')) ?></small></span></label>
+    <label class="ck-opt"><input type="checkbox" data-ck-key="map"><span>Google Maps <small><?= e(t('carte', 'map')) ?></small></span></label>
+  </div>
+  <div class="ck-act">
+    <button type="button" class="ck-b ck-b-on" data-ck-all><?= e(t('Accepter', 'Accept')) ?></button>
+    <button type="button" class="ck-b ck-b-on" data-ck-deny><?= e(t('Refuser', 'Decline')) ?></button>
+    <button type="button" class="ck-b" data-ck-more><?= e(t('Personnaliser', 'Customise')) ?></button>
+    <button type="button" class="ck-b" data-ck-save hidden><?= e(t('Enregistrer', 'Save')) ?></button>
   </div>
 </section>
 
