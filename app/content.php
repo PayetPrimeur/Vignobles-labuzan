@@ -4,7 +4,10 @@ declare(strict_types=1);
 function content_sections(): array
 {
     static $s = null;
-    if ($s === null) $s = (require APP_DIR . '/data/pages.php') + wine_content_sections();
+    if ($s === null) {
+        $s = (require APP_DIR . '/data/pages.php') + wine_content_sections();
+        foreach ($s as $k => $sec) $s[$k]['fields'] = array_filter($sec['fields'], fn($d) => empty($d['off']));
+    }
     return $s;
 }
 

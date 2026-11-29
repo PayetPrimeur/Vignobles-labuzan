@@ -15,7 +15,7 @@ $hue = chateaux()[$chateau]['hue'];
     <div class="shop-head">
       <div>
         <p class="eyebrow reveal"><span><?= e(t('Nos cuvées', 'Our wines')) ?></span></p>
-        <h2 class="reveal"><?= t('Les vins <em>de la propriété.</em>', 'The estate’s <em>wines.</em>') ?></h2>
+        <h2 class="reveal"><?= t('<strong>Les vins</strong> <em>de la propriété.</em>', 'The estate’s <strong>wines.</strong>') ?></h2>
       </div>
       <div class="shop-cta reveal">
         <p><?= e(t('Tarifs, disponibilités et livraison : demandez-nous, nous vous répondons rapidement.', 'Prices, availability and delivery: ask us and we will reply quickly.')) ?></p>

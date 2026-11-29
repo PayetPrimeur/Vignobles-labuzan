@@ -73,7 +73,6 @@ function wine_fields(): array
         'analyses'        => ['Analyses (« valeur | libellé », une par ligne)', 'pairs', 400],
         'palmares'        => ['Palmarès (« distinction | concours et année », un par ligne)', 'pairs', 600],
         'temoignage'      => ['Parole de vigneron (« citation — auteur »)', 'line', 200],
-        'faq'             => ['Questions fréquentes (question sur une ligne, réponse dessous, une ligne vide entre deux questions)', 'faq', 3000],
     ];
 }
 

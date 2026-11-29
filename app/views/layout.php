@@ -88,9 +88,10 @@ $hours   = cellar_hours();
 </main>
 
 <footer class="foot">
+  <span class="ghost" aria-hidden="true">Labuzan</span>
   <div class="shell foot-grid">
     <div class="foot-id">
-      <img class="foot-logo" src="<?= e(asset('assets/img/logo-labuzan-480.webp')) ?>" alt="<?= e(site('name')) ?>" width="160" height="178" loading="lazy">
+      <img class="foot-logo" src="<?= e(asset('assets/img/logo-labuzan-clair-480.png')) ?>" alt="<?= e(site('name')) ?>" width="160" height="178" loading="lazy">
       <p class="foot-tag"><?= e(site('tagline')) ?> · Portets · Graves</p>
       <?= social_render('social-foot') ?>
     </div>

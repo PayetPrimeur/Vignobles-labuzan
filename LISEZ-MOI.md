@@ -81,7 +81,10 @@ Calendrier Calendly du client, chargé seulement quand le visiteur clique sur «
 ## Préproduction
 - Tant que `env` n'est pas `'production'` dans `app/config.php`, le site demande aux moteurs de recherche de ne pas l'indexer et `robots.txt` bloque tout.
 - Le bandeau « Préproduction » et les emplacements « Photo à fournir » ne s'affichent jamais en production ; un emplacement sans photo disparaît simplement.
-- En préproduction, chaque emplacement photo encore vide affiche la photo de vignes `www/assets/img/vignes.webp` pour juger des visuels et des transitions. Elle n'apparaît jamais en production.
+- En préproduction, chaque emplacement photo encore vide affiche la photo de vignes `www/assets/img/vignes.webp` pour juger des visuels et des transitions. Elle n'apparaît jamais en production : les grands en-têtes sans photo y prennent un fond vert sombre.
+
+## Mots en gras
+- Dans l'administration, entourer un mot de `**doubles étoiles**` le met en gras (utile pour le référencement) ; `*une étoile*` le met en italique. Dans un titre, le gras s'affiche dans la police sans empattement.
 
 ## Logo
 - Fichiers dans `www/assets/img/` : `logo-labuzan-480.png` (fond clair), `logo-labuzan-clair-480.png` (version ivoire pour fonds sombres, frise), `logo-labuzan-240.png` (favicon).

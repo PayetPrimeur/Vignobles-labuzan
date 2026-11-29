@@ -29,7 +29,8 @@ $has_vintage = c($slot('citation')) !== '' || $figures || c($slot('climat')) !==
   <span aria-current="page"><?= e($wine['name']) ?></span>
 </nav>
 
-<section class="wine-hero" style="--hue:<?= e($hue) ?>">
+<section class="wine-hero" style="--hue:<?= e($hue) ?>;--tint:<?= e(wine_tint($wine)) ?>">
+  <span class="ghost" aria-hidden="true">Labuzan</span>
   <div class="shell wine-hero-in">
     <div class="wine-copy">
       <p class="eyebrow reveal"><span><?= e(t('Famille vigneronne depuis 1847', 'Winegrowing family since 1847')) ?></span></p>
@@ -109,28 +110,47 @@ $has_vintage = c($slot('citation')) !== '' || $figures || c($slot('climat')) !==
 </section>
 <?php endif ?>
 
-<?php if ($making || $tasting || c($slot('degustation')) !== '' || $service): ?>
+<?php if ($tasting || c($slot('degustation')) !== '' || $service): ?>
 <section class="sheet" style="--hue:<?= e($hue) ?>">
   <div class="shell sheet-in">
-    <?php if ($making): ?>
-    <div class="sheet-block reveal">
-      <h2><?= e(t('Vinification & élevage', 'Winemaking & ageing')) ?></h2>
-      <dl class="rows"><?php foreach ($making as $label => $sl): ?><div<?= c_wrap_attrs($sl) ?>><dt><?= e($label) ?></dt><dd><?= nl2br(c_inline(c($sl)), false) ?></dd></div><?php endforeach ?></dl>
-    </div>
-    <?php endif ?>
     <?php if ($tasting || c($slot('degustation')) !== ''): ?>
     <div class="sheet-block reveal">
-      <h2><?= e(t('Dégustation', 'Tasting notes')) ?></h2>
+      <h2><?= t('<strong>Dégustation</strong>', '<strong>Tasting</strong> notes') ?></h2>
       <?php if ($tasting): ?><dl class="rows"><?php foreach ($tasting as $label => $sl): ?><div<?= c_wrap_attrs($sl) ?>><dt><?= e($label) ?></dt><dd><?= c_inline(c($sl)) ?></dd></div><?php endforeach ?></dl><?php endif ?>
       <?= cp($slot('degustation')) ?>
     </div>
     <?php endif ?>
     <?php if ($service): ?>
     <div class="sheet-block reveal">
-      <h2><?= e(t('Service & accords', 'Serving & pairing')) ?></h2>
+      <h2><?= t('<strong>Service</strong> & accords', '<strong>Serving</strong> & pairing') ?></h2>
       <dl class="rows"><?php foreach ($service as $label => $sl): ?><div<?= c_wrap_attrs($sl) ?>><dt><?= e($label) ?></dt><dd><?= c_inline(c($sl)) ?></dd></div><?php endforeach ?></dl>
     </div>
     <?php endif ?>
+  </div>
+</section>
+<?php endif ?>
+
+<?php if ($making || $analyses || $pdf): ?>
+<section class="tech" style="--hue:<?= e($hue) ?>">
+  <div class="shell">
+    <details class="tech-box reveal">
+      <summary><span><span class="kicker"><?= e(t('Pour aller plus loin', 'Going further')) ?></span><span class="tech-t"><?= t('Fiche <em>technique</em>', 'Technical <em>sheet</em>') ?></span></span><span class="faq-plus" aria-hidden="true"></span></summary>
+      <div class="tech-in">
+        <?php if ($making): ?>
+        <div>
+          <h3><?= e(t('Vinification & élevage', 'Winemaking & ageing')) ?></h3>
+          <dl class="rows"><?php foreach ($making as $label => $sl): ?><div<?= c_wrap_attrs($sl) ?>><dt><?= e($label) ?></dt><dd><?= nl2br(c_inline(c($sl)), false) ?></dd></div><?php endforeach ?></dl>
+        </div>
+        <?php endif ?>
+        <?php if ($analyses): ?>
+        <div <?= c_wrap_attrs($slot('analyses')) ?>>
+          <h3><?= e(t('Analyses', 'Analyses')) ?></h3>
+          <dl class="analyses"><?php foreach ($analyses as [$v, $l]): ?><div><dt><?= e($v) ?></dt><dd><?= e($l) ?></dd></div><?php endforeach ?></dl>
+        </div>
+        <?php endif ?>
+        <?php if ($pdf): ?><p><a class="btn" href="<?= e($pdf) ?>" target="_blank" rel="noopener"><?= e(t('Télécharger la fiche (PDF)', 'Download the sheet (PDF)')) ?></a></p><?php endif ?>
+      </div>
+    </details>
   </div>
 </section>
 <?php endif ?>
@@ -141,26 +161,16 @@ $has_vintage = c($slot('citation')) !== '' || $figures || c($slot('climat')) !==
 </section>
 <?php endif ?>
 
-<?php if ($analyses || $awards): ?>
+<?php if ($awards): ?>
 <section class="lab" style="--hue:<?= e($hue) ?>">
-  <div class="shell lab-in">
-    <?php if ($analyses): ?>
-    <div <?= c_wrap_attrs($slot('analyses'), 'reveal') ?>>
-      <p class="kicker"><?= e(t('Analyses', 'Analyses')) ?></p>
-      <dl class="analyses"><?php foreach ($analyses as [$v, $l]): ?><div><dt><?= e($v) ?></dt><dd><?= e($l) ?></dd></div><?php endforeach ?></dl>
-    </div>
-    <?php endif ?>
-    <?php if ($awards): ?>
+  <div class="shell">
     <div <?= c_wrap_attrs($slot('palmares'), 'reveal') ?>>
       <p class="kicker"><?= e(t('Palmarès', 'Awards')) ?></p>
       <ul class="awards"><?php foreach ($awards as [$a, $b]): ?><li><b><?= e($a) ?></b><span><?= e($b) ?></span></li><?php endforeach ?></ul>
     </div>
-    <?php endif ?>
   </div>
 </section>
 <?php endif ?>
-
-<?php partial('faq', ['slot' => $slot('faq')]); ?>
 
 <?php partial('cta_band', [
     'title' => t('Déguster ce vin <em>à la propriété.</em>', 'Taste this wine <em>at the estate.</em>'),

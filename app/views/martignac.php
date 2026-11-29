@@ -1,36 +1,21 @@
 <?php partial('page_head', [
     'eyebrow'   => t('Un terroir de caractère', 'A terroir of character'),
-    'h1'        => 'Château Martignac',
+    'h1'        => 'Château <em>Martignac</em>',
     'lead_slot' => 'martignac.signature',
     'sub_slot'  => 'martignac.intro',
     'ctas'      => [[t('Découvrir les cuvées', 'Discover the wines'), '#cuvees'], [t('Découvrir le terroir', 'Discover the terroir'), '#terroir']],
+    'bg'        => 'martignac-hero',
+    'ghost'     => 'Argile',
 ]); ?>
 
 <?php partial('shop', ['chateau' => 'martignac']); ?>
 
-<section class="split">
-  <div class="shell split-in">
-    <div class="split-media reveal">
-      <?php partial('photo', ['slot' => 'martignac-hero', 'alt' => t('Le vignoble du Château Martignac', 'The Château Martignac vineyard'), 'label' => t('La propriété', 'The estate'), 'ratio' => '4/5', 'eager' => true]); ?>
-    </div>
-    <div class="split-copy">
-      <?php partial('sec_head', ['eyebrow' => '2016', 'slot' => 'martignac.carte_title']); ?>
-      <?= cp('martignac.carte', ['class' => 'prose reveal']) ?>
-    </div>
-  </div>
-</section>
-
-<section class="soil" id="terroir" style="--hue:var(--ardoise)">
-  <div class="shell soil-in">
-    <div class="soil-copy">
-      <?php partial('sec_head', ['eyebrow' => t('Le terroir', 'The terroir'), 'slot' => 'martignac.argile_title']); ?>
-      <?= cp('martignac.argile', ['class' => 'prose reveal']) ?>
-    </div>
-    <figure class="soil-fig reveal">
-      <?php if (media_url('martignac-sol') !== null): ?>
-        <?php partial('photo', ['slot' => 'martignac-sol', 'alt' => t('Fosse pédologique : graves sur argile bleue', 'Soil pit: gravel over blue clay'), 'label' => '', 'ratio' => '4/5']); ?>
-      <?php else: ?>
-      <svg viewBox="0 0 320 400" role="img" aria-labelledby="soil-t">
+<?php ob_start(); ?>
+<?php if (isset(media_map()['martignac-sol'])): ?>
+<?php partial('photo', ['slot' => 'martignac-sol', 'alt' => t('Fosse pédologique : graves sur argile bleue', 'Soil pit: gravel over blue clay'), 'label' => '', 'ratio' => '4/5']); ?>
+<?php else: ?>
+<figure class="soil-fig">
+  <svg viewBox="0 0 320 400" role="img" aria-labelledby="soil-t">
         <title id="soil-t"><?= e(t('Schéma de coupe indicatif : vigne, graves, sous-sol d’argile bleue', 'Indicative cross-section: vine, gravel, blue clay subsoil')) ?></title>
         <rect x="0" y="0" width="320" height="70" fill="#F7F4ED"/>
         <path d="M150 70 V30 M150 40 C130 30 122 22 120 12 M150 46 C170 36 180 28 184 18" stroke="#293D32" stroke-width="3" fill="none" stroke-linecap="round"/>
@@ -41,34 +26,37 @@
         <g font-family="Instrument Sans, sans-serif" font-size="13" fill="#1F2622"><text x="12" y="92"><?= e(t('Graves', 'Gravel')) ?></text></g>
         <g font-family="Instrument Sans, sans-serif" font-size="13" fill="#F7F4ED"><text x="12" y="234"><?= e(t('Argile bleue', 'Blue clay')) ?></text></g>
       </svg>
-      <figcaption><?= e(t('Schéma de coupe indicatif, non à l’échelle.', 'Indicative cross-section, not to scale.')) ?></figcaption>
-      <?php endif ?>
-    </figure>
-  </div>
-</section>
-
-<section class="text-block">
-  <div class="shell narrow">
-    <?php partial('sec_head', ['eyebrow' => 'Merlot', 'slot' => 'martignac.merlot_title']); ?>
-    <?= cp('martignac.merlot', ['class' => 'prose reveal']) ?>
-  </div>
-</section>
+  <figcaption><?= e(t('Schéma de coupe indicatif, non à l’échelle.', 'Indicative cross-section, not to scale.')) ?></figcaption>
+</figure>
+<?php endif ?>
+<?php $soil = ob_get_clean(); ?>
+<?php partial('story', [
+    'id'      => 'terroir',
+    'eyebrow' => t('Le terroir', 'The terroir'),
+    'title'   => t('Le terroir <strong>d’argile bleue.</strong>', 'The <strong>blue clay</strong> terroir.'),
+    'figure'  => $soil,
+    'ghost'   => '2016',
+    'items'   => [['martignac.carte_title', 'martignac.carte'], ['martignac.argile_title', 'martignac.argile'], ['martignac.merlot_title', 'martignac.merlot']],
+]); ?>
 
 <?php if (c('martignac.ambassadeur') !== ''): ?>
-<section class="text-block text-alt">
-  <div class="shell narrow ambassadeur">
+<section class="amb">
+  <span class="ghost" aria-hidden="true">Graves</span>
+  <div class="shell amb-in">
     <?php if ($logo = media_url('logo-ambassadeur')): ?><img class="amb-logo reveal" src="<?= e($logo) ?>" alt="Ambassadeur de Graves" width="120" height="120" loading="lazy"><?php endif ?>
-    <?php partial('sec_head', ['eyebrow' => 'Ambassadeur de Graves', 'slot' => 'martignac.ambassadeur_title']); ?>
+    <div>
+      <p class="eyebrow eyebrow-light reveal"><span>Ambassadeur de Graves</span></p>
+      <?= cx('h2', 'martignac.ambassadeur_title', ['class' => 'reveal']) ?>
+    </div>
     <?= cp('martignac.ambassadeur', ['class' => 'prose reveal']) ?>
   </div>
 </section>
 <?php endif ?>
 
-
 <?php partial('cta_band', [
-    'title' => c_inline(c('martignac.famille_title')),
-    'text'  => c('martignac.famille'),
-    'ctas'  => [[t('Déguster nos vins à Portets', 'Taste our wines in Portets'), url('visites') . '#reserver'], [t('Château des Gravières', 'Château des Gravières'), url('gravieres')]],
+    'title' => t('Déguster nos vins <em>à Portets.</em>', 'Taste our wines <em>in Portets.</em>'),
+    'text'  => t('Visite et dégustation gratuites, privatives, en français ou en anglais.', 'Free private visit and tasting, in French or English.'),
+    'ctas'  => [[t('Réserver une visite gratuite', 'Book a free visit'), url('visites') . '#reserver'], [t('Acheter nos vins', 'Buy our wines'), url('acheter')]],
 ]); ?>
 
 <?php partial('faq', ['slot' => 'martignac.faq']); ?>

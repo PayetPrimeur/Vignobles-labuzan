@@ -1,15 +1,18 @@
 <?php $f = $contact['form']; $er = $contact['errors']; ?>
 <?php partial('page_head', [
     'eyebrow'  => t('Professionnels', 'Trade'),
-    'h1'       => t('Travailler avec <em>les Vignobles Labuzan.</em>', 'Working with <em>Vignobles Labuzan.</em>'),
+    'h1'       => t('<strong>Travailler avec</strong> <em>les Vignobles Labuzan.</em>', '<strong>Working with</strong> <em>Vignobles Labuzan.</em>'),
     'sub_slot' => 'pros.intro',
+    'bg'       => 'pros-hero',
+    'short'    => true,
+    'ghost'    => 'Labuzan',
     'ctas'     => [[t('Contacter notre équipe commerciale', 'Contact our sales team'), '#formulaire']],
 ]); ?>
 
 <section class="text-block">
   <div class="shell pros-in">
     <div>
-      <?php partial('sec_head', ['eyebrow' => t('Notre gamme', 'Our range'), 'title' => t('Graves <em>et Bordeaux Supérieur.</em>', 'Graves <em>and Bordeaux Supérieur.</em>')]); ?>
+      <?php partial('sec_head', ['eyebrow' => t('Notre gamme', 'Our range'), 'title' => t('<strong>Graves</strong> <em>et Bordeaux Supérieur.</em>', '<strong>Graves</strong> <em>and Bordeaux Supérieur.</em>')]); ?>
       <?php if ($offer = c_lines('pros.offre')): ?><ul <?= c_wrap_attrs('pros.offre', 'checks reveal') ?>><?php foreach ($offer as $o): ?><li><?= e($o) ?></li><?php endforeach ?></ul><?php endif ?>
     </div>
     <div class="reveal">
@@ -33,7 +36,7 @@
 <section class="order" id="formulaire">
   <div class="shell order-in">
     <div class="order-copy">
-      <?php partial('sec_head', ['eyebrow' => t('Demande professionnelle', 'Trade enquiry'), 'title' => t('Tarifs, échantillons, <em>rendez-vous.</em>', 'Prices, samples, <em>meetings.</em>')]); ?>
+      <?php partial('sec_head', ['eyebrow' => t('Demande professionnelle', 'Trade enquiry'), 'title' => t('<strong>Tarifs</strong>, échantillons, <em>rendez-vous.</em>', '<strong>Prices</strong>, samples, <em>meetings.</em>')]); ?>
       <p class="reveal"><?= e(t('Présentez-nous votre activité : nous vous répondons avec les informations adaptées.', 'Tell us about your business: we will reply with the relevant information.')) ?></p>
     </div>
     <div class="order-form reveal">

@@ -1,7 +1,10 @@
 <?php partial('page_head', [
     'eyebrow'   => t('Visites & dégustations', 'Visits & tastings'),
-    'h1'        => t('Visites et dégustations <em>gratuites dans les Graves.</em>', 'Free visits and tastings <em>in the Graves.</em>'),
+    'h1'        => t('<strong>Visites et dégustations</strong> <em>gratuites dans les Graves.</em>', '<strong>Free visits and tastings</strong> <em>in the Graves.</em>'),
     'sub_slot'  => 'visites.intro',
+    'bg'        => 'visites-hero',
+    'ghost'     => 'Portets',
+    'ctas'      => [[t('Choisir un créneau', 'Choose a slot'), '#reserver']],
 ]); ?>
 
 <section class="shell facts reveal">
@@ -16,7 +19,7 @@
 <section class="booking" id="reserver">
   <div class="shell booking-in">
     <div class="booking-copy">
-      <?php partial('sec_head', ['eyebrow' => t('Réservation', 'Booking'), 'title' => t('Choisissez <em>votre créneau.</em>', 'Choose <em>your slot.</em>')]); ?>
+      <?php partial('sec_head', ['eyebrow' => t('Réservation', 'Booking'), 'title' => t('<strong>Choisissez</strong> <em>votre créneau.</em>', '<strong>Choose</strong> <em>your slot.</em>')]); ?>
       <p class="reveal"><?= e(t('Chaque créneau est réservé à un seul groupe. Indiquez le nombre de participants et la langue souhaitée lors de la réservation : vous recevez aussitôt une confirmation par e-mail.', 'Each slot is reserved for a single group. Give the number of guests and your preferred language when booking: you will receive a confirmation email straight away.')) ?></p>
       <p class="reveal muted"><?= e(t('Vous préférez nous appeler ?', 'Would you rather call us?')) ?> <a class="lnk" href="<?= e(phone_href(site('phone'))) ?>"><?= e(site('phone')) ?></a></p>
     </div>
@@ -37,14 +40,14 @@
       <?php partial('photo', ['slot' => 'visites-photo', 'alt' => t('Dégustation au domaine', 'Tasting at the estate'), 'label' => t('Dégustation réelle au domaine', 'Real tasting at the estate'), 'ratio' => '4/5']); ?>
     </div>
     <div class="split-copy">
-      <?php partial('sec_head', ['eyebrow' => t('Déroulé', 'What to expect'), 'title' => t('Une heure <em>en famille.</em>', 'An hour <em>with the family.</em>')]); ?>
+      <?php partial('sec_head', ['eyebrow' => t('Déroulé', 'What to expect'), 'title' => t('<strong>Une heure</strong> <em>en famille.</em>', '<strong>An hour</strong> <em>with the family.</em>')]); ?>
       <ol <?= c_wrap_attrs('visites.deroule', 'steps reveal') ?>><?php foreach ($steps as $st): ?><li><?= e($st) ?></li><?php endforeach ?></ol>
     </div>
   </div>
 </section>
 <?php endif ?>
 
-<section class="text-block text-alt">
+<section class="text-block find">
   <div class="shell narrow">
     <?php partial('sec_head', ['eyebrow' => t('Venir', 'Getting here'), 'title' => t('Nous <em>trouver.</em>', 'Find <em>us.</em>')]); ?>
     <address class="reveal"><strong><?= e(site('name')) ?></strong><br><?= e(site('street')) ?><br><?= e(site('zip') . ' ' . site('city')) ?></address>

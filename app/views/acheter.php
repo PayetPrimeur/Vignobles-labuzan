@@ -1,8 +1,11 @@
 <?php $hours = cellar_hours(); $f = $order['form']; $er = $order['errors']; $pre = (string)($_GET['vin'] ?? ''); ?>
 <?php partial('page_head', [
     'eyebrow'  => t('Acheter nos vins', 'Buy our wines'),
-    'h1'       => t('Acheter nos vins <em>directement à la propriété.</em>', 'Buy our wines <em>directly at the estate.</em>'),
+    'h1'       => t('<strong>Acheter nos vins</strong> <em>directement à la propriété.</em>', '<strong>Buy our wines</strong> <em>directly at the estate.</em>'),
     'sub_slot' => 'acheter.intro',
+    'bg'       => 'acheter-hero',
+    'short'    => true,
+    'ghost'    => 'Graves',
     'ctas'     => [[t('Faire une demande de commande', 'Send an order request'), '#commande'], [t('Nous contacter', 'Contact us'), url('contact')]],
 ]); ?>
 
@@ -17,7 +20,7 @@
 
 <section class="estates">
   <div class="shell">
-    <?php partial('sec_head', ['eyebrow' => t('Nos cuvées', 'Our wines'), 'title' => t('Les vins <em>de la famille.</em>', 'The family’s <em>wines.</em>'), 'center' => true]); ?>
+    <?php partial('sec_head', ['eyebrow' => t('Nos cuvées', 'Our wines'), 'title' => t('<strong>Les vins</strong> <em>de la famille.</em>', 'The family’s <strong>wines.</strong>'), 'center' => true]); ?>
     <div class="wgrid wgrid-6"><?php foreach (array_keys(wines()) as $slug) partial('wine_card', ['w' => wine($slug)]); ?></div>
   </div>
 </section>

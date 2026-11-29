@@ -6,11 +6,11 @@ Tous les contenus « à valider » sont visibles sur la version de test (soulign
 
 ## Photos (à déposer dans *Photos et fiches*)
 - Logo Labuzan en haute définition, logos des deux châteaux
-- Panorama authentique du domaine (bannière d'accueil)
+- Grandes photos paysage (format horizontal, au moins 2400 px de large) pour les en-têtes de page : Notre histoire, chaque château, Visites, Acheter, Professionnels, Contact, et le fond des bandeaux « Réserver une visite ». Tant qu'elles manquent, la version de test affiche une photo de vignes provisoire ; en production, un fond vert sombre la remplace.
 - Les quatre vignerons ensemble ; Raphaël au chai à barriques ; Mathis dans les vignes ; une archive familiale
 - Sols, graves, argile bleue (idéalement une photo de fosse pédologique à Martignac)
 - Chai, barriques, vinification intégrale de Gravéa
-- Une dégustation réelle au domaine ; trois photos « au fil des saisons »
+- Une dégustation réelle au domaine (grand fond du bloc visite de l'accueil)
 - Six photos de bouteilles du millésime exact
 - Macaron Ambassadeur de Graves (si le droit d'usage est confirmé) et preuves des médailles
 
