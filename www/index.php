@@ -8,6 +8,8 @@ $path = '/' . ltrim(preg_replace('#/+#', '/', $path) ?? '/', '/');
 if ($path === '/sitemap.xml') { require APP_DIR . '/sitemap.php'; exit; }
 if ($path === '/robots.txt')  { require APP_DIR . '/robots.php'; exit; }
 
+legacy_redirect($path);
+
 if ($path !== '/' && !str_ends_with($path, '/') && route_match($path . '/') !== null) {
     $qs = (string)($_SERVER['QUERY_STRING'] ?? '');
     header('Location: ' . $path . '/' . ($qs !== '' ? '?' . $qs : ''), true, 301);
@@ -19,21 +21,33 @@ if ($match === null) not_found();
 [$page, $params, $lang] = $match;
 lang($lang);
 
-$meta = ['current' => $page, 'route' => $page, 'params' => $params];
+$meta  = ['current' => $page, 'route' => $page, 'params' => $params];
+$post  = $_SERVER['REQUEST_METHOD'] === 'POST';
+$thanks = isset($_GET['merci']) && !$post;
 
 switch ($page) {
     case 'vin':
         $wine = wine($params['slug']);
-        render('wine', ['wine' => $wine], seo_for_wine($wine) + $meta + ['current' => 'vins']);
+        render('wine', ['wine' => $wine], seo_for_wine($wine) + $meta + ['current' => 'vins', 'jsonld' => wine_jsonld($wine)]);
         break;
 
     case 'contact':
+    case 'pros':
         $contact = ['ok' => false, 'errors' => [], 'form' => contact_blank()];
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $contact = contact_handle();
-            if ($contact['ok']) { header('Location: ' . url('contact') . '?merci=1#formulaire', true, 303); exit; }
+        if ($post) {
+            $contact = contact_handle($page === 'pros');
+            if ($contact['ok']) { header('Location: ' . url($page) . '?merci=1#formulaire', true, 303); exit; }
         }
-        render('contact', ['contact' => $contact, 'thanks' => isset($_GET['merci']) && $_SERVER['REQUEST_METHOD'] === 'GET'], seo_for('contact') + $meta);
+        render($page, ['contact' => $contact, 'thanks' => $thanks], seo_for($page) + $meta);
+        break;
+
+    case 'acheter':
+        $order = ['ok' => false, 'errors' => [], 'form' => order_blank()];
+        if ($post) {
+            $order = order_handle();
+            if ($order['ok']) { header('Location: ' . url('acheter') . '?merci=1#commande', true, 303); exit; }
+        }
+        render('acheter', ['order' => $order, 'thanks' => $thanks], seo_for('acheter') + $meta);
         break;
 
     default:

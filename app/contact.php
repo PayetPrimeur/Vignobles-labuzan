@@ -1,9 +1,6 @@
 <?php
 declare(strict_types=1);
 
-const CONTACT_PER_IP_HOUR = 5;
-const CONTACT_PER_DAY = 100;
-
 function contact_topics(): array
 {
     return [
@@ -15,49 +12,58 @@ function contact_topics(): array
     ];
 }
 
-function contact_blank(): array
+function pro_activities(): array
 {
-    return ['name' => '', 'email' => '', 'phone' => '', 'topic' => '', 'message' => '', 'consent' => ''];
+    return [
+        'caviste'      => t('Caviste', 'Wine shop'),
+        'restaurant'   => t('Restaurant, hôtel', 'Restaurant, hotel'),
+        'importateur'  => t('Importateur, distributeur', 'Importer, distributor'),
+        'entreprise'   => t('Entreprise, cadeaux d’affaires', 'Company, corporate gifts'),
+        'autre'        => t('Autre', 'Other'),
+    ];
 }
 
-function contact_handle(): array
+function contact_blank(): array
 {
-    $form = contact_blank();
-    foreach ($form as $k => $_) $form[$k] = trim((string)($_POST[$k] ?? ''));
-    $errors = [];
+    return ['name' => '', 'email' => '', 'phone' => '', 'topic' => '', 'message' => '', 'consent' => '', 'company' => '', 'country' => '', 'activity' => ''];
+}
 
-    if (trim((string)($_POST['website'] ?? '')) !== '') return ['ok' => true, 'errors' => [], 'form' => $form];
+function contact_handle(bool $pro = false): array
+{
+    $form = form_post(contact_blank());
+    if (form_is_bot()) return ['ok' => true, 'errors' => [], 'form' => contact_blank()];
+    if (($e = form_timing_error()) !== null) return ['ok' => false, 'errors' => ['_' => $e], 'form' => $form];
 
-    $age = form_token_age((string)($_POST['t'] ?? ''));
-    if ($age === null || $age > 7200) return ['ok' => false, 'errors' => ['_' => 'Le formulaire a expiré, veuillez l’envoyer de nouveau.'], 'form' => $form];
-    if ($age < FORM_MIN_SECONDS) return ['ok' => false, 'errors' => ['_' => 'Envoi trop rapide, réessayez dans un instant.'], 'form' => $form];
+    if ($pro) $form['topic'] = 'pro';
+    elseif (!array_key_exists($form['topic'], contact_topics())) $form['topic'] = '';
+    if (!$pro) { $form['company'] = ''; $form['country'] = ''; $form['activity'] = ''; }
 
-    $topics = contact_topics();
-    if (!array_key_exists($form['topic'], $topics)) $form['topic'] = '';
-    if (preg_match('/[\x00-\x1f]/', $form['name']) || mb_strlen($form['name']) < 2 || mb_strlen($form['name']) > 120) $errors['name'] = 'Indiquez votre nom (2 à 120 caractères).';
-    if (!filter_var($form['email'], FILTER_VALIDATE_EMAIL) || strlen($form['email']) > 190) $errors['email'] = 'Adresse e-mail invalide.';
-    if ($form['phone'] !== '' && !preg_match('/^[0-9 +().-]{6,40}$/', $form['phone'])) $errors['phone'] = 'Numéro de téléphone invalide.';
-    if (!captcha_check()) $errors['captcha'] = 'Mauvaise réponse à la question captcha, réessayez.';
-    if ($form['consent'] !== '1') $errors['consent'] = 'Merci de cocher la case pour accepter la politique de confidentialité.';
-    if (mb_strlen($form['message']) < 10) $errors['message'] = 'Écrivez votre message (10 caractères minimum).';
-    elseif (mb_strlen($form['message']) > 3000) $errors['message'] = 'Message trop long (3 000 caractères maximum).';
+    $errors = form_identity_errors($form);
+    if ($pro) {
+        if (mb_strlen($form['company']) < 2 || mb_strlen($form['company']) > 120) $errors['company'] = t('Indiquez le nom de votre société.', 'Please enter your company name.');
+        if (mb_strlen($form['country']) < 2 || mb_strlen($form['country']) > 80) $errors['country'] = t('Indiquez votre pays.', 'Please enter your country.');
+        if (!array_key_exists($form['activity'], pro_activities())) $errors['activity'] = t('Choisissez votre activité.', 'Please choose your line of business.');
+    }
+    if (mb_strlen($form['message']) < 10) $errors['message'] = t('Écrivez votre message (10 caractères minimum).', 'Please write your message (10 characters minimum).');
+    elseif (mb_strlen($form['message']) > 3000) $errors['message'] = t('Message trop long (3 000 caractères maximum).', 'Message too long (3,000 characters maximum).');
     if ($errors) return ['ok' => false, 'errors' => $errors, 'form' => $form];
 
-    $pdo = db();
-    $st = $pdo->prepare('SELECT COUNT(*) FROM contacts WHERE ip_hash = ? AND created_at > ?');
-    $st->execute([form_ip_hash(), date('Y-m-d H:i:s', time() - 3600)]);
-    if ((int)$st->fetchColumn() >= CONTACT_PER_IP_HOUR) return ['ok' => false, 'errors' => ['_' => 'Trop de messages envoyés depuis votre connexion. Réessayez plus tard.'], 'form' => $form];
-    $st = $pdo->prepare('SELECT COUNT(*) FROM contacts WHERE created_at > ?');
-    $st->execute([date('Y-m-d H:i:s', time() - 86400)]);
-    if ((int)$st->fetchColumn() >= CONTACT_PER_DAY) return ['ok' => false, 'errors' => ['_' => 'Le formulaire est momentanément indisponible. Réessayez demain.'], 'form' => $form];
+    if (($e = form_rate_error('contacts', 5, 100)) !== null) return ['ok' => false, 'errors' => ['_' => $e], 'form' => $form];
 
-    $pdo->prepare('INSERT INTO contacts (name, email, phone, topic, message, status, email_sent, created_at, ip_hash) VALUES (?,?,?,?,?,?,0,?,?)')
-        ->execute([$form['name'], $form['email'], $form['phone'], $form['topic'], $form['message'], 'new', now(), form_ip_hash()]);
+    $pdo = db();
+    $pdo->prepare('INSERT INTO contacts (name, email, phone, topic, message, status, email_sent, created_at, ip_hash, company, country, activity) VALUES (?,?,?,?,?,?,0,?,?,?,?,?)')
+        ->execute([$form['name'], $form['email'], $form['phone'], $form['topic'], $form['message'], 'new', now(), form_ip_hash(), $form['company'], $form['country'], $form['activity']]);
     $id = (int)$pdo->lastInsertId();
 
+    $prev = lang();
+    lang('fr');
+    $label = contact_topics()[$form['topic']];
+    $pro_lines = $pro ? "Société : {$form['company']}\nPays : {$form['country']}\nActivité : " . pro_activities()[$form['activity']] . "\n" : '';
+    lang($prev);
+
     $base = rtrim((string)config('site_url', ''), '/');
-    $label = $topics[$form['topic']];
-    $body = "Nouveau message depuis le site (n° $id)\n\nSujet : $label\nNom : {$form['name']}\nE-mail : {$form['email']}\nTéléphone : " . ($form['phone'] !== '' ? $form['phone'] : 'non précisé') . "\n\n"
+    $body = "Nouveau message depuis le site (n° $id)\n\nSujet : $label\nLangue du visiteur : " . strtoupper($prev) . "\n" . $pro_lines
+          . "Nom : {$form['name']}\nE-mail : {$form['email']}\nTéléphone : " . ($form['phone'] !== '' ? $form['phone'] : 'non précisé') . "\n\n"
           . "Message :\n{$form['message']}\n\n"
           . "Vous pouvez répondre directement à cet e-mail : la réponse ira à l'expéditeur.\n"
           . ($base !== '' ? "Voir dans l'administration : $base/admin/messages.php\n" : '');

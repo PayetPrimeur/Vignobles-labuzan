@@ -4,83 +4,109 @@ declare(strict_types=1);
 function wines(): array
 {
     return [
-        'gravieres-grand-vin-rouge' => [
-            'name'        => 'Château des Gravières Grand Vin Rouge',
-            'short'       => t('Grand Vin Rouge', 'Grand Vin Red'),
-            'chateau'     => 'gravieres',
-            'color'       => 'rouge',
-            'appellation' => 'Graves',
-            'signature'   => t("L'élégance en héritage", 'Elegance as a heritage'),
-            'approved'    => true,
-            'vintage'     => 2022,
-        ],
-        'gravieres-grand-vin-blanc' => [
-            'name'        => 'Château des Gravières Grand Vin Blanc',
-            'short'       => t('Grand Vin Blanc', 'Grand Vin White'),
-            'chateau'     => 'gravieres',
-            'color'       => 'blanc',
-            'appellation' => 'Graves',
-            'signature'   => t('La lumière en héritage', 'Light as a heritage'),
-            'approved'    => false,
-            'vintage'     => 2025,
-        ],
-        'la-grave-singalier' => [
-            'name'        => 'La Grave Singalier',
-            'short'       => 'La Grave Singalier',
-            'chateau'     => 'gravieres',
-            'color'       => 'rouge',
-            'appellation' => 'Bordeaux Supérieur',
-            'signature'   => t('Au fil de la Garonne', 'Along the Garonne'),
-            'approved'    => false,
-            'vintage'     => 2023,
-        ],
-        'gravea' => [
-            'name'        => 'Gravéa',
-            'short'       => 'Gravéa',
-            'chateau'     => 'gravieres',
-            'color'       => 'rouge',
-            'appellation' => '',
-            'signature'   => t("L'émotion à l'état pur", 'Pure emotion'),
-            'approved'    => true,
-            'vintage'     => 2022,
-        ],
-        'martignac-rouge' => [
-            'name'        => 'Château Martignac Rouge',
-            'short'       => t('Martignac Rouge', 'Martignac Red'),
-            'chateau'     => 'martignac',
-            'color'       => 'rouge',
-            'appellation' => 'Graves',
-            'signature'   => t('La profondeur prend racine', 'Depth takes root'),
-            'approved'    => false,
-            'vintage'     => 2022,
-        ],
-        'martignac-blanc' => [
-            'name'        => 'Château Martignac Blanc',
-            'short'       => t('Martignac Blanc', 'Martignac White'),
-            'chateau'     => 'martignac',
-            'color'       => 'blanc',
-            'appellation' => 'Graves',
-            'signature'   => t('La lumière dans la profondeur', 'Light within depth'),
-            'approved'    => false,
-            'vintage'     => 2025,
-        ],
+        'gravieres-grand-vin-rouge' => ['name' => 'Château des Gravières Grand Vin Rouge', 'short' => t('Grand Vin Rouge', 'Grand Vin Red'),   'chateau' => 'gravieres', 'color' => 'rouge'],
+        'gravieres-grand-vin-blanc' => ['name' => 'Château des Gravières Grand Vin Blanc', 'short' => t('Grand Vin Blanc', 'Grand Vin White'), 'chateau' => 'gravieres', 'color' => 'blanc'],
+        'la-grave-singalier'        => ['name' => 'La Grave Singalier',                    'short' => 'La Grave Singalier',                   'chateau' => 'gravieres', 'color' => 'rouge'],
+        'gravea'                    => ['name' => 'Gravéa',                                'short' => 'Gravéa',                               'chateau' => 'gravieres', 'color' => 'rouge', 'direct_only' => true],
+        'martignac-rouge'           => ['name' => 'Château Martignac Rouge',               'short' => t('Martignac Rouge', 'Martignac Red'),  'chateau' => 'martignac', 'color' => 'rouge'],
+        'martignac-blanc'           => ['name' => 'Château Martignac Blanc',               'short' => t('Martignac Blanc', 'Martignac White'),'chateau' => 'martignac', 'color' => 'blanc'],
     ];
+}
+
+function wine_fields(): array
+{
+    return [
+        'disponible'      => ['Millésime disponible à la vente', 'bool'],
+        'millesime'       => ['Millésime commercialisé (année)', 'line', 4],
+        'appellation'     => ['Appellation', 'line', 60],
+        'signature'       => ['Signature de la cuvée', 'line', 80],
+        'accroche'        => ['Accroche', 'text', 260],
+        'histoire'        => ['Présentation permanente de la cuvée', 'text', 3000],
+        'terroir'         => ['Terroir', 'text', 1200],
+        'assemblage'      => ['Assemblage (une ligne par cépage)', 'list', 200],
+        'vignoble'        => ['Vignoble (une ligne par information)', 'list', 200],
+        'production'      => ['Production (une ligne par format)', 'list', 200],
+        'certification'   => ['Certification', 'line', 120],
+        'citation'        => ['Citation littéraire du millésime', 'line', 160],
+        'citation_auteur' => ['Auteur et œuvre de la citation', 'line', 120],
+        'citation_intro'  => ['Phrase d’introduction de la citation', 'text', 300],
+        'chiffres'        => ['Chiffres du millésime (« valeur | libellé », un par ligne, 4 maximum)', 'pairs', 600],
+        'climat'          => ['Le climat', 'text', 1500],
+        'vigne'           => ['La vigne', 'text', 1500],
+        'chronologie'     => ['Frise du millésime (« période | événement », un par ligne)', 'pairs', 800],
+        'vinification'    => ['Vinification', 'text', 1200],
+        'elevage'         => ['Élevage', 'text', 800],
+        'robe'            => ['Robe', 'text', 300],
+        'nez'             => ['Nez', 'text', 500],
+        'bouche'          => ['Bouche', 'text', 500],
+        'degustation'     => ['Dégustation (texte libre, si pas de robe / nez / bouche)', 'text', 1200],
+        'service'         => ['Service', 'line', 120],
+        'garde'           => ['Garde', 'line', 200],
+        'accords'         => ['Accords mets et vins', 'text', 400],
+        'analyses'        => ['Analyses (« valeur | libellé », une par ligne)', 'pairs', 400],
+        'palmares'        => ['Palmarès (« distinction | concours et année », un par ligne)', 'pairs', 600],
+        'temoignage'      => ['Parole de vigneron (« citation — auteur »)', 'line', 200],
+        'faq'             => ['Questions fréquentes (question sur une ligne, réponse dessous, une ligne vide entre deux questions)', 'faq', 3000],
+    ];
+}
+
+function wine_content_sections(): array
+{
+    $data = require APP_DIR . '/data/wines.php';
+    $out = [];
+    foreach (wines() as $slug => $w) {
+        $fields = [];
+        foreach (wine_fields() as $f => [$label, $type]) {
+            $d = $data[$slug][$f] ?? [];
+            $max = wine_fields()[$f][2] ?? ($type === 'bool' ? 1 : 2000);
+            $fields['vin.' . $slug . '.' . $f] = [
+                'label' => $label, 'type' => $type, 'max' => $max,
+                'fr' => (string)($d['fr'] ?? ($type === 'bool' ? '0' : '')), 'en' => (string)($d['en'] ?? ''),
+                'check' => $d['check'] ?? null,
+                'lang' => in_array($f, ['disponible', 'millesime'], true) ? 'fr' : 'both',
+            ];
+        }
+        $out['vin-' . $slug] = ['label' => $w['name'], 'group' => 'Vins', 'fields' => $fields];
+    }
+    return $out;
+}
+
+function wv(string $slug, string $field): string
+{
+    return c('vin.' . $slug . '.' . $field);
 }
 
 function wine(string $slug): ?array
 {
     $w = wines()[$slug] ?? null;
-    return $w ? $w + ['slug' => $slug] : null;
+    if (!$w) return null;
+    return $w + [
+        'slug'        => $slug,
+        'vintage'     => wv($slug, 'millesime'),
+        'appellation' => wv($slug, 'appellation'),
+        'signature'   => wv($slug, 'signature'),
+        'available'   => wv($slug, 'disponible') === '1',
+        'direct_only' => !empty($w['direct_only']),
+    ];
 }
 
 function wines_of(string $chateau): array
 {
     $out = [];
-    foreach (wines() as $slug => $w) if ($w['chateau'] === $chateau) $out[$slug] = $w + ['slug' => $slug];
+    foreach (array_keys(wines()) as $slug) {
+        $w = wine($slug);
+        if ($w['chateau'] === $chateau) $out[$slug] = $w;
+    }
     return $out;
 }
 
 function wine_color_label(string $color): string
 {
     return $color === 'blanc' ? t('Blanc', 'White') : t('Rouge', 'Red');
+}
+
+function wine_hue(array $w): string
+{
+    if ($w['chateau'] === 'martignac') return 'var(--ardoise)';
+    return $w['color'] === 'rouge' ? 'var(--bordeaux)' : 'var(--vert)';
 }

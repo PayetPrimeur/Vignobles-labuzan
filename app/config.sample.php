@@ -6,8 +6,8 @@ return [
     // Hors 'production', le site demande aux moteurs de recherche de ne pas l'indexer.
     'env' => 'dev',
 
-    // Version anglaise (/en/...) : laissez false tant que les traductions ne sont pas prêtes.
-    'english' => false,
+    // Version anglaise (/en/...) : mettre false pour la masquer.
+    'english' => true,
 
     // Adresse qui reçoit les messages du formulaire de contact
     'contact_email' => 'contact@vignobles-labuzan.fr',

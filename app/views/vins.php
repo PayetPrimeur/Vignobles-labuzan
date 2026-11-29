@@ -1,18 +1,20 @@
 <?php partial('page_head', [
     'eyebrow' => t('Nos vins', 'Our wines'),
     'h1'      => t('Deux propriétés, <em>six cuvées.</em>', 'Two estates, <em>six wines.</em>'),
-    'lead'    => t('Graves rouges et blancs secs, Bordeaux Supérieur rouge : le Château des Gravières et le Château Martignac.', 'Red and dry white Graves, red Bordeaux Supérieur: Château des Gravières and Château Martignac.'),
+    'lead'    => t('Graves rouges et blancs secs, Bordeaux Supérieur rouge : les vins du Château des Gravières et du Château Martignac.', 'Red and dry white Graves, red Bordeaux Supérieur: the wines of Château des Gravières and Château Martignac.'),
+    'ctas'    => [[t('Acheter nos vins', 'Buy our wines'), url('acheter')], [t('Déguster à la propriété', 'Taste at the estate'), url('visites') . '#reserver']],
 ]); ?>
-<section class="shell wine-list">
-  <?php foreach (chateaux() as $key => $c): ?>
-  <div class="wl-group reveal" style="--hue:<?= e($c['hue']) ?>">
-    <h2><a href="<?= e(url($c['route'])) ?>"><?= e($c['name']) ?></a></h2>
-    <ul>
-      <?php foreach (wines_of($key) as $w): ?>
-      <li><a href="<?= e(url('vin', ['slug' => $w['slug']])) ?>"><span class="dot dot-<?= e($w['color']) ?>" aria-hidden="true"></span><span class="wl-name"><?= e($w['short']) ?></span><span class="wl-meta"><?= e(trim(($w['appellation'] !== '' ? $w['appellation'] . ' · ' : '') . wine_color_label($w['color']))) ?></span></a></li>
-      <?php endforeach ?>
-    </ul>
+<?php foreach (chateaux() as $key => $ch): ?>
+<section class="estates estates-list" style="--hue:<?= e($ch['hue']) ?>">
+  <div class="shell">
+    <header class="list-head reveal">
+      <p class="estate-k"><?= e($ch['kicker']) ?></p>
+      <h2><?= e($ch['name']) ?></h2>
+      <?= cx('p', $key . '.signature', ['class' => 'list-sig']) ?>
+      <a class="lnk" href="<?= e(url($ch['route'])) ?>"><?= e(t('Découvrir la propriété', 'Discover the estate')) ?> →</a>
+    </header>
+    <?php $w = wines_of($key); ?>
+    <div class="wgrid wgrid-<?= count($w) ?>"><?php foreach ($w as $wine) partial('wine_card', ['w' => $wine]); ?></div>
   </div>
-  <?php endforeach ?>
 </section>
-<?php partial('todo', ['step' => 'étape 6', 'items' => ['Cartes bouteilles (packshots des millésimes exacts à fournir)', 'Lien vers la demande de commande']]); ?>
+<?php endforeach ?>

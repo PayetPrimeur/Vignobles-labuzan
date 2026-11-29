@@ -72,8 +72,8 @@ function seo_for_wine(array $w): array
 {
     $app = $w['appellation'] !== '' ? ' – ' . $w['appellation'] : '';
     return [
-        'title'       => $w['name'] . ' ' . $w['vintage'] . $app,
-        'description' => $w['name'] . ' ' . $w['vintage'] . ($w['appellation'] !== '' ? ', ' . $w['appellation'] : '') . ' : ' . $w['signature'] . '. '
+        'title'       => trim($w['name'] . ' ' . $w['vintage']) . $app,
+        'description' => trim($w['name'] . ' ' . $w['vintage']) . ($w['appellation'] !== '' ? ', ' . $w['appellation'] : '') . ($w['signature'] !== '' ? ' : ' . $w['signature'] : '') . '. '
                        . t('Présentation de la cuvée, dégustation et achat à la propriété, à Portets.', 'About the cuvée, tasting notes and buying at the estate in Portets.'),
     ];
 }
@@ -97,5 +97,36 @@ function winery_jsonld(): string
     ];
     $same = array_values(social_links());
     if ($same) $d['sameAs'] = $same;
+    return jsonld($d);
+}
+
+function jsonld(array $d): string
+{
     return '<script type="application/ld+json">' . json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) . '</script>';
+}
+
+function wine_jsonld(array $w): string
+{
+    $base = rtrim((string)config('site_url', ''), '/');
+    $p = [
+        '@context' => 'https://schema.org',
+        '@type'    => 'Product',
+        'name'     => trim($w['name'] . ' ' . $w['vintage']),
+        'brand'    => ['@type' => 'Brand', 'name' => chateaux()[$w['chateau']]['name']],
+        'manufacturer' => ['@type' => 'Organization', 'name' => site('name')],
+        'category' => trim(t('Vin', 'Wine') . ' ' . mb_strtolower(wine_color_label($w['color'])) . ($w['appellation'] !== '' ? ' – ' . $w['appellation'] : '')),
+        'url'      => $base . url('vin', ['slug' => $w['slug']]),
+    ];
+    if ($w['signature'] !== '') $p['description'] = $w['signature'];
+    if ($img = media_url('vin-' . $w['slug'])) $p['image'] = $base . $img;
+    $crumbs = [
+        '@context' => 'https://schema.org',
+        '@type'    => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => t('Accueil', 'Home'), 'item' => $base . url('home')],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => t('Nos vins', 'Our wines'), 'item' => $base . url('vins')],
+            ['@type' => 'ListItem', 'position' => 3, 'name' => $w['name'], 'item' => $p['url']],
+        ],
+    ];
+    return jsonld($p) . "\n" . jsonld($crumbs);
 }

@@ -220,6 +220,7 @@ function admin_render(string $view, array $vars = [], string $title = 'Administr
 {
     $logged = is_logged_in();
     $newMsg = $logged ? (int)db()->query("SELECT COUNT(*) FROM contacts WHERE status = 'new'")->fetchColumn() : 0;
+    $newOrders = $logged ? (int)db()->query("SELECT COUNT(*) FROM orders WHERE status = 'new'")->fetchColumn() : 0;
     extract($vars, EXTR_SKIP);
     ob_start();
     require APP_DIR . '/views/admin/' . $view . '.php';

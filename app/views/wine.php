@@ -1,9 +1,34 @@
 <?php
-$c   = chateaux()[$wine['chateau']];
-$hue = $wine['chateau'] === 'martignac' ? 'var(--ardoise)' : ($wine['color'] === 'rouge' ? 'var(--bordeaux)' : 'var(--vert)');
+$s   = $wine['slug'];
+$ch  = chateaux()[$wine['chateau']];
+$hue = wine_hue($wine);
 $h1  = e($wine['name']);
-if (str_starts_with($wine['name'], $c['name'] . ' ')) $h1 = e($c['name']) . ' <em>' . e(substr($wine['name'], strlen($c['name']) + 1)) . '</em>';
+if (str_starts_with($wine['name'], $ch['name'] . ' ')) $h1 = e($ch['name']) . ' <em>' . e(substr($wine['name'], strlen($ch['name']) + 1)) . '</em>';
+$slot = fn(string $f): string => 'vin.' . $s . '.' . $f;
+$pdf = media_url('pdf-' . $s . '-' . lang()) ?? media_url('pdf-' . $s . '-fr');
+$essentials = array_filter([
+    t('Appellation', 'Appellation')     => $wine['appellation'] !== '' ? [$wine['appellation']] : [],
+    t('Assemblage', 'Blend')            => c_lines($slot('assemblage')),
+    t('Vignoble', 'Vineyard')           => c_lines($slot('vignoble')),
+    t('Production', 'Production')       => c_lines($slot('production')),
+    t('Certification', 'Certification') => c($slot('certification')) !== '' ? [c($slot('certification'))] : [],
+]);
+$essential_slots = [t('Production', 'Production') => $slot('production'), t('Certification', 'Certification') => $slot('certification')];
+$tasting = array_filter([t('Robe', 'Colour') => $slot('robe'), t('Nez', 'Nose') => $slot('nez'), t('Bouche', 'Palate') => $slot('bouche')], fn($sl) => c($sl) !== '');
+$making  = array_filter([t('Vinification', 'Winemaking') => $slot('vinification'), t('Élevage', 'Ageing') => $slot('elevage')], fn($sl) => c($sl) !== '');
+$service = array_filter([t('Service', 'Serving') => $slot('service'), t('Garde', 'Cellaring') => $slot('garde'), t('Accords', 'Food pairing') => $slot('accords')], fn($sl) => c($sl) !== '');
+$figures = array_slice(c_pairs($slot('chiffres')), 0, 4);
+$chrono  = c_pairs($slot('chronologie'));
+$analyses = c_pairs($slot('analyses'));
+$awards  = c_pairs($slot('palmares'));
+$has_vintage = c($slot('citation')) !== '' || $figures || c($slot('climat')) !== '' || c($slot('vigne')) !== '' || $chrono;
 ?>
+<nav class="crumbs shell" aria-label="<?= e(t('Fil d’Ariane', 'Breadcrumb')) ?>">
+  <a href="<?= e(url('home')) ?>"><?= e(t('Accueil', 'Home')) ?></a><span aria-hidden="true">/</span>
+  <a href="<?= e(url('vins')) ?>"><?= e(t('Nos vins', 'Our wines')) ?></a><span aria-hidden="true">/</span>
+  <span aria-current="page"><?= e($wine['name']) ?></span>
+</nav>
+
 <section class="wine-hero" style="--hue:<?= e($hue) ?>">
   <div class="shell wine-hero-in">
     <div class="wine-copy">
@@ -12,22 +37,142 @@ if (str_starts_with($wine['name'], $c['name'] . ' ')) $h1 = e($c['name']) . ' <e
       <p class="wine-line reveal">
         <span><?= e(wine_color_label($wine['color'])) ?></span>
         <?php if ($wine['appellation'] !== ''): ?><b><?= e($wine['appellation']) ?></b><?php endif ?>
-        <span><?= (int)$wine['vintage'] ?></span>
+        <?php if ($wine['vintage'] !== ''): ?><span><?= e($wine['vintage']) ?></span><?php endif ?>
       </p>
-      <p class="wine-sig reveal"><?= e($wine['signature']) ?></p>
+      <?= cx('p', $slot('signature'), ['class' => 'wine-sig reveal']) ?>
+      <?= cx('p', $slot('accroche'), ['class' => 'wine-hook reveal']) ?>
       <div class="ctas reveal">
-        <a class="btn btn-solid" href="<?= e(url('acheter')) ?>"><?= e(t('Commander ce vin', 'Order this wine')) ?></a>
-        <a class="btn" href="<?= e(url($c['route'])) ?>"><?= e($c['name']) ?></a>
+        <?php if ($wine['available']): ?><a class="btn btn-solid" href="<?= e(url('acheter')) ?>?vin=<?= e($s) ?>#commande"><?= e(t('Demander ce vin', 'Request this wine')) ?></a><?php endif ?>
+        <?php if ($pdf): ?><a class="btn" href="<?= e($pdf) ?>" target="_blank" rel="noopener"><?= e(t('Fiche technique (PDF)', 'Technical sheet (PDF)')) ?></a><?php endif ?>
+        <?php if (!$wine['available'] || !$pdf): ?><a class="btn" href="<?= e(url($ch['route'])) ?>"><?= e($ch['name']) ?></a><?php endif ?>
       </div>
+      <?php if ($wine['direct_only']): ?><p class="wine-note reveal"><?= e(t('Disponible exclusivement en vente directe, auprès de notre famille, à Portets.', 'Available only through direct sales, from our family in Portets.')) ?></p><?php endif ?>
     </div>
     <div class="wine-media reveal">
-      <span class="wine-year" aria-hidden="true"><?php foreach (str_split((string)$wine['vintage']) as $d): ?><span><?= e($d) ?></span><?php endforeach ?></span>
-      <?php partial('photo', ['src' => null, 'alt' => $wine['name'] . ' ' . $wine['vintage'], 'label' => t('Bouteille, millésime exact', 'Bottle, exact vintage'), 'ratio' => '1/2', 'eager' => true]); ?>
+      <?php if ($wine['vintage'] !== ''): ?><span class="wine-year" aria-hidden="true"><?php foreach (str_split($wine['vintage']) as $d): ?><span><?= e($d) ?></span><?php endforeach ?></span><?php endif ?>
+      <?php partial('photo', ['slot' => 'vin-' . $s, 'alt' => $wine['name'] . ' ' . $wine['vintage'], 'label' => t('Bouteille, millésime exact', 'Bottle, exact vintage'), 'ratio' => '1/2', 'eager' => true]); ?>
     </div>
   </div>
 </section>
-<?php partial('todo', ['step' => 'étape 5', 'items' => array_values(array_filter([
-    $wine['approved'] ? null : 'Signature « ' . $wine['signature'] . ' » proposée : à valider par le client',
-    $wine['appellation'] === '' ? 'Appellation à confirmer sur l’étiquette' : null,
-    'Gabarit complet : l’essentiel, le millésime et sa citation, frise des saisons, vinification, dégustation, service, analyses, palmarès, FAQ',
-]))]); ?>
+
+<?php if ($essentials): ?>
+<section class="essentials" style="--hue:<?= e($hue) ?>">
+  <div class="shell">
+    <p class="kicker reveal"><?= e(t('L’essentiel', 'At a glance')) ?></p>
+    <dl class="ess reveal">
+      <?php foreach ($essentials as $label => $lines): ?>
+      <div<?= isset($essential_slots[$label]) ? c_wrap_attrs($essential_slots[$label]) : '' ?>><dt><?= e($label) ?></dt><dd><?= implode('<br>', array_map('e', $lines)) ?></dd></div>
+      <?php endforeach ?>
+    </dl>
+  </div>
+</section>
+<?php endif ?>
+
+<?php if (c($slot('histoire')) !== '' || c($slot('terroir')) !== ''): ?>
+<section class="text-block">
+  <div class="shell narrow">
+    <p class="kicker reveal"><?= e(t('La cuvée', 'The wine')) ?></p>
+    <?= cp($slot('histoire'), ['class' => 'prose prose-lg reveal']) ?>
+    <?php if (c($slot('terroir')) !== ''): ?>
+    <h2 class="h-sub reveal"><?= e(t('Le terroir', 'The terroir')) ?></h2>
+    <?= cp($slot('terroir'), ['class' => 'prose reveal']) ?>
+    <?php endif ?>
+  </div>
+</section>
+<?php endif ?>
+
+<?php if ($has_vintage): ?>
+<section class="vintage" style="--hue:<?= e($hue) ?>">
+  <div class="shell">
+    <header class="vintage-head reveal">
+      <p class="kicker"><?= e(t('Le millésime', 'The vintage')) ?></p>
+      <h2><span class="vintage-y"><?= e($wine['vintage']) ?></span><?php if (c($slot('citation')) !== ''): ?><span class="vintage-sep" aria-hidden="true"></span><q<?= c_wrap_attrs($slot('citation'), 'vintage-q') ?> lang="fr"><?= e(c($slot('citation'))) ?></q><?php endif ?></h2>
+      <?php if (c($slot('citation')) !== ''): ?>
+      <p class="vintage-src"><?= e(c($slot('citation_auteur'))) ?><?php if (c($slot('citation_intro')) !== ''): ?> — <?= e(c($slot('citation_intro'))) ?><?php endif ?></p>
+      <?php endif ?>
+    </header>
+    <?php if ($figures): ?>
+    <dl <?= c_wrap_attrs($slot('chiffres'), 'figures reveal') ?>>
+      <?php foreach ($figures as [$v, $l]): ?><div><dt><?= e($v) ?></dt><dd><?= e($l) ?></dd></div><?php endforeach ?>
+    </dl>
+    <?php endif ?>
+    <div class="vintage-cols">
+      <?php if (c($slot('climat')) !== ''): ?><div class="reveal"><h3><?= e(t('Le climat', 'The weather')) ?></h3><?= cp($slot('climat')) ?></div><?php endif ?>
+      <?php if (c($slot('vigne')) !== ''): ?><div class="reveal"><h3><?= e(t('La vigne', 'The vine')) ?></h3><?= cp($slot('vigne')) ?></div><?php endif ?>
+    </div>
+    <?php if ($chrono): ?>
+    <ol class="pheno reveal" aria-label="<?= e(t('Frise du millésime', 'Vintage timeline')) ?>">
+      <?php foreach ($chrono as [$when, $what]): ?><li><b><?= e($when) ?></b><span><?= e($what) ?></span></li><?php endforeach ?>
+    </ol>
+    <?php endif ?>
+  </div>
+</section>
+<?php endif ?>
+
+<?php if ($making || $tasting || c($slot('degustation')) !== '' || $service): ?>
+<section class="sheet" style="--hue:<?= e($hue) ?>">
+  <div class="shell sheet-in">
+    <?php if ($making): ?>
+    <div class="sheet-block reveal">
+      <h2><?= e(t('Vinification & élevage', 'Winemaking & ageing')) ?></h2>
+      <dl class="rows"><?php foreach ($making as $label => $sl): ?><div<?= c_wrap_attrs($sl) ?>><dt><?= e($label) ?></dt><dd><?= nl2br(c_inline(c($sl)), false) ?></dd></div><?php endforeach ?></dl>
+    </div>
+    <?php endif ?>
+    <?php if ($tasting || c($slot('degustation')) !== ''): ?>
+    <div class="sheet-block reveal">
+      <h2><?= e(t('Dégustation', 'Tasting notes')) ?></h2>
+      <?php if ($tasting): ?><dl class="rows"><?php foreach ($tasting as $label => $sl): ?><div<?= c_wrap_attrs($sl) ?>><dt><?= e($label) ?></dt><dd><?= c_inline(c($sl)) ?></dd></div><?php endforeach ?></dl><?php endif ?>
+      <?= cp($slot('degustation')) ?>
+    </div>
+    <?php endif ?>
+    <?php if ($service): ?>
+    <div class="sheet-block reveal">
+      <h2><?= e(t('Service & accords', 'Serving & pairing')) ?></h2>
+      <dl class="rows"><?php foreach ($service as $label => $sl): ?><div<?= c_wrap_attrs($sl) ?>><dt><?= e($label) ?></dt><dd><?= c_inline(c($sl)) ?></dd></div><?php endforeach ?></dl>
+    </div>
+    <?php endif ?>
+  </div>
+</section>
+<?php endif ?>
+
+<?php if (c($slot('temoignage')) !== ''): ?>
+<section class="witness">
+  <div class="shell narrow"><?= cx('blockquote', $slot('temoignage'), ['class' => 'quote quote-lg reveal']) ?></div>
+</section>
+<?php endif ?>
+
+<?php if ($analyses || $awards): ?>
+<section class="lab" style="--hue:<?= e($hue) ?>">
+  <div class="shell lab-in">
+    <?php if ($analyses): ?>
+    <div <?= c_wrap_attrs($slot('analyses'), 'reveal') ?>>
+      <p class="kicker"><?= e(t('Analyses', 'Analyses')) ?></p>
+      <dl class="analyses"><?php foreach ($analyses as [$v, $l]): ?><div><dt><?= e($v) ?></dt><dd><?= e($l) ?></dd></div><?php endforeach ?></dl>
+    </div>
+    <?php endif ?>
+    <?php if ($awards): ?>
+    <div <?= c_wrap_attrs($slot('palmares'), 'reveal') ?>>
+      <p class="kicker"><?= e(t('Palmarès', 'Awards')) ?></p>
+      <ul class="awards"><?php foreach ($awards as [$a, $b]): ?><li><b><?= e($a) ?></b><span><?= e($b) ?></span></li><?php endforeach ?></ul>
+    </div>
+    <?php endif ?>
+  </div>
+</section>
+<?php endif ?>
+
+<?php partial('faq', ['slot' => $slot('faq')]); ?>
+
+<?php partial('cta_band', [
+    'title' => t('Déguster ce vin <em>à la propriété.</em>', 'Taste this wine <em>at the estate.</em>'),
+    'text'  => t('Visite et dégustation gratuites à Portets, sur réservation. Nos vins sont disponibles au caveau et sur demande de commande.', 'Free visit and tasting in Portets, by reservation. Our wines are available at the cellar door and by order request.'),
+    'ctas'  => [[t('Réserver une visite gratuite', 'Book a free visit'), url('visites') . '#reserver'], [t('Acheter nos vins', 'Buy our wines'), url('acheter')]],
+]); ?>
+
+<?php $others = array_filter(wines_of($wine['chateau']), fn($o) => $o['slug'] !== $s); if ($others): ?>
+<section class="estates">
+  <div class="shell">
+    <?php partial('sec_head', ['eyebrow' => $ch['name'], 'title' => t('Les autres cuvées <em>de la propriété.</em>', 'The estate’s <em>other wines.</em>'), 'center' => true]); ?>
+    <div class="wgrid wgrid-<?= count($others) ?>"><?php foreach ($others as $o) partial('wine_card', ['w' => $o]); ?></div>
+  </div>
+</section>
+<?php endif ?>

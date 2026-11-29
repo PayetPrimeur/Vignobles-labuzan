@@ -53,3 +53,8 @@ function chateaux(): array
         ],
     ];
 }
+
+function maps_url(): string
+{
+    return 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode(site('name') . ', ' . site_address());
+}

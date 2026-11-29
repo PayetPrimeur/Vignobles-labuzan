@@ -54,6 +54,16 @@ if(dd&&ddBtn){
   dd.addEventListener("mouseleave",function(){if(desktop.matches&&!pinned)setDD(false)});
 }
 
+document.querySelectorAll("[data-cal]").forEach(function(box){
+  var btn=box.querySelector("[data-cal-load]");
+  if(!btn)return;
+  btn.addEventListener("click",function(){
+    var f=document.createElement("iframe");
+    f.src=box.getAttribute("data-cal");f.title=btn.textContent.trim();f.loading="lazy";
+    box.innerHTML="";box.appendChild(f);f.focus();
+  });
+});
+
 var items=[].slice.call(document.querySelectorAll(".reveal"));
 if(items.length){
   if(calm||!("IntersectionObserver" in window)){items.forEach(function(el){el.classList.add("in")})}

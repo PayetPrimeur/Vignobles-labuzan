@@ -18,4 +18,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $only = ($_GET['status'] ?? '') === 'new';
 $rows = $pdo->query('SELECT * FROM contacts' . ($only ? " WHERE status = 'new'" : '') . ' ORDER BY created_at DESC, id DESC LIMIT 300')->fetchAll();
 $topics = contact_topics();
-admin_render('messages', ['rows' => $rows, 'only' => $only, 'topics' => $topics, 'flash' => flash_pull()], 'Messages');
+admin_render('messages', ['rows' => $rows, 'only' => $only, 'topics' => $topics, 'activities' => pro_activities(), 'flash' => flash_pull()], 'Messages');

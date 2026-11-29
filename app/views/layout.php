@@ -36,7 +36,9 @@ $hours   = cellar_hours();
 <link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>">
-<?php if ($current === 'home'): ?><?= winery_jsonld() ?>
+<?php if (in_array($current, ['home', 'contact'], true)): ?><?= winery_jsonld() ?>
+<?php endif ?>
+<?php if (!empty($page['jsonld'])): ?><?= $page['jsonld'] ?>
 <?php endif ?>
 </head>
 <body>
@@ -119,6 +121,7 @@ $hours   = cellar_hours();
         <li><a href="<?= e(url('gravieres')) ?>">Château des Gravières</a></li>
         <li><a href="<?= e(url('martignac')) ?>">Château Martignac</a></li>
         <li><a href="<?= e(url('vins')) ?>"><?= e(t('Nos vins', 'Our wines')) ?></a></li>
+        <li><a href="<?= e(url('visites')) ?>"><?= e(t('Visites & dégustations', 'Visits & tastings')) ?></a></li>
         <li><a href="<?= e(url('acheter')) ?>"><?= e(t('Acheter nos vins', 'Buy our wines')) ?></a></li>
         <li><a href="<?= e(url('pros')) ?>"><?= e(t('Professionnels', 'Trade')) ?></a></li>
         <li><a href="<?= e(url('contact')) ?>"><?= e(t('Contact', 'Contact')) ?></a></li>
@@ -149,6 +152,8 @@ $hours   = cellar_hours();
   </div>
 </div>
 
+<?php if (!is_production()): ?><p class="preprod" aria-hidden="true"><?= e(t('Préproduction · non indexée', 'Pre-production · not indexed')) ?></p>
+<?php endif ?>
 <script nonce="<?= CSP_NONCE ?>" src="<?= e(asset('js/site.js')) ?>"></script>
 </body>
 </html>

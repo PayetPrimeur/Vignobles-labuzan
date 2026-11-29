@@ -14,8 +14,11 @@
     <?php if ($logged): ?>
     <nav aria-label="Administration">
       <a href="/admin/">Tableau de bord</a>
-      <a href="/admin/reseaux.php">Réseaux</a>
+      <a href="/admin/contenu.php">Textes et vins</a>
+      <a href="/admin/photos.php">Photos et fiches</a>
+      <a href="/admin/demandes.php">Demandes<?= $newOrders > 0 ? ' (' . $newOrders . ')' : '' ?></a>
       <a href="/admin/messages.php">Messages<?= $newMsg > 0 ? ' (' . $newMsg . ')' : '' ?></a>
+      <a href="/admin/reseaux.php">Réseaux</a>
       <a href="/admin/securite.php">Sécurité</a>
       <a href="/" target="_blank" rel="noopener">Voir le site</a>
       <form method="post" action="/admin/deconnexion.php"><?= csrf_field() ?><button class="btn" type="submit">Déconnexion</button></form>

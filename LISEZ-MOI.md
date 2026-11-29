@@ -35,18 +35,35 @@ En local, la base est un simple fichier SQLite (`storage/dev.sqlite`), créé au
 | Contact | `/contact/` |
 | Mentions légales / Confidentialité | `/mentions-legales/`, `/confidentialite/` |
 
-Une adresse sans « / » final est redirigée vers la bonne. La version anglaise (`/en/...`) est prévue : elle s'active avec `'english' => true` dans `app/config.php` une fois les traductions prêtes.
+Une adresse sans « / » final est redirigée vers la bonne. La version anglaise est sous `/en/` (`/en/our-history/`, `/en/our-wines/gravea/`, `/en/visits-tastings/`, `/en/buy-our-wines/`, `/en/trade/`, `/en/contact/`…). Elle se coupe avec `'english' => false` dans `app/config.php`.
+
+Les anciennes adresses du site WordPress (`/les-origines/`, `/contact-visites/`, `/chateau-du-barrailh/`…) sont redirigées vers les nouvelles pages : liste dans `app/redirects.php`.
 
 ## Où modifier quoi
-- Coordonnées, horaires du caveau, lien de réservation : `app/site.php`
-- Les six cuvées (nom, château, couleur, appellation, signature, millésime) : `app/wines.php`
+- **Sans toucher au code (administration)** : tous les textes FR/EN des pages, les six cuvées et leurs millésimes, les photos, les fiches techniques PDF, les réseaux sociaux.
+- Textes d'origine des pages : `app/data/pages.php` ; données d'origine des vins : `app/data/wines.php`
+- Coordonnées, horaires du caveau, lien Calendly : `app/site.php`
 - Titres et descriptions pour Google : `app/seo.php`
 - Couleurs et typographies : début de `www/css/style.css` (bloc `:root`)
 - Polices (Instrument Serif, Instrument Sans, Crimson Pro) : hébergées dans `www/assets/fonts`, aucun appel à Google.
 
+## Contenus « à valider »
+Certains textes et données du cahier des charges doivent être confirmés par le client (signatures proposées, analyses, palmarès, certification, portraits longs…).
+- Sur la version de test, ils sont affichés, entourés de pointillés rouges (la raison apparaît au survol).
+- En production, ils sont **masqués automatiquement** tant qu'ils n'ont pas été cochés « Contenu vérifié » dans l'administration (Textes et vins → À valider).
+- Liste complète des éléments à demander au client : `A-FOURNIR-PAR-LE-CLIENT.md`.
+
+## Formulaires
+- **Contact** (`/contact/`) et **Professionnels** (`/professionnels/`, avec société, pays, activité) : enregistrés dans Messages et envoyés par e-mail.
+- **Demande de commande** (`/acheter-nos-vins/`) : cuvées disponibles, quantités, retrait ou livraison. Enregistrée dans Demandes et envoyée par e-mail. Pas de paiement en ligne.
+- Protection : question anti-spam, champ piège, délai minimum, limite d'envois, case de consentement RGPD.
+
+## Réservation des visites
+Calendrier Calendly du client, chargé seulement quand le visiteur clique sur « Afficher le calendrier » (aucun cookie Calendly avant). Lien direct de secours affiché à côté.
+
 ## Préproduction
 - Tant que `env` n'est pas `'production'` dans `app/config.php`, le site demande aux moteurs de recherche de ne pas l'indexer et `robots.txt` bloque tout.
-- Les encadrés pointillés « Préproduction » et les emplacements « Photo à fournir » ne s'affichent jamais en production.
+- Le bandeau « Préproduction » et les emplacements « Photo à fournir » ne s'affichent jamais en production ; un emplacement sans photo disparaît simplement.
 
 ## Vérification de l'âge
 - Fenêtre affichée à la première visite ; la réponse est retenue 30 jours dans le navigateur.
@@ -55,15 +72,18 @@ Une adresse sans « / » final est redirigée vers la bonne. La version anglaise
 ## Administration
 - Adresse : `/admin/` (aucun lien depuis le site).
 - **Première configuration** : la page demande la clé d'installation, une adresse e-mail et un mot de passe de 12 caractères minimum, choisis par le client lui-même. Cette page disparaît ensuite.
-- Connexion protégée (blocage progressif après 3 erreurs), mot de passe oublié par e-mail, rubrique Sécurité, Réseaux sociaux, Messages du formulaire de contact.
+- Connexion protégée (blocage progressif après 3 erreurs), mot de passe oublié par e-mail.
+- **Textes et vins** : chaque page et chaque cuvée, en français et en anglais, avec la liste « À valider ».
+- **Photos et fiches** : photos de chaque emplacement du site, bouteilles, fiches techniques PDF FR/EN.
+- **Demandes** (demandes de commande), **Messages**, **Réseaux**, **Sécurité**.
+
+### Changer de millésime
+Dans Textes et vins, ouvrir la cuvée, mettre à jour l'année et les informations du nouveau millésime, puis remplacer la photo de la bouteille et la fiche PDF dans Photos et fiches.
 
 ### Donner le site au client
 1. Mettez le site en ligne **sans** créer de mot de passe vous-même.
 2. Transmettez au client, par un canal privé, la clé d'installation (`install_key` de `app/config.php`).
 3. Il ouvre `/admin/`, saisit la clé, son e-mail et son mot de passe.
 
-## À régler avant la mise en ligne
-- `site_url` : l'adresse publique du site.
-- `env` à `'production'`.
-- Bloc `db` (MySQL OVH) et bloc `mail` (SMTP OVH).
-- Bloc `legal` : raison sociale, forme, capital, SIREN, RCS, TVA, directeur de la publication. Tant qu'un champ est vide, la page affiche « à compléter ».
+## Mise en ligne
+Voir `DEPLOIEMENT.md` (OVH, étape par étape).
