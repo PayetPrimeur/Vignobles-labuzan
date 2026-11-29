@@ -27,6 +27,128 @@ const LABEL_ARC = Math.PI * 1.15;
 const LABEL_H = 0.9;
 const LABEL_Y = 0.98;
 
+const VIEWS = { face: 0, gauche: -Math.PI / 2, droite: Math.PI / 2, dos: Math.PI, profil: (239 * Math.PI) / 180 };
+
+function loadImage(url) {
+  return new Promise((ok, ko) => {
+    const im = new Image();
+    im.decoding = 'async';
+    im.onload = () => ok(im);
+    im.onerror = ko;
+    im.src = url;
+  });
+}
+
+function readView(im) {
+  const w = im.naturalWidth, h = im.naturalHeight;
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(im, 0, 0);
+  const px = g.getImageData(0, 0, w, h).data;
+  const left = new Int32Array(h).fill(-1), right = new Int32Array(h).fill(-1);
+  let top = -1, bottom = -1;
+  for (let y = 0; y < h; y++) {
+    const row = y * w * 4;
+    let l = -1, r = -1;
+    for (let x = 0; x < w; x++) if (px[row + x * 4 + 3] > 128) { l = x; break; }
+    if (l < 0) continue;
+    for (let x = w - 1; x >= l; x--) if (px[row + x * 4 + 3] > 128) { r = x; break; }
+    left[y] = l; right[y] = r;
+    if (top < 0) top = y;
+    bottom = y;
+  }
+  return { w, h, px, left, right, top, bottom };
+}
+
+async function photoBottle(d, envMap) {
+  const names = Object.keys(d.photos).filter((k) => k in VIEWS);
+  if (!names.includes('face') || !names.includes('dos')) return null;
+  const imgs = await Promise.all(names.map((k) => loadImage(d.photos[k])));
+  const views = imgs.map((im, i) => ({ ...readView(im), angle: VIEWS[names[i]] }));
+  const base = views[names.indexOf('face')];
+  const H = base.bottom - base.top + 1;
+  const scale = 3.05 / H;
+
+  const step = 2;
+  const pts = [new Vector2(0, 0)];
+  for (let k = 0; k <= H - 1; k += step) {
+    const y = base.bottom - k;
+    const hw = base.left[y] < 0 ? 0 : (base.right[y] - base.left[y]) / 2;
+    pts.push(new Vector2(Math.max(hw * scale, 0.001), k * scale));
+  }
+  pts.push(new Vector2(0, (H - 1) * scale));
+
+  const TW = 2048, TH = pts.length;
+  const tc = document.createElement('canvas');
+  tc.width = TW; tc.height = TH;
+  const tg = tc.getContext('2d');
+  const out = tg.createImageData(TW, TH);
+  const o = out.data;
+  for (let j = 0; j < TH; j++) {
+    const frac = Math.min(1, Math.max(0, (pts[j].y) / ((H - 1) * scale)));
+    const ty = TH - 1 - j;
+    for (let i = 0; i < TW; i++) {
+      const a = (i / TW) * Math.PI * 2;
+      let R = 0, G = 0, B = 0, W = 0, best = null, bestC = -2;
+      for (const v of views) {
+        const rel = a - v.angle;
+        const cs = Math.cos(rel);
+        const vy = Math.round(v.bottom - frac * (v.bottom - v.top));
+        if (vy < 0 || vy >= v.h || v.left[vy] < 0) continue;
+        const cx = (v.left[vy] + v.right[vy]) / 2, hw = (v.right[vy] - v.left[vy]) / 2;
+        const x = Math.round(cx + hw * 0.97 * Math.sin(rel));
+        const p = (vy * v.w + Math.min(v.w - 1, Math.max(0, x))) * 4;
+        if (cs > bestC) { bestC = cs; best = p; best = [v, p]; }
+        if (cs <= 0.25) continue;
+        const wt = Math.pow(cs, 4);
+        R += v.px[p] * wt; G += v.px[p + 1] * wt; B += v.px[p + 2] * wt; W += wt;
+      }
+      const q = (ty * TW + i) * 4;
+      if (W > 0) { o[q] = R / W; o[q + 1] = G / W; o[q + 2] = B / W; }
+      else if (best) { const [v, p] = best; o[q] = v.px[p]; o[q + 1] = v.px[p + 1]; o[q + 2] = v.px[p + 2]; }
+      o[q + 3] = 255;
+    }
+  }
+  tg.putImageData(out, 0, 0);
+  let lo = Infinity, hi = -Infinity;
+  for (let j = Math.round(TH * 0.22); j <= Math.round(TH * 0.42); j += 2) {
+    const ty = TH - 1 - j;
+    for (let i = 0; i < TW; i += 2) {
+      let a = (i / TW) * Math.PI * 2;
+      if (a > Math.PI) a -= Math.PI * 2;
+      if (Math.abs(a) > Math.PI * 0.62) continue;
+      const q = (ty * TW + i) * 4;
+      if (o[q] + o[q + 1] + o[q + 2] > 540) { if (a < lo) lo = a; if (a > hi) hi = a; }
+    }
+  }
+  const labelAngle = Number.isFinite(lo) ? (lo + hi) / 2 : 0;
+  const tex = new CanvasTexture(tc);
+  tex.colorSpace = SRGBColorSpace;
+  tex.anisotropy = 8;
+
+  const mat = new MeshPhysicalMaterial({
+    map: tex,
+    emissive: 0xffffff,
+    emissiveMap: tex,
+    emissiveIntensity: 0.62,
+    color: 0xffffff,
+    roughness: 0.2,
+    metalness: 0,
+    clearcoat: 0.8,
+    clearcoatRoughness: 0.12,
+    envMap,
+    envMapIntensity: 0.55,
+  });
+  const mesh = new Mesh(new LatheGeometry(pts, 160), mat);
+  mesh.position.y = -1.52;
+  mesh.rotation.y = -labelAngle;
+  const holder = new Group();
+  holder.add(mesh);
+  holder.visible = false;
+  return holder;
+}
+
 const ease = {
   out: (t) => 1 - Math.pow(1 - t, 3),
   in: (t) => t * t * t,
@@ -151,12 +273,18 @@ async function init() {
   camera.lookAt(0, 0, 0);
 
   const loader = new TextureLoader();
-  const bottles = data.map((d) => { const b = buildBottle(d, env, loader); scene.add(b); return b; });
+  const bottles = await Promise.all(data.map(async (d) => {
+    let b = null;
+    if (d.photos) { try { b = await photoBottle(d, env); } catch (e) { b = null; } }
+    if (!b) b = buildBottle(d, env, loader);
+    scene.add(b);
+    return b;
+  }));
 
   let cur = 0;
   bottles[0].visible = true;
   const anims = new Map();
-  const spin = bottles.map(() => 0);
+  const since = bottles.map(() => performance.now() / 1000);
   let pointer = 0, pointerT = 0;
 
   root.classList.add('hs-3d');
@@ -166,6 +294,7 @@ async function init() {
     const s = dir === 'prev' ? -1 : 1;
     anims.set(from, { t0: performance.now(), dur: 850, type: 'out', s });
     anims.set(to, { t0: performance.now(), dur: 1200, type: 'in', s });
+    since[to] = performance.now() / 1000 + 1.2;
     bottles[to].visible = true;
     cur = to;
   });
@@ -197,8 +326,9 @@ async function init() {
 
     bottles.forEach((b, i) => {
       if (!b.visible) return;
-      spin[i] += dt * 0.42;
-      let x = 0, ry = spin[i] + pointer * 0.6, rz = Math.sin(t * 0.9 + i) * 0.035, sc = 1, y = Math.sin(t * 1.05 + i) * 0.09;
+      const life = Math.max(0, t - since[i]);
+      const sway = Math.sin(life * 0.55) * 0.2 * Math.min(1, life / 1.5);
+      let x = 0, ry = sway + (i === cur ? pointer * 0.3 : 0), rz = Math.sin(t * 0.9 + i) * 0.035, sc = 1, y = Math.sin(t * 1.05 + i) * 0.09;
       const a = anims.get(i);
       if (a) {
         const k = Math.min(1, (now - a.t0) / a.dur);

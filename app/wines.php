@@ -132,5 +132,12 @@ function bottle_json(array $w): string
         'appellation' => $w['appellation'] !== '' ? $w['appellation'] : wine_color_label($w['color']),
         'vintage'     => $w['vintage'],
         'label'       => media_url('etiquette-' . $w['slug']) ?? '',
+        'photos'      => array_filter([
+            'face'   => media_url('vin-' . $w['slug']),
+            'gauche' => media_url('vin-' . $w['slug'] . '-gauche'),
+            'droite' => media_url('vin-' . $w['slug'] . '-droite'),
+            'dos'    => media_url('vin-' . $w['slug'] . '-dos'),
+            'profil' => media_url('vin-' . $w['slug'] . '-profil'),
+        ]),
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 }

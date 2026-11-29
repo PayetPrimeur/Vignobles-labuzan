@@ -25,7 +25,11 @@ function media_slots(): array
         'logo-ambassadeur'  => ['Château Martignac', 'Macaron Ambassadeur de Graves (si droit d’usage confirmé)', 'image'],
     ];
     foreach (wines() as $slug => $w) {
-        $s['vin-' . $slug]          = ['Bouteilles (PNG détouré, fond transparent conseillé)', $w['name'] . ' — bouteille du millésime exact', 'cutout'];
+        $s['vin-' . $slug]          = ['Bouteilles (PNG détouré, fond transparent)', $w['name'] . ' — de face', 'cutout'];
+        $s['vin-' . $slug . '-gauche'] = ['Bouteilles (PNG détouré, fond transparent)', $w['name'] . ' — côté gauche de l’étiquette (bouteille tournée d’un quart de tour vers la droite)', 'cutout'];
+        $s['vin-' . $slug . '-droite'] = ['Bouteilles (PNG détouré, fond transparent)', $w['name'] . ' — côté droit de l’étiquette (bouteille tournée d’un quart de tour vers la gauche)', 'cutout'];
+        $s['vin-' . $slug . '-dos'] = ['Bouteilles (PNG détouré, fond transparent)', $w['name'] . ' — de dos', 'cutout'];
+        $s['vin-' . $slug . '-profil'] = ['Bouteilles (PNG détouré, fond transparent)', $w['name'] . ' — de profil (même cadrage que l’exemple du Grand Vin Rouge)', 'cutout'];
         $s['etiquette-' . $slug]    = ['Étiquettes (bouteilles 3D de l’accueil)', $w['name'] . ' — étiquette à plat, scan ou export du fichier d’impression', 'image'];
         $s['pdf-' . $slug . '-fr']  = ['Fiches techniques', $w['name'] . ' — fiche PDF en français', 'pdf'];
         $s['pdf-' . $slug . '-en']  = ['Fiches techniques', $w['name'] . ' — fiche PDF en anglais', 'pdf'];
@@ -49,10 +53,19 @@ function media_map(bool $reload = false): array
     return $map;
 }
 
+function media_defaults(): array
+{
+    return [
+        'vin-gravieres-grand-vin-rouge'        => '/assets/bouteilles/gravieres-grand-vin-rouge-face.webp',
+        'vin-gravieres-grand-vin-rouge-dos'    => '/assets/bouteilles/gravieres-grand-vin-rouge-dos.webp',
+        'vin-gravieres-grand-vin-rouge-profil' => '/assets/bouteilles/gravieres-grand-vin-rouge-profil.webp',
+    ];
+}
+
 function media_url(string $slot, bool $thumb = false): ?string
 {
     $f = media_map()[$slot] ?? null;
-    if ($f === null) return null;
+    if ($f === null) return media_defaults()[$slot] ?? null;
     return image_name_ok($f) ? image_url($f, $thumb) : '/uploads/' . $f;
 }
 

@@ -49,7 +49,8 @@ Les anciennes adresses du site WordPress (`/les-origines/`, `/contact-visites/`,
 
 ## Slider et bouteilles 3D de l'accueil
 - Une diapositive par cuvée. Les bouteilles sont de vrais objets 3D (WebGL, bibliothèque Three.js) : verre réfléchissant, capsule, étiquette enroulée. Elles flottent, tournent lentement, suivent légèrement la souris et, à chaque changement, glissent en tournant sur elles-mêmes.
-- L'étiquette est dessinée automatiquement à partir du nom, de l'appellation et du millésime. Pour utiliser la vraie étiquette : Administration → Photos et fiches → « Étiquettes » (image à plat, format paysage).
+- **Bouteilles en photo 3D** : avec les photos détourées d'une cuvée (face et dos au minimum, idéalement aussi côté gauche, côté droit), la bouteille 3D est reconstruite à partir des photos : forme exacte, vraie capsule, vraies étiquettes, et elle s'arrête toujours l'étiquette de face. Même appareil, même distance, même cadrage pour toutes les vues (exemple fourni : Château des Gravières Grand Vin Rouge, dans `www/assets/bouteilles/`).
+- Sans photos, l'étiquette est dessinée automatiquement à partir du nom, de l'appellation et du millésime. Pour utiliser la vraie étiquette : Administration → Photos et fiches → « Étiquettes » (image à plat, format paysage).
 - Si le navigateur ne gère pas la 3D, ou si le visiteur a demandé moins d'animations, des bouteilles 2D s'affichent à la place (ou les photos détourées si elles ont été envoyées).
 - Code source : `src/bottle3d.js`. Le fichier utilisé par le site, `www/js/bottle3d.js`, est généré avec esbuild : `npx esbuild src/bottle3d.js --bundle --format=esm --minify --legal-comments=eof --outfile=www/js/bottle3d.js` (après `npm install three esbuild`).
 
