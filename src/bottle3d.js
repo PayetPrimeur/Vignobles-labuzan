@@ -2,8 +2,8 @@ import {
   WebGLRenderer, Scene, PerspectiveCamera, LatheGeometry, CylinderGeometry, Vector2, Mesh, Group,
   MeshPhysicalMaterial, MeshStandardMaterial, CanvasTexture, TextureLoader, PMREMGenerator,
   SRGBColorSpace, ACESFilmicToneMapping, DirectionalLight, AmbientLight,
+  PlaneGeometry, SphereGeometry, MeshBasicMaterial, BackSide, DoubleSide, Color,
 } from 'three';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 const root = document.querySelector('[data-slider]');
 const stage = root && root.querySelector('.hs-stage');
@@ -151,6 +151,29 @@ async function photoBottle(d, envMap) {
   return holder;
 }
 
+function studio(renderer) {
+  const sc = new Scene();
+  const dome = new Mesh(new SphereGeometry(20, 32, 16), new MeshBasicMaterial({ color: 0x24221f, side: BackSide, toneMapped: false }));
+  sc.add(dome);
+  const panel = (w, h, x, y, z, k, tint = 0xffffff) => {
+    const m = new MeshBasicMaterial({ color: new Color(tint).multiplyScalar(k), side: DoubleSide, toneMapped: false });
+    const p = new Mesh(new PlaneGeometry(w, h), m);
+    p.position.set(x, y, z);
+    p.lookAt(0, y * 0.3, 0);
+    sc.add(p);
+  };
+  panel(1.6, 9, -5.2, 0.5, 3.2, 14, 0xfff3e2);
+  panel(0.7, 9, 4.8, 0.5, 2.6, 8);
+  panel(5, 0.7, 0, 6.5, 1.5, 3);
+  panel(0.8, 8, -3.6, 0.5, -4.5, 5);
+  panel(0.8, 8, 3.6, 0.5, -4.5, 5);
+  panel(14, 3, 0, -6, 0, 0.35, 0xf3e7d6);
+  const pm = new PMREMGenerator(renderer);
+  const tex = pm.fromScene(sc, 0.015).texture;
+  pm.dispose();
+  return tex;
+}
+
 const ease = {
   out: (t) => 1 - Math.pow(1 - t, 3),
   in: (t) => t * t * t,
@@ -242,30 +265,37 @@ function spacedWidth(g, text, track) {
 function buildBottle(d, envMap, loader, logo) {
   const group = new Group();
   const white = d.color === 'blanc';
-  const glass = new MeshPhysicalMaterial({
-    color: d.glass,
-    roughness: white ? 0.08 : 0.04,
-    metalness: 0,
-    clearcoat: 1,
-    clearcoatRoughness: 0.03,
-    envMap,
-    envMapIntensity: white ? 1.1 : 1.8,
-    transmission: white ? 0.3 : 0,
-    thickness: white ? 0.9 : 0,
-    attenuationColor: white ? 0xa8902f : 0xffffff,
-    attenuationDistance: white ? 0.9 : Infinity,
-    ior: 1.5,
-  });
-  const body = new Mesh(new LatheGeometry(BODY.map(([x, y]) => new Vector2(x, y)), 96), glass);
+  const glass = white
+    ? new MeshPhysicalMaterial({
+      color: 0xf4f6ea, roughness: 0.03, metalness: 0, ior: 1.52, transmission: 1, thickness: 0.12,
+      attenuationColor: new Color(0xd9e4b8), attenuationDistance: 1.4, specularIntensity: 1,
+      envMap, envMapIntensity: 1.25, transparent: true, depthWrite: false,
+    })
+    : new MeshPhysicalMaterial({
+      color: 0x0a1810, roughness: 0.035, metalness: 0, ior: 1.52, transmission: 0.07, thickness: 0.6,
+      attenuationColor: new Color(0x1d4a26), attenuationDistance: 0.35, specularIntensity: 1,
+      envMap, envMapIntensity: 1.35,
+    });
+  if (white) {
+    const inner = BODY.filter(([, y]) => y <= 2.32).map(([x, y]) => new Vector2(Math.max(0, x - 0.022), Math.max(0.02, y)));
+    inner.push(new Vector2(0, 2.32));
+    const wine = new Mesh(new LatheGeometry(inner, 96), new MeshPhysicalMaterial({
+      color: 0xe9d897, roughness: 0.12, metalness: 0, emissive: 0x4a3a12, emissiveIntensity: 0.25,
+      sheen: 0.4, sheenColor: new Color(0xffe7a0), envMap, envMapIntensity: 0.7,
+    }));
+    group.add(wine);
+  }
+  const body = new Mesh(new LatheGeometry(BODY.map(([x, y]) => new Vector2(x, y)), 160), glass);
+  body.renderOrder = 2;
   group.add(body);
 
   const cap = new Mesh(
     new LatheGeometry(CAPSULE.map(([x, y]) => new Vector2(x, y)), 64),
-    new MeshStandardMaterial({ color: d.capsule, metalness: 0.55, roughness: 0.32, envMap, envMapIntensity: 1 })
+    new MeshPhysicalMaterial({ color: d.capsule, metalness: 0.35, roughness: 0.38, clearcoat: 0.4, clearcoatRoughness: 0.3, envMap, envMapIntensity: 0.9 })
   );
   group.add(cap);
 
-  const labelMat = new MeshStandardMaterial({ roughness: 0.7, metalness: 0, envMap, envMapIntensity: 0.2, emissive: 0xffffff, emissiveIntensity: 0.22, toneMapped: false });
+  const labelMat = new MeshStandardMaterial({ roughness: 0.7, metalness: 0, envMap, envMapIntensity: 0.2, emissive: 0xffffff, emissiveIntensity: 0.36, toneMapped: false });
   if (d.label) {
     loader.load(d.label, (t) => { t.colorSpace = SRGBColorSpace; t.anisotropy = 16; labelMat.map = t; labelMat.emissiveMap = t; labelMat.needsUpdate = true; });
   } else {
@@ -301,17 +331,15 @@ async function init() {
   stage.prepend(canvas);
 
   const scene = new Scene();
-  const pmrem = new PMREMGenerator(renderer);
-  const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  pmrem.dispose();
+  const env = studio(renderer);
 
-  const key = new DirectionalLight(0xfff4e2, 2.2);
+  const key = new DirectionalLight(0xfff4e2, 1.1);
   key.position.set(-3, 4, 5);
   scene.add(key);
-  const rim = new DirectionalLight(0xffffff, 1.6);
+  const rim = new DirectionalLight(0xffffff, 0.8);
   rim.position.set(4, 2, -3);
   scene.add(rim);
-  scene.add(new AmbientLight(0xffffff, 0.35));
+  scene.add(new AmbientLight(0xffffff, 0.2));
 
   const camera = new PerspectiveCamera(26, 1, 0.1, 100);
   camera.position.set(0, 0.15, 8.2);
