@@ -39,9 +39,18 @@ if (!is_file($cfg)) {
     $fresh = true;
 }
 
-if (!$fresh && str_contains((string)file_get_contents($cfg), 'A-REMPLIR')) {
-    echo "\nconfig-ovh.php contient encore des A-REMPLIR : completez-le, enregistrez, puis relancez preparer-ovh.bat.\n";
-    exit(2);
+$conf = (string)file_get_contents($cfg);
+$noMail = false;
+if (!$fresh) {
+    $conf = (string)preg_replace_callback("~    'mail' => \[\n.*?\n    \],\n~s", function ($m) use (&$noMail) {
+        if (!str_contains($m[0], 'A-REMPLIR')) return $m[0];
+        $noMail = true;
+        return "    'mail' => ['driver' => 'log'],\n";
+    }, $conf, 1);
+    if (str_contains($conf, 'A-REMPLIR')) {
+        echo "\nconfig-ovh.php contient encore des A-REMPLIR (base de donnees) : completez-le, enregistrez, puis relancez preparer-ovh.bat.\n";
+        exit(2);
+    }
 }
 
 rrmdir($dest);
@@ -53,9 +62,10 @@ copy_tree($root . '/www', $dest . '/www', fn($rel) => $skipTop($rel) && (!str_st
 @mkdir($dest . '/storage/logs', 0755, true);
 copy($root . '/storage/.htaccess', $dest . '/storage/.htaccess');
 touch($dest . '/storage/logs/.gitkeep');
-copy($cfg, $dest . '/config.php');
+file_put_contents($dest . '/config.php', $conf);
 
 echo "\nDossier pret : a-envoyer-ovh\n";
+if ($noMail) echo "Attention : mot de passe de contact@ non renseigne, les e-mails du site ne partiront pas (formulaires enregistres dans l'admin).\n";
 if ($fresh) {
     preg_match("/'install_key' => '([^']+)'/", (string)file_get_contents($cfg), $m);
     preg_match("/'preprod_password' => '([^']*)'/", (string)file_get_contents($cfg), $p);

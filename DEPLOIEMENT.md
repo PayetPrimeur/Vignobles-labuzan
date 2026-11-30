@@ -47,7 +47,7 @@ Prévoir environ 1 heure, plus jusqu'à 24 h d'attente pour l'adresse de test (D
 4. Validez. La ligne `nouveau.vignobles-labuzan.fr` apparaît en quelques minutes.
 5. Toujours dans **Multisite**, si la colonne SSL indique « À générer », allez dans **Informations générales** → **Certificat SSL** → **…** → **Regénérer le certificat SSL**. Comptez jusqu'à 24 h.
 
-## Étape 4 — Préparer les fichiers sur votre ordinateur
+## Étape 4 — Préparer la configuration sur votre ordinateur
 1. Dans `C:\vignobles-labuzan`, double-cliquez sur **preparer-ovh.bat**.
 2. **La première fois**, la fenêtre noire affiche :
    - la **clé d'installation** : gardez-la précieusement, elle sert au diagnostic et à la création du compte admin par le client ;
@@ -59,25 +59,39 @@ Prévoir environ 1 heure, plus jusqu'à 24 h d'attente pour l'adresse de test (D
    - bloc `'mail'` → `'pass'` : mot de passe de `contact@vignobles-labuzan.fr`.
 
    Laissez tout le reste. Enregistrez (Ctrl + S) et fermez.
-4. Relancez **preparer-ovh.bat**. Il affiche « Dossier pret : a-envoyer-ovh » et ouvre ce dossier. Il contient `app`, `bin`, `storage`, `www` et `config.php`.
+   Le mot de passe de contact@ est inconnu pour l'instant ? Laissez ce `A-REMPLIR` : le site marche, seuls les e-mails ne partent pas (les messages et demandes restent visibles dans l'admin). Complétez-le plus tard.
+4. Relancez **preparer-ovh.bat**. Il doit afficher « Dossier pret : a-envoyer-ovh » : la configuration est correcte.
 
 > `config-ovh.php` contient des mots de passe : il reste sur votre ordinateur et n'est jamais envoyé sur GitHub.
 
-## Étape 5 — Envoyer les fichiers avec FileZilla
-1. **Identifiants FTP** : hébergement OVH → onglet **FTP-SSH**. Notez le **serveur FTP** (`ftp.clusterXXX.hosting.ovh.net`) et le **login FTP**. Mot de passe inconnu ? Dans le tableau en bas, **…** → **Modifier le mot de passe** (ça ne touche pas au WordPress).
-2. **Connexion** : dans FileZilla, barre du haut, remplissez Hôte (le serveur FTP), Identifiant, Mot de passe, Port `21`, puis **Connexion rapide**. Acceptez le certificat si demandé.
-3. **Dossier d'arrivée** : à droite (le serveur), vous êtes à la racine. Vous voyez `www` (WordPress). Clic droit dans le vide → **Créer un dossier** → `labuzan` → double-cliquez dessus pour y entrer. Le chemin en haut à droite doit finir par `/labuzan`.
-4. **Envoi** : à gauche (votre ordinateur), ouvrez `C:\vignobles-labuzan\a-envoyer-ovh`, sélectionnez **tout son contenu** (Ctrl + A : `app`, `bin`, `storage`, `www`, `config.php`) et glissez-le à droite dans `labuzan`. Attendez que la file d'attente en bas soit vide (quelques minutes).
+## Étape 5 — Brancher l'envoi automatique (à faire une seule fois)
+Ensuite, chaque modification poussée sur GitHub part toute seule sur le site de test, en une à deux minutes. Plus de FileZilla.
 
-Sur le serveur, vous devez avoir :
-```
-/labuzan/app
-/labuzan/bin
-/labuzan/storage
-/labuzan/www
-/labuzan/config.php
-/www               ← l'ancien WordPress, inchangé
-```
+1. **Identifiants FTP** : hébergement OVH → onglet **FTP-SSH**. Notez le **serveur FTP** (`ftp.clusterXXX.hosting.ovh.net`) et le **login FTP**. Mot de passe inconnu ? Dans le tableau, **…** → **Modifier le mot de passe** (ça ne touche pas au WordPress).
+2. Sur https://github.com/PayetPrimeur/Vignobles-labuzan : **Settings** → à gauche **Secrets and variables** → **Actions** → bouton vert **New repository secret**. Créez ces 4 secrets (le nom exactement, puis la valeur, puis **Add secret**) :
+
+   | Nom | Valeur |
+   |---|---|
+   | `FTP_SERVER` | le serveur FTP, ex. `ftp.cluster0XX.hosting.ovh.net` |
+   | `FTP_USERNAME` | le login FTP |
+   | `FTP_PASSWORD` | le mot de passe FTP |
+   | `OVH_CONFIG` | **tout** le contenu de `config-ovh.php` (Bloc-notes → Ctrl + A → Ctrl + C → coller) |
+
+   GitHub garde ces valeurs chiffrées : personne ne peut les relire, même pas moi.
+3. Onglet **Actions** du dépôt → **Mise en ligne OVH (site de test)** → **Run workflow** → **Run workflow**. Au bout d'une à deux minutes, une coche verte apparaît. Croix rouge : cliquez dessus, faites une capture et envoyez-la-moi.
+
+Sur le serveur, le dossier `labuzan` contient alors `app`, `bin`, `storage`, `www` et `config.php`, à côté de l'ancien `www` du WordPress, qui n'est pas touché.
+
+> Les photos envoyées par le client (`www/uploads`), sa base de données et les journaux ne sont jamais écrasés ni supprimés par l'envoi automatique.
+
+> Si vous modifiez `config-ovh.php` plus tard, recopiez son contenu dans le secret `OVH_CONFIG` (bouton crayon).
+
+<details><summary>Sans GitHub : envoi manuel avec FileZilla (secours)</summary>
+
+1. Dans FileZilla, barre du haut : Hôte (le serveur FTP), Identifiant, Mot de passe, Port `21`, puis **Connexion rapide**. Acceptez le certificat si demandé.
+2. À droite (le serveur), créez si besoin le dossier `labuzan` et entrez dedans.
+3. À gauche, ouvrez `C:\vignobles-labuzan\a-envoyer-ovh` (créé par `preparer-ovh.bat`), sélectionnez tout son contenu et glissez-le à droite. Choisissez **Écraser** si on vous le demande.
+</details>
 
 ## Étape 6 — Vérifier
 1. Ouvrez https://nouveau.vignobles-labuzan.fr : la page « Site en préparation » demande le mot de passe du site de test.
@@ -107,14 +121,14 @@ En cas de point rouge, faites une capture et envoyez-la-moi. Les erreurs détail
 - le calendrier de réservation est le **vrai Calendly** : une réservation de test bloque un vrai créneau et doit être annulée.
 
 ## Mettre à jour le site de test après mes modifications
-1. Double-cliquez sur **preparer-ovh.bat**. Il récupère la dernière version depuis GitHub et refait le dossier `a-envoyer-ovh`.
-2. Dans FileZilla, renvoyez **tout le contenu** de `a-envoyer-ovh` dans `labuzan`. Quand FileZilla demande, choisissez **Écraser** et cochez « Toujours utiliser cette action ».
+Rien à faire : chaque modification poussée sur GitHub est envoyée automatiquement sur `nouveau.vignobles-labuzan.fr` (suivi dans l'onglet **Actions** du dépôt).
 
-Les textes, photos et produits du client ne sont jamais écrasés : ils sont dans la base de données et dans `www/uploads`, que la mise à jour ne vide pas.
+Les textes, photos et produits du client ne sont jamais écrasés : ils sont dans la base de données et dans `www/uploads`, que l'envoi ne touche pas.
 
 ---
 
 ## Le jour de la mise en ligne (après validation et paiement)
+0. **Couper l'envoi automatique** avant tout : GitHub → **Actions** → **Mise en ligne OVH (site de test)** → **…** en haut à droite → **Disable workflow**. Sinon le prochain envoi remettrait la configuration du site de test sur le site en ligne. On décidera ensemble comment publier les mises à jour en production.
 1. **Sauvegarder WordPress** : dans FileZilla, téléchargez le dossier `www` du serveur sur votre ordinateur. Dans OVH → **Bases de données** → **…** sur la base WordPress → **Créer une sauvegarde**.
 2. **Passer le site en production** : ouvrez `config-ovh.php` dans le Bloc-notes et modifiez :
    - `'env' => 'production',`

@@ -1,0 +1,52 @@
+name: Mise en ligne OVH (site de test)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ovh-test
+  cancel-in-progress: false
+
+jobs:
+  envoi:
+    runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      OVH_CONFIG: ${{ secrets.OVH_CONFIG }}
+    steps:
+      - name: Réglages présents ?
+        id: pret
+        run: |
+          if [ -z "$FTP_SERVER" ] || [ -z "$OVH_CONFIG" ]; then
+            echo "Secrets FTP_SERVER / OVH_CONFIG absents : rien n'est envoyé."
+            echo "ok=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.pret.outputs.ok == '1'
+
+      - name: Préparer les fichiers
+        if: steps.pret.outputs.ok == '1'
+        run: |
+          printf '%s\n' "$OVH_CONFIG" > config-ovh.php
+          if grep -q "'env' => 'production'" config-ovh.php; then
+            echo "Cette configuration est celle de la production : envoi automatique refusé."
+            exit 1
+          fi
+          php bin/package.php
+          rm config-ovh.php
+
+      - name: Envoyer sur OVH (dossier labuzan)
+        if: steps.pret.outputs.ok == '1'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./a-envoyer-ovh/
+          server-dir: ./labuzan/
