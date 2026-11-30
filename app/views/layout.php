@@ -6,12 +6,15 @@ $path    = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 $canon   = $base . $path;
 $chx     = chateaux();
 $hours   = cellar_hours();
+$edit    = edit_mode();
+if ($edit) header('Cache-Control: no-store');
 ?>
 <!doctype html>
-<html lang="<?= e(lang()) ?>">
+<html lang="<?= e(lang()) ?>"<?= $edit ? ' class="ed"' : '' ?>>
 <head>
 <meta charset="utf-8">
-<script nonce="<?= CSP_NONCE ?>">(function(d){d.classList.add("js");try{var v=+localStorage.getItem("labuzan-age");if(!(v&&Date.now()-v<2592e6))d.classList.add("age-ask")}catch(e){d.classList.add("age-ask")}<?php if ($current === 'home'): ?>try{if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&window.WebGLRenderingContext){d.classList.add("hs-wait");setTimeout(function(){d.classList.remove("hs-wait")},9000)}}catch(e){}<?php endif ?>})(document.documentElement)</script>
+<?php if (!$edit): ?><script nonce="<?= CSP_NONCE ?>">(function(d){d.classList.add("js");try{var v=+localStorage.getItem("labuzan-age");if(!(v&&Date.now()-v<2592e6))d.classList.add("age-ask")}catch(e){d.classList.add("age-ask")}<?php if ($current === 'home'): ?>try{if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&window.WebGLRenderingContext){d.classList.add("hs-wait");setTimeout(function(){d.classList.remove("hs-wait")},9000)}}catch(e){}<?php endif ?>})(document.documentElement)</script>
+<?php endif ?>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title><?= e($title) ?></title>
 <?php if (!empty($page['description'])): ?><meta name="description" content="<?= e($page['description']) ?>">
@@ -37,6 +40,8 @@ $hours   = cellar_hours();
 <link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>">
+<?php if ($edit): ?><link rel="stylesheet" href="<?= e(asset('css/editeur-page.css')) ?>">
+<?php endif ?>
 <?php if (in_array($current, ['home', 'contact'], true)): ?><?= winery_jsonld() ?>
 <?php endif ?>
 <?php if (!empty($page['jsonld'])): ?><?= $page['jsonld'] ?>
@@ -161,10 +166,13 @@ $hours   = cellar_hours();
   </div>
 </section>
 
+<?php if ($edit): ?><script type="application/json" id="ed-data"><?= editor_page_json($page) ?></script>
+<?php else: ?>
 <?php if (!is_production()): ?><p class="preprod" aria-hidden="true"><?= e(t('Préproduction · non indexée', 'Pre-production · not indexed')) ?></p>
 <?php endif ?>
 <script nonce="<?= CSP_NONCE ?>" src="<?= e(asset('js/site.js')) ?>"></script>
 <?php if ($current === 'home'): ?><script type="module" nonce="<?= CSP_NONCE ?>" src="<?= e(asset('js/bottle3d.js')) ?>"></script>
+<?php endif ?>
 <?php endif ?>
 </body>
 </html>

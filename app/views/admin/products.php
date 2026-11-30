@@ -15,8 +15,8 @@
         <td><span class="rtag <?= $r['status'] === 'published' ? 'rtag-new' : '' ?>"><?= $r['status'] === 'published' ? 'Publié' : 'Masqué' ?></span></td>
         <td class="acts">
           <a class="btn btn-line btn-xs" href="/admin/produit.php?id=<?= (int)$r['id'] ?>">Modifier</a>
-          <a class="btn btn-line btn-xs" href="/admin/contenu.php?s=vin-<?= e(rawurlencode($r['slug'])) ?>">Fiche</a>
-          <a class="btn btn-line btn-xs" href="/admin/photos.php#m-vin-<?= e($r['slug']) ?>">Photos</a>
+          <a class="btn btn-line btn-xs" href="/admin/editeur.php?page=vin-<?= e(rawurlencode($r['slug'])) ?>">Fiche</a>
+          <a class="btn btn-line btn-xs" href="/admin/editeur.php?page=vin-<?= e(rawurlencode($r['slug'])) ?>&amp;onglet=images">Photos</a>
           <form method="post" class="inline-form"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
             <button class="btn btn-line btn-xs" name="do" value="toggle" type="submit"><?= $r['status'] === 'published' ? 'Masquer' : 'Publier' ?></button>
             <button class="btn del btn-xs" name="do" value="delete" type="submit" data-confirm="Supprimer définitivement « <?= e($r['name']) ?> », ses textes et ses photos ?">Supprimer</button>

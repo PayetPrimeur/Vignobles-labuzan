@@ -1,6 +1,6 @@
 <?php /** @var string $slot @var string $alt @var string $label @var ?string $ratio */
 $src = media_url($slot);
-if ($src === null && is_production()) return;
+if ($src === null && is_production() && !edit_mode()) return;
 ?>
 <figure class="photo<?= $src === null ? ' photo-empty' : '' ?><?= !empty($class) ? ' ' . e($class) : '' ?>" style="--ratio:<?= e($ratio ?? '4/3') ?>">
   <?php if ($src !== null): ?>

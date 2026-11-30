@@ -1,0 +1,17 @@
+.ed *,.ed *::before,.ed *::after{animation:none!important;transition:none!important}
+html.ed{scroll-behavior:auto!important}
+.ed .wshow:not([data-ready]) .ws-item:not(:first-child){display:block}
+.ed img[src*="#ed="]{pointer-events:auto!important}
+.ed [data-ed]{cursor:pointer}
+.ed [contenteditable]{cursor:text;outline:none;caret-color:#2F6FDE}
+.ed .is-pending::after{display:none}
+.ed-ui{position:absolute;left:0;top:0;width:0;height:0;z-index:2147483000;font:500 12px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:0;text-transform:none}
+.ed-box{position:absolute;display:none;pointer-events:none;box-sizing:border-box}
+.ed-hov{border:1px dashed #2F6FDE;background:rgba(47,111,222,.06)}
+.ed-sel{border:2px solid #2F6FDE}
+.ed-box span{position:absolute;left:-2px;bottom:100%;background:#2F6FDE;color:#fff;padding:4px 8px;white-space:nowrap;max-width:340px;overflow:hidden;text-overflow:ellipsis;border-radius:3px 3px 0 0}
+.ed-hov span{background:rgba(47,111,222,.85)}
+.ed-tools{position:absolute;display:none;gap:2px;background:#1F2622;padding:4px;border-radius:6px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.ed-tools button{font:600 13px/1 system-ui,-apple-system,sans-serif;color:#fff;background:transparent;border:0;padding:8px 11px;border-radius:4px;cursor:pointer}
+.ed-tools button:hover{background:rgba(255,255,255,.16)}
+.ed-tools button[data-cmd=done]{background:#2F6FDE}

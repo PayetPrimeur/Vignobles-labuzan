@@ -1,7 +1,7 @@
 <div class="bar"><h1><?= $p ? 'Modifier le produit' : 'Nouveau produit' ?></h1><a class="btn btn-line" href="/admin/produits.php">← Tous les produits</a></div>
 <?php if ($flash): ?><p class="notice" role="status"><?= e($flash) ?></p><?php endif ?>
 <?php if ($p): ?>
-<p class="hint">Étapes suivantes : <a class="lnk" href="/admin/contenu.php?s=vin-<?= e(rawurlencode($p['slug'])) ?>">compléter la fiche (millésime, textes, dégustation…)</a> · <a class="lnk" href="/admin/photos.php#m-vin-<?= e($p['slug']) ?>">ajouter les photos de la bouteille</a> · <a class="lnk" href="<?= e(url('vin', ['slug' => $p['slug']], 'fr')) ?>" target="_blank" rel="noopener">voir la fiche sur le site</a></p>
+<p class="hint">Étapes suivantes : <a class="lnk" href="/admin/editeur.php?page=vin-<?= e(rawurlencode($p['slug'])) ?>">compléter la fiche (millésime, textes, dégustation…)</a> · <a class="lnk" href="/admin/editeur.php?page=vin-<?= e(rawurlencode($p['slug'])) ?>&amp;onglet=images">ajouter les photos de la bouteille</a> · <a class="lnk" href="<?= e(url('vin', ['slug' => $p['slug']], 'fr')) ?>" target="_blank" rel="noopener">voir la fiche sur le site</a></p>
 <?php endif ?>
 <form method="post" class="adm-card adm-form">
   <?= csrf_field() ?><?php if ($p): ?><input type="hidden" name="id" value="<?= (int)$p['id'] ?>"><?php endif ?>

@@ -36,7 +36,7 @@ function wines(bool $all = false): array
 
 function product_by_path(string $chateau, string $path): ?string
 {
-    foreach (wines() as $slug => $w) if ($w['chateau'] === $chateau && $w['path'] === $path) return $slug;
+    foreach (wines(edit_mode()) as $slug => $w) if ($w['chateau'] === $chateau && $w['path'] === $path) return $slug;
     return null;
 }
 
@@ -104,7 +104,7 @@ function wv(string $slug, string $field): string
 
 function wine(string $slug, bool $all = false): ?array
 {
-    $w = wines($all)[$slug] ?? null;
+    $w = wines($all || edit_mode())[$slug] ?? null;
     if (!$w) return null;
     return $w + [
         'slug'        => $slug,

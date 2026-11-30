@@ -1,0 +1,11 @@
+CREATE TABLE site_drafts (
+  kind VARCHAR(8) NOT NULL,
+  slot VARCHAR(80) NOT NULL,
+  fr TEXT NOT NULL,
+  en TEXT NOT NULL,
+  validated TINYINT(1) NOT NULL DEFAULT 0,
+  file VARCHAR(40) NOT NULL,
+  reset TINYINT(1) NOT NULL DEFAULT 0,
+  updated_at DATETIME NOT NULL,
+  PRIMARY KEY (kind, slot)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

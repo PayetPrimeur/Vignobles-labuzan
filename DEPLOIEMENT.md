@@ -98,7 +98,7 @@ En cas de point rouge, faites une capture et envoyez-la-moi. Les erreurs détail
    - par **téléphone** (pas par e-mail), la **clé d'installation**.
 2. Il crée lui-même son compte (e-mail + mot de passe). **Ne le créez pas à sa place.**
 3. Il peut ensuite :
-   - corriger les textes, puis cocher « Contenu vérifié, publiable » pour chaque contenu « À valider » (entouré en rouge sur le site de test ; la liste complète est dans le menu « À valider » de l’admin) ;
+   - corriger les textes, puis cocher « Contenu vérifié, publiable » pour chaque contenu « À valider » (entouré en rouge sur le site de test ; la liste complète est dans « Modifier le site » → « À valider ») puis cliquer sur « Publier » ;
    - ajouter ses photos et ses photos de bouteilles détourées, et déposer les fiches techniques PDF ;
    - gérer ses produits.
 

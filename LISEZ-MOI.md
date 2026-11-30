@@ -49,8 +49,8 @@ Les anciennes adresses `/nos-vins/…` et celles du site WordPress (`/les-origin
 ## Frise chronologique (page Notre histoire)
 - Quand le visiteur arrive sur la frise, elle reste fixe à l'écran : le défilement fait avancer les années une à une (photo de fond, carte avec photo, titre et texte), puis la page reprend son défilement normal.
 - Menu des années à gauche (en haut sur mobile) : un clic amène directement à l'année.
-- Textes : Administration → Textes et fiches → Notre histoire → « Frise chronologique », une étape par ligne au format `date | titre | texte` (12 étapes au maximum).
-- Photos : Administration → Photos et fiches → Frise chronologique : pour chaque étape, une photo de carte et une grande photo de fond (archives, paysages ; affichée en noir et blanc). Sans photo de fond, l'année s'affiche en grand chiffre détouré.
+- Textes : Administration → Modifier le site → Notre histoire → cliquer sur la frise, une étape par ligne au format `date | titre | texte` (12 étapes au maximum).
+- Photos : Administration → Modifier le site → Notre histoire → onglet « Photos et fichiers », groupe Frise chronologique : pour chaque étape, une photo de carte et une grande photo de fond (archives, paysages ; affichée en noir et blanc). Sans photo de fond, l'année s'affiche en grand chiffre détouré.
 
 ## Où modifier quoi
 - **Sans toucher au code (administration)** : tous les textes FR/EN des pages, les six cuvées et leurs millésimes, les photos, les fiches techniques PDF, les réseaux sociaux.
@@ -63,14 +63,14 @@ Les anciennes adresses `/nos-vins/…` et celles du site WordPress (`/les-origin
 ## Slider et bouteilles 3D de l'accueil
 - Une diapositive par cuvée. Les bouteilles sont de vrais objets 3D (WebGL, bibliothèque Three.js) : verre réfléchissant, capsule, étiquette enroulée. Elles flottent, tournent lentement, suivent légèrement la souris et, à chaque changement, glissent en tournant sur elles-mêmes.
 - **Bouteilles en photo 3D** : avec les photos détourées d'une cuvée (face obligatoire, puis le plus de vues possible : tournée à droite, trois-quarts dos droite, dos, trois-quarts dos gauche, tournée à gauche), la bouteille 3D est reconstruite à partir des photos : forme exacte, vraie capsule, vraies étiquettes, et elle s'arrête toujours l'étiquette de face. Même appareil, même distance, même cadrage pour toutes les vues (exemple fourni : Château des Gravières Grand Vin Rouge, dans `www/assets/bouteilles/`).
-- Sans photos, l'étiquette est dessinée automatiquement à partir du nom, de l'appellation et du millésime. Pour utiliser la vraie étiquette : Administration → Photos et fiches → « Étiquettes » (image à plat, format paysage).
+- Sans photos, l'étiquette est dessinée automatiquement à partir du nom, de l'appellation et du millésime. Pour utiliser la vraie étiquette : Administration → Modifier le site → page de la cuvée → onglet « Photos et fichiers » (image à plat, format paysage).
 - Si le navigateur ne gère pas la 3D, ou si le visiteur a demandé moins d'animations, des bouteilles 2D s'affichent à la place (ou les photos détourées si elles ont été envoyées).
 - Code source : `src/bottle3d.js`. Le fichier utilisé par le site, `www/js/bottle3d.js`, est généré avec esbuild : `npx esbuild src/bottle3d.js --bundle --format=esm --minify --legal-comments=eof --outfile=www/js/bottle3d.js` (après `npm install three esbuild`).
 
 ## Contenus « à valider »
 Certains textes et données du cahier des charges doivent être confirmés par le client (signatures proposées, analyses, palmarès, certification, portraits longs…).
 - Sur la version de test, ils sont affichés, entourés de pointillés rouges (la raison apparaît au survol).
-- En production, ils sont **masqués automatiquement** tant qu'ils n'ont pas été cochés « Contenu vérifié » dans l'administration (Textes et vins → À valider).
+- En production, ils sont **masqués automatiquement** tant qu'ils n'ont pas été cochés « Contenu vérifié » dans l'administration (Modifier le site → À valider).
 - Liste complète des éléments à demander au client : `A-FOURNIR-PAR-LE-CLIENT.md`.
 
 ## Formulaires
@@ -100,12 +100,18 @@ Calendrier Calendly du client, chargé seulement quand le visiteur clique sur «
 - Adresse : `/admin/` (aucun lien depuis le site).
 - **Première configuration** : la page demande la clé d'installation, une adresse e-mail et un mot de passe de 12 caractères minimum, choisis par le client lui-même. Cette page disparaît ensuite.
 - Connexion protégée (blocage progressif après 3 erreurs), mot de passe oublié par e-mail.
-- **Textes et vins** : chaque page et chaque cuvée, en français et en anglais, avec la liste « À valider ».
-- **Photos et fiches** : photos de chaque emplacement du site, bouteilles, fiches techniques PDF FR/EN.
+- **Modifier le site** : l'éditeur visuel. Le site s'affiche tel quel (sans animations) ; on choisit la page en haut, puis :
+  - on clique sur un texte pour l'écrire directement dans la page (boutons G et I pour le gras et l'italique), ou on le modifie dans le panneau de droite, en français et en anglais ;
+  - on clique sur une photo pour la remplacer ou la retirer ; l'onglet « Photos et fichiers » du panneau liste aussi les fiches PDF, les vues des bouteilles et les étiquettes ;
+  - la recherche en haut retrouve n'importe quel texte ou photo du site et ouvre la bonne page ;
+  - FR / EN bascule l'aperçu dans la langue, l'icône téléphone affiche la version mobile ;
+  - tout est enregistré en **brouillon**, visible seulement dans l'éditeur. **Publier** met en ligne toutes les modifications d'un coup, **Tout annuler** revient à la version en ligne ;
+  - la liste « À valider » regroupe les contenus à vérifier ; la case « Contenu vérifié, publiable » est dans le panneau de chaque texte.
+- **Produits** : nom, château, prix, ordre et visibilité des cuvées.
 - **Demandes** (demandes de commande), **Messages**, **Réseaux**, **Sécurité**.
 
 ### Changer de millésime
-Dans Textes et vins, ouvrir la cuvée, mettre à jour l'année et les informations du nouveau millésime, puis remplacer la photo de la bouteille et la fiche PDF dans Photos et fiches.
+Dans Modifier le site, ouvrir la page de la cuvée, mettre à jour l'année et les informations du nouveau millésime, remplacer la photo de la bouteille et la fiche PDF dans l'onglet « Photos et fichiers », puis Publier.
 
 ### Donner le site au client
 1. Mettez le site en ligne **sans** créer de mot de passe vous-même.

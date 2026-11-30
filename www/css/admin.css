@@ -32,6 +32,10 @@ body.adm{margin:0;background:var(--ivoire);color:var(--encre);font:400 1rem/1.55
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 .card{border:1px solid var(--ligne-douce);background:var(--papier);padding:20px;display:grid;gap:6px;text-decoration:none}
 .card:hover{border-color:var(--or)}
+.card-main{grid-column:span 2;background:var(--vert);color:var(--ivoire);border-color:var(--vert)}
+.card-main span{color:var(--ivoire)}
+.card-main .soon{color:#D9C68F}
+@media (max-width:520px){.card-main{grid-column:auto}}
 .card b{font:400 2.2rem/1 "Instrument Serif",Georgia,serif;color:var(--vert)}
 .soon{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--or-fonce)}
 .notice{border:1px solid var(--vert);background:rgba(41,61,50,.06);padding:12px 14px;color:var(--vert);margin:0}

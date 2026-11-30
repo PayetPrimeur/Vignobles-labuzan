@@ -55,7 +55,26 @@ function media_map(bool $reload = false): array
             $map = [];
         }
     }
-    return $map;
+    if (!edit_mode()) return $map;
+    $view = $map;
+    foreach (drafts('file') as $slot => $d) {
+        if ((int)$d['reset'] === 1) unset($view[$slot]);
+        elseif ((string)$d['file'] !== '') $view[$slot] = (string)$d['file'];
+    }
+    return $view;
+}
+
+function media_seen(?string $slot = null): array
+{
+    static $seen = [];
+    if ($slot !== null) $seen[$slot] = true;
+    return array_keys($seen);
+}
+
+function media_file_url(?string $f, string $slot, bool $thumb = false, bool $any = false): ?string
+{
+    if ($f === null || $f === '') return media_defaults()[$slot] ?? media_placeholder($slot, $any);
+    return image_name_ok($f) ? image_url($f, $thumb) : '/uploads/' . $f;
 }
 
 function bottle_views(): array
@@ -78,18 +97,19 @@ function media_defaults(): array
     return $out;
 }
 
-function media_placeholder(string $slot): ?string
+function media_placeholder(string $slot, bool $any = false): ?string
 {
-    if (is_production() || in_array($slot, ['logo-ambassadeur'], true)) return null;
+    if ((is_production() && !$any && !edit_mode()) || in_array($slot, ['logo-ambassadeur'], true)) return null;
     $kind = media_slots()[$slot][2] ?? null;
     return $kind === 'image' && !str_starts_with($slot, 'etiquette-') ? '/assets/img/vignes.webp' : null;
 }
 
 function media_url(string $slot, bool $thumb = false): ?string
 {
-    $f = media_map()[$slot] ?? null;
-    if ($f === null) return media_defaults()[$slot] ?? media_placeholder($slot);
-    return image_name_ok($f) ? image_url($f, $thumb) : '/uploads/' . $f;
+    $u = media_file_url(media_map()[$slot] ?? null, $slot, $thumb);
+    if (!edit_mode()) return $u;
+    media_seen($slot);
+    return $u === null ? null : $u . '#ed=' . $slot;
 }
 
 function media_set(string $slot, string $file): void

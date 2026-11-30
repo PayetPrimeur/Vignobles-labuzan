@@ -31,6 +31,12 @@ function content_rows(bool $reload = false): array
         } catch (Throwable) {
             $rows = [];
         }
+        if (edit_mode()) {
+            foreach (drafts('text') as $slot => $d) {
+                if ((int)$d['reset'] === 1) unset($rows[$slot]);
+                else $rows[$slot] = ['slot' => $slot, 'fr' => $d['fr'], 'en' => $d['en'], 'validated' => $d['validated']];
+            }
+        }
     }
     return $rows;
 }
@@ -58,7 +64,7 @@ function c(string $slot): string
 {
     $v = trim(content_raw($slot));
     if ($v === '') return '';
-    if (content_pending($slot) !== null && is_production()) return '';
+    if (content_pending($slot) !== null && is_production() && !edit_mode()) return '';
     return $v;
 }
 
@@ -76,7 +82,8 @@ function c_inline(string $s): string
 
 function c_attrs(string $slot, array $attrs): string
 {
-    if (!is_production() && ($why = content_pending($slot)) !== null) {
+    if (edit_mode()) $attrs['data-ed'] = $slot;
+    if ((!is_production() || edit_mode()) && ($why = content_pending($slot)) !== null) {
         $attrs['class'] = trim(($attrs['class'] ?? '') . ' is-pending');
         $attrs['data-check'] = t('À valider : ', 'To be validated: ') . $why;
     }
@@ -89,6 +96,7 @@ function cx(string $tag, string $slot, array $attrs = []): string
 {
     $v = c($slot);
     if ($v === '') return '';
+    if (edit_mode()) $attrs['data-ed-in'] = 'line';
     return '<' . $tag . c_attrs($slot, $attrs) . '>' . c_inline($v) . '</' . $tag . '>';
 }
 
@@ -101,6 +109,7 @@ function cp(string $slot, array $attrs = []): string
         $para = trim($para);
         if ($para !== '') $html .= '<p>' . nl2br(c_inline($para), false) . '</p>';
     }
+    if (edit_mode()) $attrs['data-ed-in'] = 'prose';
     return '<div' . c_attrs($slot, $attrs + ['class' => 'prose']) . '>' . $html . '</div>';
 }
 

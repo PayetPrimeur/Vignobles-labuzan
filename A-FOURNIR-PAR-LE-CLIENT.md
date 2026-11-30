@@ -2,9 +2,9 @@
 
 Document interne : jamais publié sur le site (les fichiers à la racine du projet ne sont pas en ligne).
 
-Tous les contenus « à valider » sont visibles sur la version de test (soulignés en pointillés rouges, raison au survol) et **masqués automatiquement en production** tant qu'ils ne sont pas cochés « Contenu vérifié » dans l'administration (menu *Textes et vins → À valider*).
+Tous les contenus « à valider » sont visibles sur la version de test (soulignés en pointillés rouges, raison au survol) et **masqués automatiquement en production** tant qu'ils ne sont pas cochés « Contenu vérifié » dans l'administration (*Modifier le site → À valider*).
 
-## Photos (à déposer dans *Photos et fiches*)
+## Photos (à déposer dans *Modifier le site*, en cliquant sur la photo ou dans l'onglet « Photos et fichiers »)
 - Logo Labuzan en haute définition, logos des deux châteaux
 - Grandes photos paysage (format horizontal, au moins 2400 px de large) pour les en-têtes de page : Notre histoire, chaque château, Visites, Acheter, Professionnels, Contact, et le fond des bandeaux « Réserver une visite ». Tant qu'elles manquent, la version de test affiche une photo de vignes provisoire ; en production, un fond vert sombre la remplace.
 - Les quatre vignerons ensemble ; Raphaël au chai à barriques ; Mathis dans les vignes ; une archive familiale

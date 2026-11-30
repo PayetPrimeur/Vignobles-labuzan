@@ -15,9 +15,8 @@
     <?php if ($logged): ?>
     <nav aria-label="Administration">
       <a href="/admin/">Tableau de bord</a>
+      <a href="/admin/editeur.php">Modifier le site</a>
       <a href="/admin/produits.php">Produits</a>
-      <a href="/admin/contenu.php">Textes et fiches</a>
-      <a href="/admin/photos.php">Photos et fiches</a>
       <a href="/admin/demandes.php">Demandes<?= $newOrders > 0 ? ' (' . $newOrders . ')' : '' ?></a>
       <a href="/admin/messages.php">Messages<?= $newMsg > 0 ? ' (' . $newMsg . ')' : '' ?></a>
       <a href="/admin/reseaux.php">Réseaux</a>
