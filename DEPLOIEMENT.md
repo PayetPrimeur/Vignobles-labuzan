@@ -18,7 +18,7 @@ Prévoir environ 1 heure, plus jusqu'à 24 h d'attente pour l'adresse de test (D
 1. Connectez-vous sur https://www.ovh.com/manager/
 2. Menu du haut : **Web Cloud**, puis à gauche **Hébergements**, cliquez sur l'hébergement du client.
 3. Onglet **Informations générales**, notez :
-   - l'**offre** (Perso, Pro…) ;
+   - l'**offre** (Starter, Perso, Pro, Performance). Avec **Starter** (1 seul site), impossible d'ajouter l'adresse de test : il faut passer en Perso (bouton « Changer d'offre », sans rien perdre) ;
    - la **version PHP globale**. Si elle est **inférieure à 7.4**, arrêtez-vous et prévenez-moi : il faudra d'abord vérifier que le WordPress actuel supporte une version plus récente.
 4. Onglet **Multisite** : vous voyez `vignobles-labuzan.fr` et `www.vignobles-labuzan.fr` avec leur **dossier racine**, en général `www`. C'est là qu'est le WordPress : **n'y touchez pas**.
 
@@ -33,7 +33,7 @@ Prévoir environ 1 heure, plus jusqu'à 24 h d'attente pour l'adresse de test (D
    - le **nom de la base** ;
    - l'**utilisateur**.
 
-> L'offre Perso n'autorise qu'une base, souvent déjà prise par WordPress. Dans ce cas, utilisez la base existante (les identifiants sont dans le fichier `wp-config.php` du WordPress, lignes `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`). Le nouveau site crée ses propres tables (`admin`, `products`, `orders`…), qui ne touchent pas à celles de WordPress (`wp_…`).
+> Si OVH refuse d'en créer une (quota atteint, ou offre Starter qui n'en a qu'une), utilisez la base du WordPress (les identifiants sont dans le fichier `wp-config.php` du WordPress, lignes `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`). Le nouveau site crée ses propres tables (`admin`, `products`, `orders`…), qui ne touchent pas à celles de WordPress (`wp_…`).
 
 ## Étape 3 — Créer l'adresse de test
 1. Onglet **Multisite** → **Ajouter un domaine ou sous-domaine**.
