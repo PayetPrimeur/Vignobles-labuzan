@@ -7,3 +7,6 @@ storage/logs/*
 www/uploads/*
 !www/uploads/.htaccess
 !www/uploads/.gitkeep
+/config.php
+/config-ovh.php
+/a-envoyer-ovh/

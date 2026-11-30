@@ -6,6 +6,9 @@ return [
     // Hors 'production', le site demande aux moteurs de recherche de ne pas l'indexer.
     'env' => 'dev',
 
+    // Mot de passe d'accès au site de test (hors 'production' uniquement). Laisser vide pour ne rien demander.
+    'preprod_password' => '',
+
     // Clé Google Maps Embed API (console.cloud.google.com, API « Maps Embed API », clé limitée au domaine du site).
     // Laisser vide : la carte s'affiche quand même, via le lien d'intégration public de Google Maps.
     'google_maps_key' => '',

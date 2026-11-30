@@ -13,7 +13,7 @@ function config(?string $key = null, mixed $default = null): mixed
 {
     static $cfg = null;
     if ($cfg === null) {
-        $file = APP_DIR . '/config.php';
+        $file = is_file(ROOT_DIR . '/config.php') ? ROOT_DIR . '/config.php' : APP_DIR . '/config.php';
         if (!is_file($file)) {
             http_response_code(500);
             exit('Configuration manquante : lancez « php bin/init.php » ou copiez app/config.sample.php en app/config.php.');
@@ -80,3 +80,5 @@ require APP_DIR . '/forms.php';
 require APP_DIR . '/contact.php';
 require APP_DIR . '/orders.php';
 require APP_DIR . '/redirects.php';
+require APP_DIR . '/preview.php';
+preview_gate();

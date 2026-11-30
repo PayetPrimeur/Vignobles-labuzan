@@ -122,3 +122,6 @@ Voir `DEPLOIEMENT.md` (OVH, étape par étape).
 ## Bandeau cookies
 - Petit encart en bas à gauche, après la vérification de l’âge : Accepter, Refuser, Personnaliser (Calendly, Google Maps).
 - Accepter affiche directement le calendrier et la carte. Le choix est gardé 6 mois et modifiable via « Gestion des cookies » dans le pied de page.
+
+## Mise en ligne
+Tout est expliqué pas à pas dans **DEPLOIEMENT.md** : site de test privé sur `nouveau.vignobles-labuzan.fr`, puis bascule le jour de la validation. `preparer-ovh.bat` prépare le dossier à envoyer par FTP (`a-envoyer-ovh`) avec la configuration OVH (`config-ovh.php`, jamais envoyé sur GitHub).
